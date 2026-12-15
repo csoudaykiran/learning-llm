@@ -1,11 +1,10 @@
 {
-  "version": "0.1.0",
-  "module": 1,
-  "lessons": 12,
-  "steps": ["problem","calculation","formula","experiment","model example","check"],
-  "milestones": ["Lesson data and examples", "Shared SVG player and reading panel", "Local progress", "Knowledge checks", "Test suites and reviewer instructions"],
-  "resume": "Review GitHub Actions and gather beginner feedback on Module 1. Next planned module is Linear Algebra, starting with vectors.",
-  "progressKey": "llm-math-01-v1",
-  "storage": "Browser-local lesson, step, inputs and passed checks. Playback resumes paused at the start of the saved step.",
-  "maintenance": "Update this checkpoint with each release. Preserve lesson indices or migrate saved state before reordering."
+ "version":"0.2.0",
+ "module":1,
+ "lessons":12,
+ "steps":["Discover","Calculate","Formula","Experiment","In an LLM","Check"],
+ "storage":{"key":"llm-math-01-v1","fields":["lesson","step","inputs","done"],"restore":"Paused at saved step. Keep lesson order stable or migrate stored indexes."},
+ "history":["0.1.0 browser-native Module 1 prototype","0.2.0 React and TypeScript player, synchronized GSAP scenes, KaTeX, offline export and Playwright checks"],
+ "resume":"Read README.md, run npm ci and npm run dev, then collect beginner feedback. Next planned module is linear algebra, starting with vectors. Consider Three.js when a 3D example is needed.",
+ "checks":["npm test","npm run build","npm run test:ui"]
 }

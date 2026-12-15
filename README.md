@@ -1,28 +1,44 @@
-# LLM Math Lab
+# LLM Math Lab • Module 1
 
-Module 1 introduces the mathematics of large language models (LLMs) through 12 interactive lessons. Start with pricing a coffee order and finish by tracing how a change travels through two functions.
+Twelve interactive lessons introduce math for large language models, from counting tokens to the chain rule. Each lesson has six steps, a live input, a simplified model example and a quiz.
 
-## Run locally
+## Reviewer demo
 
-Extract the ZIP and open index.html in a modern browser. The animated SVG player runs offline without installing packages, configuring API keys or downloading a model.
+Extract the reviewer ZIP and double-click **demo.html** in a modern browser. Everything needed for the demo is embedded, including math fonts. No installation, API key or internet connection is required. The GitHub source archive requires the build steps below.
 
-For a reviewer demo with consistent browser storage, open a terminal in the folder containing index.html and run one command.
+1. Press Play. Follow the $3 labels from the cups to the sum and watch the highlighted row on the right.
+2. Pause and drag Cups to 4. The price updates to $12. Input changes and manual jumps pause playback.
+3. Select the fifth timeline segment to see how four messages of three tokens each use twelve tokens. These numbers illustrate the math. No live model runs.
+4. Answer the check, refresh and open Lessons to see saved progress. Try Conditional probability and Chain rule next.
 
-- Windows — `py -m http.server 8000 --bind 127.0.0.1`
-- macOS or Linux — `python3 -m http.server 8000 --bind 127.0.0.1`
+## Develop locally
 
-Visit http://127.0.0.1:8000/ in Chrome, Edge, Firefox or Safari. Stop with Ctrl+C. Use the same browser and address to resume. Direct file storage varies by browser.
+Install Node.js 22.12+ (22 LTS recommended) with npm. From the extracted project folder, or after cloning https://github.com/csoudaykiran/learning-llm and changing into learning-llm, run
 
-## Two-minute walkthrough
+```sh
+npm ci
+npm run dev
+```
 
-1. Select Numbers and variables from Lessons. Press Play. Each step uses the same clock for the graphic and reading panel. Click a timeline segment to jump or use Prev and Next.
-2. Set Cups to 4. The total becomes $12. Moving a slider pauses playback so you can inspect the result.
-3. Jump to Inside an LLM (fifth segment). Four example messages now use 12 tokens. These are teaching examples with simplified values.
-4. Answer the final check. Refresh to see the saved step and passed count. Restart resets the current input and step while keeping passed checks.
-5. Try Conditional probability or Chain rule. On narrow screens the explanation appears below the animation.
+Open the Local URL printed by Vite, usually http://localhost:5173/. Stop with Ctrl+C. Run npm ci again when the lockfile changes. The source index.html needs Vite.
 
-## Development
+To continue progress from the older Python server, stop that server and use `npm run dev -- --host 127.0.0.1 --port 8000 --strictPort` if that was the previous address. Browser storage belongs to the exact browser profile and origin. File storage varies by browser. Restart resets the current lesson and input, keeping passed checks.
 
-Read meta/status.json first. lessons/basic.js holds examples and formulas. src/player.js coordinates rendering, timing and local storage. src/style.css controls layout. No data is sent to a server. The player is silent and renders live graphics.
+## Build and verify
 
-Run `node tests/check.js` from the project root for calculation checks. For UI checks run `python -m pip install playwright`, `python -m playwright install chromium`, then `python tests/browser.py`. The workflow in .github/workflows/check.yml runs both suites on pushes and pull requests.
+```sh
+npm test
+npm run build
+npx playwright install chromium
+npm run test:ui
+npm run preview
+```
+
+The build type-checks the app, creates dist/ and generates dist/demo.html for offline review. The UI suite starts its own preview server. GitHub Actions runs the build, math and Chromium tests on pushes and pull requests.
+
+## How the animation works
+
+- React and TypeScript render the two panels. Zustand holds the selected lesson, step, inputs and playback state. Tailwind CSS and responsive styles stack the panels on smaller screens.
+- src/Scene.tsx draws SVG pictures. D3 scales map values to chart heights and tangent positions. GSAP animates objects, connecting dots and calculation cards. Its timeline cues the matching explanation in src/main.tsx. Motion transitions the reading panel. Reduced-motion mode skips object movement.
+- KaTeX renders equations. lessons/basic.js contains calculations, questions and model examples. src/store.ts holds the typed lesson interface, hints and shared state.
+- package.json and package-lock.json record npm requirements. No Python packages are needed. Read meta/status.json before continuing development.
