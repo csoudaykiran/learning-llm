@@ -1,0 +1,11 @@
+{
+  "version": "0.1.0",
+  "module": 1,
+  "lessons": 12,
+  "steps": ["problem","calculation","formula","experiment","model example","check"],
+  "milestones": ["Lesson data and examples", "Shared SVG player and reading panel", "Local progress", "Knowledge checks", "Test suites and reviewer instructions"],
+  "resume": "Review GitHub Actions and gather beginner feedback on Module 1. Next planned module is Linear Algebra, starting with vectors.",
+  "progressKey": "llm-math-01-v1",
+  "storage": "Browser-local lesson, step, inputs and passed checks. Playback resumes paused at the start of the saved step.",
+  "maintenance": "Update this checkpoint with each release. Preserve lesson indices or migrate saved state before reordering."
+}

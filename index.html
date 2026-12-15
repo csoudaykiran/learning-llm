@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LLM Math Lab · Module 01</title><link rel="stylesheet" href="src/style.css">
+<header><div class="wrap row"><strong><b>∑</b> LLM Math Lab</strong><button id="menu">☰　Lessons</button><span id="progress"></span><button id="reset" title="Restart this lesson">↺ Restart</button></div></header>
+<main class="wrap">
+<div class="row"><small>MODULE 01　 /　 BASIC MATHEMATICS FOR AI</small><span id="count"></span></div>
+<h1></h1>
+<div class="grid">
+<section class="lab">
+<div class="row"><small>●　VISUAL LAB</small><button id="speed" aria-label="Change playback speed">1×</button></div>
+<svg viewBox="0 0 500 340" role="img" aria-label="Worked example"></svg>
+<div class="control"><label for="slider"></label><input type="range" id="slider"><output for="slider"></output></div>
+<div id="track"></div>
+<div class="row player"><button id="prev">←　Prev</button><button id="play">▶　Play</button><button id="next">Next　→</button></div>
+</section>
+<article aria-live="polite"></article></div>
+<footer class="row"><button id="back">← Previous lesson</button><button id="forward"></button></footer>
+</main>
+<dialog><button id="close" aria-label="Close">✕</button><h2>Module 01</h2><nav></nav></dialog>
+<script src="lessons/basic.js"></script><script src="src/player.js"></script></html>
