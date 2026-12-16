@@ -1,3 +1,4 @@
+import { calculations, targets } from "./math/lessons";
 export type Lab = {
   name: string;
   question: string;
@@ -20,7 +21,7 @@ export type Lab = {
   broken: string;
 };
 // Each example returns the same arithmetic for the three views, followed by input and output.
-const r = (x: number) => +x.toFixed(6);
+
 export const labs: Lab[] = [
   {
     name: "Coordinates",
@@ -41,15 +42,9 @@ export const labs: Lab[] = [
     answer: 0,
     reason:
       "The two points are mirror images. Squaring either horizontal coordinate gives 1.",
-    calc: (x) => [
-      `(${x})² = ${x * x}`,
-      `${x * x} + 1 = ${x * x + 1}`,
-      `√${x * x + 1} ≈ ${r(Math.hypot(x, 1))}`,
-      x,
-      r(Math.hypot(x, 1)),
-    ],
+    calc: calculations[0],
     challenge: "Place cat half a step left of the center line.",
-    win: (x) => x === -0.5,
+    win: targets[0],
     broken:
       "Force a counting number. Negative and fractional positions collapse to a different point.",
   },
@@ -70,15 +65,9 @@ export const labs: Lab[] = [
     choices: ["6", "13"],
     answer: 1,
     reason: "Keep the 4 and 1, then add 8.",
-    calc: (x) => [
-      x.toString(2).padStart(4, "0") + " in binary",
-      [8, 4, 2, 1].map((v) => (x & v ? v : 0)).join(" + "),
-      x + " in decimal",
-      x,
-      x,
-    ],
+    calc: calculations[1],
     challenge: "Light only the 8, 4 and 1 switches.",
-    win: (x) => x === 13,
+    win: targets[1],
     broken:
       "Try storing 16 in four unsigned bits. It needs 10000. Keeping just four low bits gives 0000.",
   },
@@ -99,15 +88,9 @@ export const labs: Lab[] = [
     choices: ["It becomes 6", "It becomes 4"],
     answer: 0,
     reason: "The scale doubles while the digits stay fixed.",
-    calc: (x) => [
-      `Stored exponent = ${x + 127}`,
-      `2^(${x}) = ${2 ** x}`,
-      `1.5 × ${2 ** x} = ${1.5 * 2 ** x}`,
-      x,
-      1.5 * 2 ** x,
-    ],
+    calc: calculations[2],
     challenge: "Find the zoom setting that gives 0.75.",
-    win: (x) => x === -1,
+    win: targets[2],
     broken:
       "Ask for 1.5 × 2¹²⁸ in FP32. It exceeds the finite range and rounds to infinity.",
   },
@@ -128,18 +111,9 @@ export const labs: Lab[] = [
     choices: ["Yes", "No"],
     answer: 1,
     reason: "Half a step is 0.00390625. The move falls short.",
-    calc: (x) => {
-      const a = 1 + Math.round(0.003 * 2 ** x) / 2 ** x;
-      return [
-        `Spacing = 1 / ${2 ** x}`,
-        `Nearest value = ${a}`,
-        `Absolute error ≈ ${r(Math.abs(a - 1.003))}`,
-        1.003,
-        a,
-      ];
-    },
+    calc: calculations[3],
     challenge: "Use the FP16 fraction width to recover the move.",
-    win: (x) => x === 10,
+    win: targets[3],
     broken:
       "Remove the fraction bits. A position of 1.003 rounds all the way back to 1.",
   },
@@ -160,18 +134,9 @@ export const labs: Lab[] = [
     choices: ["7", "8"],
     answer: 0,
     reason: "The eight nonnegative slots include zero.",
-    calc: (x) => {
-      const a = Math.max(-8, Math.min(7, x));
-      return [
-        `Limit ${x} to [−8, 7] → ${a}`,
-        `Bits: ${(a & 15).toString(2).padStart(4, "0")}`,
-        `Decoded position = ${a}`,
-        x,
-        a,
-      ];
-    },
+    calc: calculations[4],
     challenge: "Find the smallest positive input that gets clipped.",
-    win: (x) => x === 8,
+    win: targets[4],
     broken:
       "Wrap 7 + 1 instead of clamping. The bits become 1000 and the pin jumps to −8.",
   },
@@ -193,21 +158,9 @@ export const labs: Lab[] = [
     answer: 1,
     reason:
       "The last tile now represents 7 × 0.05 = 0.35. It cannot reach 0.73.",
-    calc: (x) => {
-      let q = Math.round(0.73 / x),
-        a = Math.min(7, q);
-      return [
-        `Round 0.73 ÷ ${x} → ${q}`,
-        `Clip to INT4 → ${a}`,
-        `Decode ${a} × ${x} = ${r(a * x)}`,
-        0.73,
-        r(a * x),
-      ];
-    },
+    calc: calculations[5],
     challenge: "Get within 0.02 of 0.73 without clipping.",
-    win: (x) =>
-      Math.round(0.73 / x) <= 7 &&
-      Math.abs(Math.round(0.73 / x) * x - 0.73) < 0.02,
+    win: targets[5],
     broken: "Use a zero spacing. Dividing by zero gives no usable tile index.",
   },
   {
@@ -227,19 +180,9 @@ export const labs: Lab[] = [
     choices: ["1", "1.1"],
     answer: 0,
     reason: "Each 1.01 rounds back to 1 before the next addition.",
-    calc: (x) => {
-      let a = 1;
-      for (let j = 0; j < 10; j++) a = +(a + 0.01).toFixed(x);
-      return [
-        `First step → ${(1.01).toFixed(x)}`,
-        `Ten rounded steps → ${a}`,
-        `Round once → ${(1.1).toFixed(x)}`,
-        1.1,
-        a,
-      ];
-    },
+    calc: calculations[6],
     challenge: "Keep the fewest decimal places that preserve every step.",
-    win: (x) => x === 2,
+    win: targets[6],
     broken:
       "In FP32, add 1 to 100,000,000 and then subtract 100,000,000. The 1 was rounded away, leaving 0.",
   },
@@ -260,19 +203,9 @@ export const labs: Lab[] = [
     choices: ["It rises", "It moves toward 50%"],
     answer: 1,
     reason: "The score gap after division becomes smaller.",
-    calc: (x) => {
-      let b = Math.exp(-1 / x),
-        a = 1 / (1 + b);
-      return [
-        `Shift and divide → 0, ${r(-1 / x)}`,
-        `Exponentiate → 1, ${r(b)}`,
-        `Cat = 1 ÷ (1 + ${r(b)}) ≈ ${(100 * a).toFixed(1)}%`,
-        1 - a,
-        a,
-      ];
-    },
+    calc: calculations[7],
     challenge: "Make cat more than 95% likely.",
-    win: (x) => 1 / (1 + Math.exp(-1 / x)) > 0.95,
+    win: targets[7],
     broken:
       "Remove softmax. The scores 2 and 1 add to 3. They cannot be used directly as probabilities.",
   },
@@ -293,19 +226,9 @@ export const labs: Lab[] = [
     choices: ["No", "Yes"],
     answer: 0,
     reason: "The scaled value is still below half of the smallest FP16 step.",
-    calc: (x) => {
-      const s = 2 ** x,
-        v = Math.round(1e-8 * s * 2 ** 24) / 2 ** 24;
-      return [
-        `Scale by ${s} → ${(1e-8 * s).toExponential(2)}`,
-        `Round in FP16 → ${v.toExponential(3)}`,
-        `Divide by ${s} → ${(v / s).toExponential(3)}`,
-        1e-8,
-        v / s,
-      ];
-    },
+    calc: calculations[8],
     challenge: "Find the first exponent that keeps a nonzero gradient.",
-    win: (x) => x === 2,
+    win: targets[8],
     broken:
       "Multiply a gradient of 400 by 256. The result 102400 exceeds the largest finite FP16 value, 65504.",
   },
@@ -327,15 +250,9 @@ export const labs: Lab[] = [
     answer: 1,
     reason:
       "The number of weights stays fixed. Each one uses half as many bits.",
-    calc: (x) => [
-      `1 million × ${x} = ${x} million bits`,
-      `Divide by 8 → ${x / 8} million bytes`,
-      `Raw storage = ${x / 8} MB`,
-      2,
-      x / 8,
-    ],
+    calc: calculations[9],
     challenge: "Use the largest width that fits a raw budget of 0.5 MB.",
-    win: (x) => x === 4,
+    win: targets[9],
     broken:
       "Budget exactly 0.5 MB for one million INT4 weights. Add even one scale and the full model exceeds the budget.",
   },

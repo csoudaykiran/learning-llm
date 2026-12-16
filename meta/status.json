@@ -1,10 +1,12 @@
 {
- "version":"1.1.0",
+ "version":"1.2.0",
  "scope":"Number Systems only",
  "sessions":10,
  "capstone":"The cat sat",
- "storageKey":"word-map-v1",
- "previous":"fe411e03ceb1c3ae921c8bc4edaf54bb57a5b867",
+ "storageKey":"word-map-v2",
+ "migrates":"word-map-v1",
+ "previous":"9488a59c6efaeccc744b1d3611bebb947be334f0",
+ "completed":["Documentation reconciliation","Math extraction and validation","Component refactor","Prediction retries and misconception checks","Local progress migration","Toy and recorded attention separation","Offline and browser regression coverage"],
  "checks":["npm test","npm run build","npm run test:ui"],
- "resume":"Observe a beginner completing the ten challenges and capstone. Validate the difference between practice arrows and fixed GPT-2 measurements before expanding the curriculum."
+ "remaining":["Observe beginner comprehension","Check keyboard and screen reader accessibility across browsers","Reproduce recorded measurements independently before changing model fixtures"]
 }

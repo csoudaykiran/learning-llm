@@ -295,3 +295,24 @@ footer {
     animation: none;
   }
 }
+details {
+  margin: 14px 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #155d54;
+}
+.mastery {
+  margin: 8px 6px 4px 0;
+}
+hr {
+  margin: 24px 0;
+  border: 0;
+  border-top: 1px solid #ccdad7;
+}
+input[type="number"] {
+  padding: 10px;
+  border: 1px solid #78918e;
+  border-radius: 8px;
+}

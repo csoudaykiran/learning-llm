@@ -16,19 +16,13 @@ Open the URL printed by Vite, usually http://localhost:5173. Stop with Ctrl+C. F
 
 ## Teaching path
 
-1. Coordinates — place cat on a two-dimensional map.
-2. Binary places — flip individual switches.
-3. Floating point — move the scale of a normalized number.
-4. Precision — compare the spacing of representable numbers near one.
-5. Signed integers — distinguish clipping and wrapping.
-6. Quantization — find a useful grid spacing.
-7. Accumulation — compare rounding each step with rounding once.
-8. Softmax — adjust temperature to change two probabilities.
-9. Training stability — rescue a tiny gradient and try an unstable update in Break it.
-10. Memory budget — fit a million weights into half a megabyte.
-11. Mini transformer — drag the query and key, trace one coordinate, then inspect GPT-2.
+[Number Systems](docs/CURRICULUM.md) contains ten sessions followed by the Mini transformer. Make a prediction, explore the three synchronized views, meet the challenge and pass a reasoning check. Earlier completion credit is preserved on the same browser origin. The app restores inputs, steps, selected views and progress locally.
 
-Choose a reading level. Make a prediction to unlock the controls. Select Math, Code or Picture to inspect the current step. Code shows equivalent Python examples. Meet the challenge and reveal all three steps to earn credit. Complete the capstone for the badge. Browser storage keeps completed sessions, current session and reading level. Practice inputs reset when you leave a session.
+Read [Learning design](docs/LEARNING_DESIGN.md), [Mathematics](docs/MATHEMATICS.md), [Architecture](docs/ARCHITECTURE.md), [Testing](docs/TESTING.md) and [Changes](CHANGELOG.md).
+
+## Deployment
+
+Use the Vite preset with npm ci, npm run build and dist as the output directory. Open /demo.html to access the downloadable single-file version.
 
 ## Real model and practice model
 

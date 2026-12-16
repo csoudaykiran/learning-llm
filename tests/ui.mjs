@@ -26,22 +26,60 @@ try {
     await page.locator("nav button").nth(i).click();
     const slider = page.locator("input").first();
     assert(await slider.isDisabled());
-    await page.locator(".choice").first().click();
+    const correct = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1][i];
+    await page
+      .locator(".choice")
+      .nth(1 - correct)
+      .click();
+    assert.match(await page.innerText("[role=status]"), /Try again/);
+    assert(await slider.isEnabled());
+    await page.locator(".choice").nth(correct).click();
+    assert.match(await page.innerText("[role=status]"), /Exactly/);
     await click("Break it");
     await click("Repair");
     await slider.fill(String(win[i]));
     await click("Code");
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await click("Picture");
+    assert.equal(
+      await page
+        .locator(".diagram span")
+        .evaluate((e) => getComputedStyle(e).animationName),
+      "none",
+    );
     await click("Math");
     await click("Next step");
     await click("Next step");
-    await page.getByText("Solved!").waitFor();
+    await page
+      .locator(".mastery")
+      .nth(1 - (i % 2))
+      .click();
+    assert.match(await page.innerText("header"), new RegExp(i + " / 11"));
+    if (!i) {
+      await page.reload();
+      await page.waitForSelector(".mastery");
+      assert.equal(await slider.inputValue(), "-0.5");
+      assert.match(await page.innerText("article"), /Try again/);
+    }
+    await page
+      .locator(".mastery")
+      .nth(i % 2)
+      .click();
+    await page.getByText(/Solved!/).waitFor();
   }
   await click("Next session →");
   await click("Remove one key coordinate");
   assert(await page.getByText("Next step", { exact: true }).isDisabled());
   await click("Restore both coordinates");
   for (let j = 0; j < 7; j++) await click("Next step");
+  await page.locator("input[type=number]").fill("9");
+  await click("Check product");
+  assert(await page.getByText("Choose The", { exact: true }).isDisabled());
+  await page.locator("input[type=number]").fill("3");
+  await click("Check product");
+  await click("Choose cat");
+  assert.match(await page.innerText("header"), /10 \/ 11/);
+  await click("Choose The");
   await click("cat");
   await page.getByText(/70.43%/).waitFor();
   await page.reload();
@@ -54,6 +92,12 @@ try {
   );
   await page.goto(new URL("../dist/demo.html", import.meta.url).href);
   await page.waitForSelector("article");
+  await page.locator(".choice").first().click();
+  await page.locator("input").fill("-0.5");
+  await click("Next step");
+  await click("Next step");
+  await page.locator(".mastery").first().click();
+  await page.getByText(/Solved!/).waitFor();
   assert.deepEqual(errors, []);
   console.log(
     "Ten predictions, challenges, capstone, GPT-2, saved badge and offline startup passed",
