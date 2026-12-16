@@ -17,42 +17,35 @@ try {
     errors.push(e);
   });
   await page.goto(server.resolvedUrls.local[0]);
-  await page.waitForSelector("video");
-  console.log(
-    await page.evaluate(() =>
-      document
-        .querySelector("video")
-        .canPlayType('video/mp4; codecs="avc1.42E01E"'),
-    ),
-  );
-  await page.screenshot({ path: "/tmp/app.png" });
-  for (let i = 0; i < 6; i++) {
+  const click = async (t) =>
+    page.getByRole("button", { name: t, exact: true }).click();
+  await page.waitForSelector("article");
+  await page.screenshot({ path: "/tmp/start.png" });
+  const win = [-0.5, 13, -1, 10, 8, 0.12, 2, 0.25, 2, 4];
+  for (let i = 0; i < 10; i++) {
     await page.locator("nav button").nth(i).click();
-    await page.waitForFunction(
-      () => document.querySelector("video").readyState >= 2,
-    );
-    await page.locator("video").evaluate((v) => v.play());
-    await page.waitForFunction(
-      () => document.querySelector("video").currentTime > 0.1,
-    );
-    await page.locator("summary").click();
-    await page.locator("details button").last().click();
-    await page.getByText("SCENE 04 / 04").waitFor();
-    await page.locator(".tabs button").nth(1).click();
-    const before = await page.innerText("output");
-    await page.locator("input").press("End");
-    assert.notEqual(before, await page.innerText("output"));
-    await page.locator(".tabs button").nth(2).click();
-    for (let j = 0; j < 2; j++)
-      await page
-        .locator(".quiz")
-        .nth(j)
-        .locator("button")
-        .nth((i + j) % 2)
-        .click();
+    const slider = page.locator("input").first();
+    assert(await slider.isDisabled());
+    await page.locator(".choice").first().click();
+    await click("Break it");
+    await click("Repair");
+    await slider.fill(String(win[i]));
+    await click("Code");
+    await click("Picture");
+    await click("Math");
+    await click("Next step");
+    await click("Next step");
+    await page.getByText("Solved!").waitFor();
   }
+  await click("Next session →");
+  await click("Remove one key coordinate");
+  assert(await page.getByText("Next step", { exact: true }).isDisabled());
+  await click("Restore both coordinates");
+  for (let j = 0; j < 7; j++) await click("Next step");
+  await click("cat");
+  await page.getByText(/70.43%/).waitFor();
   await page.reload();
-  await page.getByText("12 / 12 solved").waitFor();
+  await page.getByText(/Number systems explorer/).waitFor();
   await page.setViewportSize({ width: 375, height: 800 });
   assert(
     await page.evaluate(
@@ -60,12 +53,10 @@ try {
     ),
   );
   await page.goto(new URL("../dist/demo.html", import.meta.url).href);
-  await page.waitForFunction(
-    () => document.querySelector("video")?.readyState >= 2,
-  );
+  await page.waitForSelector("article");
   assert.deepEqual(errors, []);
   console.log(
-    "Six films, seeking, examples, exercises, resume and mobile passed",
+    "Ten predictions, challenges, capstone, GPT-2, saved badge and offline startup passed",
   );
 } finally {
   await browser.close();

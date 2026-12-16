@@ -1,10 +1,10 @@
-# Mathematics for LLMs
+# LLM Math Lab • Number Systems
 
-Chapter 1 follows the [Mathematical Foundations README](https://github.com/RiazML/math-for-llms/tree/main/01-Mathematical-Foundations). These short original lessons introduce the topics. Each tab links to the corresponding full notes or notebook for deeper study. See REFERENCE-LICENSE.txt for the reference MIT notice.
+How does a computer put a word on a map? Start with a single coordinate and follow what happens when that coordinate must fit in limited memory. This release focuses on one module.
 
 ## Run locally
 
-Use Node.js 22.12 or later and npm. From the repository root on main, run
+From the main branch of an existing checkout with Node.js 22.12 or later and npm installed, run
 
 ```sh
 git pull --ff-only origin main
@@ -12,29 +12,43 @@ npm ci
 npm run dev
 ```
 
-Open the URL Vite prints, usually http://localhost:5173. Stop with Ctrl+C. No model, cloud account or Python installation is needed to watch the included videos.
+Open the URL printed by Vite, usually http://localhost:5173. Stop with Ctrl+C. For a first checkout, clone https://github.com/csoudaykiran/learning-llm and enter the learning-llm folder before installing. The reviewer ZIP also contains demo.html, which runs offline when opened directly.
 
-## Review Chapter 1
+## Teaching path
 
-1. Number systems — round a weight and measure the error.
-2. Sets and logic — filter possible next tokens.
-3. Functions and mappings — change the order of two operations.
-4. Summation and product notation — compare accumulation with multiplication.
-5. Einstein summation and index notation — compute a query–key dot product.
-6. Proof techniques — prove why normalized positive weights sum to one.
+1. Coordinates — place cat on a two-dimensional map.
+2. Binary places — flip individual switches.
+3. Floating point — move the scale of a normalized number.
+4. Precision — compare the spacing of representable numbers near one.
+5. Signed integers — distinguish clipping and wrapping.
+6. Quantization — find a useful grid spacing.
+7. Accumulation — compare rounding each step with rounding once.
+8. Softmax — adjust temperature to change two probabilities.
+9. Training stability — rescue a tiny gradient and try an unstable update in Break it.
+10. Memory budget — fit a million weights into half a megabyte.
+11. Mini transformer — drag the query and key, trace one coordinate, then inspect GPT-2.
 
-Start with Notes. Play the 32-second captioned film and choose any of its four scenes in Transcript. Read scene aloud pauses the film and uses a browser voice if available. The MP4 files have no audio track. Theory provides a worked example and adjustable calculation. Exercises offers two questions with explanations per topic. The browser stores your current topic, tab and solved questions. The earlier module used a separate storage key.
+Choose a reading level. Make a prediction to unlock the controls. Select Math, Code or Picture to inspect the current step. Code shows equivalent Python examples. Meet the challenge and reveal all three steps to earn credit. Complete the capstone for the badge. Browser storage keeps completed sessions, current session and reading level. Practice inputs reset when you leave a session.
 
-## Build and test
+## Real model and practice model
+
+The practice model fixes two background scores and isolates the score for cat. It uses one simplified attention head and one scalar feed-forward calculation. The real panel shows recorded measurements for the exact text “The cat sat” with no added starting token. GPT-2 token IDs are 464, 3797 and 3332. The latter two include leading spaces.
+
+The full GPT-2 small checkpoint is not bundled. The app reads src/gpt.json. To reproduce it, download model.safetensors from [GPT-2](https://huggingface.co/openai-community/gpt2) and run the following with Python 3.11+ and NumPy.
+
+```sh
+python tools/extract.py /path/to/model.safetensors
+```
+
+The script verifies the checkpoint SHA-256, reads the first three embedding coordinates and computes layer 0, head 0 attention using token and position embeddings, layer normalization, learned query and key projections, causal masking and softmax. This is a fixed example. No user text or API key is sent anywhere.
+
+## Verification
 
 ```sh
 npm test
 npm run build
 npx playwright install chromium
 npm run test:ui
-npm run preview
 ```
 
-Open dist/demo.html directly for an offline demo. It embeds all six films. External study links and some browser voices require internet access.
-
-The film sources are src/script.json and tools/render.py. To regenerate the committed MP4s, install Python 3, Pillow, DejaVu Sans and FFmpeg with libx264, then run `python tools/render.py` from the project root. Build again after changes. See meta/status.json before adding a chapter.
+The production build writes dist/demo.html. The UI suite starts its own preview. GitHub Actions runs both suites. Read meta/status.json before continuing.

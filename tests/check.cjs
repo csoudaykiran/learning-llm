@@ -1,28 +1,30 @@
-const assert = require("node:assert/strict");
-const fs = require("node:fs");
-const ts = require("typescript");
-const data = require("../src/script.json");
-const exported = {};
+const assert = require("node:assert/strict"),
+  fs = require("node:fs"),
+  ts = require("typescript");
+const o = {};
 Function(
   "exports",
-  ts.transpileModule(fs.readFileSync("src/content.ts", "utf8"), {
+  ts.transpileModule(fs.readFileSync("src/labs.ts", "utf8"), {
     compilerOptions: {
       module: ts.ModuleKind.CommonJS,
       target: ts.ScriptTarget.ES2022,
     },
   }).outputText,
-)(exported);
-assert.equal(exported.chapters.length, 6);
-const expected = ["0.026", "blue", "6", "24", "23", "1"];
-exported.chapters.forEach((c, i) => {
-  assert.equal(data[i].length, 5);
-  assert.equal(c.questions.length, 2);
-  assert.ok(c.run(c.start)[2].includes(expected[i]));
-  for (let x = c.min; x <= c.max; x++)
-    assert.doesNotMatch(c.run(x).join(" "), /NaN|undefined|Infinity/);
-  assert.equal(
-    fs.readFileSync("public/films/" + (i + 1) + ".mp4").toString("ascii", 4, 8),
-    "ftyp",
-  );
+)(o);
+assert.equal(o.labs.length, 10);
+for (const l of o.labs) {
+  let found = false;
+  for (let j = 0; j <= Math.round((l.max - l.min) / l.step); j++) {
+    const x = +(l.min + l.step * j).toFixed(4);
+    const result = l.calc(x);
+    assert(result.slice(3).every(Number.isFinite));
+    found ||= l.win(x);
+  }
+  assert(found, l.name);
+}
+const data = require("../src/gpt.json");
+data.weights.forEach((row, i) => {
+  assert(Math.abs(row.reduce((a, b) => a + b) - 1) < 1e-6);
+  assert(row.slice(i + 1).every((v) => v === 0));
 });
-console.log("Chapter data and film headers verified");
+console.log("Input ranges, challenge reachability and causal attention passed");
