@@ -1,35 +1,9 @@
 {
-  "version": "0.3.0",
-  "module": 1,
-  "lessons": 12,
-  "steps": [
-    "Problem",
-    "Intuition",
-    "Visual explanation",
-    "Mathematics",
-    "Playground",
-    "LLM application"
-  ],
-  "storage": {
-    "key": "llm-math-01-v1",
-    "fields": [
-      "lesson",
-      "step",
-      "inputs",
-      "done"
-    ],
-    "restore": "Paused at saved step. Keep lesson order stable or migrate stored indexes."
-  },
-  "history": [
-    "0.1.0 browser-native Module 1 prototype",
-    "0.2.0 React and TypeScript player, synchronized GSAP scenes, KaTeX, offline export and Playwright checks",
-    "0.3.0 Six guided stages, optional narrated cues, engineering case filters and animated request / response paths. Quiz integrated into stage six.",
-    "Beginner review across 12 lessons. Added operation explanations, symbol keys, two-input comparisons and learner-controlled playback."
-  ],
-  "resume": "Observe first-time learners using the comparison and line replay controls. Check which terms still need explanation.",
-  "checks": [
-    "npm test",
-    "npm run build",
-    "npm run test:ui"
-  ]
+ "version":"1.0.0",
+ "chapter":1,
+ "reference":"https://github.com/RiazML/math-for-llms/tree/main/01-Mathematical-Foundations",
+ "flow":["Notes","Theory","Exercises"],
+ "scope":"Six introductory topics, six captioned MP4s and twelve exercises",
+ "previous":"217ef086e91b2d2725b30f5b3af56f8d52e88a81",
+ "resume":"Collect feedback on Chapter 1. Before adding any chapter, read its own reference README and section notes, preserve its topic order and link the notes, theory and exercise sources."
 }

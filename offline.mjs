@@ -24,3 +24,16 @@ const demo = html
       "</script></body>",
   );
 writeFileSync("dist/demo.html", demo);
+const films = Array.from(
+  { length: 6 },
+  (_, i) =>
+    '<meta name="film' +
+    i +
+    '" content="data:video/mp4;base64,' +
+    readFileSync("public/films/" + (i + 1) + ".mp4").toString("base64") +
+    '">',
+).join("");
+writeFileSync(
+  "dist/demo.html",
+  demo.replace("</head>", () => films + "</head>"),
+);

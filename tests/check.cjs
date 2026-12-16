@@ -1,22 +1,28 @@
 const assert = require("node:assert/strict");
-const data = require("node:fs").readFileSync("lessons/basic.js", "utf8");
-const [topics, models] = Function(
-  data.replaceAll("export const", "const") + ";return [topics,modelExamples]",
-)();
-assert.equal(topics.length, 12);
-const expected = [9, 3, 68, 8, 3, 10, 26 / 3, 33.3, 60, 6, 4, 16];
-let count = 0;
-topics.forEach((row, i) => {
-  const [, , , , x, max, , calc, , , , answers, , min = 1, stride = 1] = row;
-  assert.equal(new Set(answers).size, 3);
-  assert.ok(calc(x)[2].includes(String(expected[i])), row[0]);
-  for (let v = min; v <= max; v = stride === "power" ? 2 * v : v + stride) {
-    for (const fn of [calc, models[i]]) {
-      const steps = fn(v);
-      assert.ok(steps.length >= 3);
-      assert.doesNotMatch(steps.join(" "), /NaN|Infinity|undefined/);
-    }
-    count++;
-  }
+const fs = require("node:fs");
+const ts = require("typescript");
+const data = require("../src/script.json");
+const exported = {};
+Function(
+  "exports",
+  ts.transpileModule(fs.readFileSync("src/content.ts", "utf8"), {
+    compilerOptions: {
+      module: ts.ModuleKind.CommonJS,
+      target: ts.ScriptTarget.ES2022,
+    },
+  }).outputText,
+)(exported);
+assert.equal(exported.chapters.length, 6);
+const expected = ["0.026", "blue", "6", "24", "23", "1"];
+exported.chapters.forEach((c, i) => {
+  assert.equal(data[i].length, 5);
+  assert.equal(c.questions.length, 2);
+  assert.ok(c.run(c.start)[2].includes(expected[i]));
+  for (let x = c.min; x <= c.max; x++)
+    assert.doesNotMatch(c.run(x).join(" "), /NaN|undefined|Infinity/);
+  assert.equal(
+    fs.readFileSync("public/films/" + (i + 1) + ".mp4").toString("ascii", 4, 8),
+    "ftyp",
+  );
 });
-console.log("12 lessons passed across " + count + " input settings");
+console.log("Chapter data and film headers verified");
