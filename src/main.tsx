@@ -1,3 +1,5 @@
+import { Flow } from "./Flow";
+import { cases, modelNotes, intuition } from "./stories";
 import { useRef, useLayoutEffect, useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { motion, useReducedMotion } from "motion/react";
@@ -40,161 +42,239 @@ function Lab() {
   const power = stride === "power",
     x = inputs[i] ?? initial;
   const [formula, meaning] = rule.split("|");
-  const work = calc(x),
-    rows = (s === 4 ? model[i](x) : work).slice(0, 3);
+  const work = calc(x);
+  const story = cases[i];
+  const architecture = s === 0 || s === 5;
+  const headings = [
+    story[1],
+    question,
+    "Follow each operation",
+    "Read the mathematics",
+    "Try a different input",
+    "How this connects to an LLM",
+  ];
+  const explanation =
+    meaning +
+    ([
+      " T is the total price.",
+      "",
+      "",
+      "",
+      "",
+      "",
+      " Here μ means the mean and x is one observation.",
+      "",
+      " R means rain and C means clouds.",
+    ][i] || "");
+  const descriptions = [
+    story[0] + " · " + name,
+    "Think about an everyday example.",
+    hints[i],
+    explanation,
+    "Predict the answer first. Drag the slider to change " +
+      label.toLowerCase() +
+      ". Then press Play to follow the new calculation.",
+    link,
+  ];
+  const rows = [
+    story.slice(2, 5),
+    [story[8], why, hints[i]],
+    work,
+    work,
+    work,
+    model[i](x),
+  ][s].slice(0, 3);
   const [answer, setAnswer] = useState<number | null>(null);
-  const [beat, setBeat] = useState(0);
-  const timeline = useRef<gsap.core.Timeline | null>(null);
+  const [cursor, setCursor] = useState({ revision, beat: 0 });
+  const beat = cursor.revision === revision ? cursor.beat : 0;
+  const [ended, setEnded] = useState(-1);
+  const [voice, setVoice] = useState(false);
+  const [notice, setNotice] = useState("");
+  const [category, setCategory] = useState("All");
+  const canSpeak =
+    "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
   const dialog = useRef<HTMLDialogElement>(null);
   const reduced = useReducedMotion();
-  const title = [
-    question,
-    "Follow the numbers",
-    "Read the rule",
-    "What changes?",
-    "Inside a language model",
-    test,
-  ][s];
-  const body = [
-    why,
-    work[3] || hints[i],
-    meaning +
-      ([
-        " T means the total price.",
-        "",
-        "",
-        "",
-        "",
-        "",
-        " Here μ means the mean and x is one observation.",
-        "",
-        " R means rain and C means clouds.",
-      ][i] || ""),
-    "Predict the result first. Then change “" +
-      label +
-      "” and compare the calculation with your prediction.",
-    link,
-    "Pick an answer below. The diagram shows your practice example, which may use different numbers.",
-  ][s];
-  const duration = Math.max(10, body.split(/\s+/).length * 0.35 + 5);
+  const cue =
+    s < 2
+      ? rows[beat]
+      : [
+          s === 3 ? explanation : s === 5 ? link : descriptions[s],
+          s === 5 ? modelNotes[i] : "Now follow the middle operation.",
+          s === 4
+            ? "Compare this result with your prediction."
+            : "Here is the result.",
+        ][beat] +
+        " " +
+        rows[beat];
+  const narration = (s === 0 && beat === 0 ? headings[0] + " " + cue : cue)
+    .replaceAll("×", " times ")
+    .replaceAll("÷", " divided by ")
+    .replaceAll("²", " squared ")
+    .replaceAll("→", " then ")
+    .replaceAll("−", " minus ")
+    .replaceAll("≈", " approximately ")
+    .replaceAll("log₂", "log base two ");
+  const timeline = useRef<gsap.core.Timeline | null>(null);
+  const speechDone = useRef(true);
+  const advance = () => {
+    if (beat < 2) setCursor({ revision, beat: beat + 1 });
+    else if (s < 5) move(i, s + 1, true);
+    else {
+      update({ playing: false });
+      setEnded(revision);
+    }
+  };
   useLayoutEffect(() => {
-    setBeat(0);
     setAnswer(null);
+  }, [revision]);
+  useLayoutEffect(() => {
+    const duration = Math.max(4, narration.split(/\s+/).length * 0.38 + 1);
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
         paused: true,
         onComplete: () => {
-          if (s < 5) move(i, s + 1, true);
+          if (speechDone.current) advance();
         },
       });
       timeline.current = tl;
       tl.fromTo(
         "#elapsed",
-        { scaleX: 0 },
-        { scaleX: 1, duration, ease: "none" },
+        { scaleX: beat / 3 },
+        { scaleX: (beat + 1) / 3, duration, ease: "none" },
         0,
       );
-      if (!reduced) {
-        tl.from(
-          ".piece",
+      if (reduced) return;
+      if (architecture) {
+        const path = document.querySelectorAll<SVGPathElement>(".route")[beat];
+        const chips = document.querySelectorAll(".courier");
+        const dist = path.getTotalLength(),
+          travel = { v: 0 };
+        tl.to(
+          travel,
           {
-            immediateRender: false,
-            y: -22,
-            opacity: 0.25,
-            stagger: 0.11,
-            duration: 0.58,
-            ease: "back.out(1.6)",
+            v: 1,
+            duration: duration * 0.87,
+            ease: "power1.inOut",
+            onUpdate: () => {
+              chips.forEach((chip, j) => {
+                const fraction = Math.max(
+                  0,
+                  Math.min(1, travel.v * 1.24 - j * 0.12),
+                );
+                const pt = path.getPointAtLength(dist * fraction);
+                chip.setAttribute("transform", `translate(${pt.x} ${pt.y})`);
+              });
+            },
           },
           0,
         );
-        if (i === 0 && s !== 4)
-          tl.fromTo(
-            ".steam",
-            { immediateRender: false, y: 5, opacity: 0.2 },
-            { y: -5, opacity: 0.95, repeat: 5, yoyo: true, duration: 1.1 },
-            0,
-          );
-        if ((i === 9 || i === 11) && s !== 4)
-          tl.fromTo(
-            ".curve",
-            {
-              immediateRender: false,
-              strokeDasharray: 400,
-              strokeDashoffset: 400,
-            },
-            { immediateRender: false, strokeDashoffset: 0, duration: 1.2 },
-            0,
-          );
-      }
-      if (!reduced && i === 0 && s !== 4) {
+        tl.to(path, { strokeDashoffset: -66, duration, ease: "none" }, 0);
+      } else {
+        const card = document.querySelectorAll(".card")[beat];
         tl.fromTo(
-          ".priceChip",
-          { immediateRender: false, opacity: 0, y: 0 },
-          { opacity: 1, y: 40, stagger: 0.17, duration: 0.4 },
-          1.25,
+          card,
+          { y: -9, opacity: 0.45 },
+          { y: 0, opacity: 1, duration: 0.58, immediateRender: false },
+          0,
         );
-        tl.to(
-          ".priceChip",
-          {
-            x: (j: number) => (j - (x - 1) / 2) * 38,
-            y: 150,
-            stagger: 0.13,
-            duration: 0.72,
-            ease: "power2.inOut",
-          },
-          duration / 3 - 1.2,
-        );
-        tl.to(
-          ".priceChip",
-          { opacity: 0, duration: 0.22 },
-          duration / 3 + 0.25,
-        );
-      }
-      const cards = document.querySelectorAll(".card"),
-        dots = document.querySelectorAll(".packet");
-      cards.forEach((el, j) => {
-        const at = (j * duration) / 3;
-        tl.call(() => setBeat(j), [], at);
-        if (!reduced) {
-          tl.fromTo(
-            el.querySelector("rect"),
-            { immediateRender: false, stroke: "#ffbd80", strokeWidth: 3 },
+        if (beat === 0) {
+          tl.from(
+            ".piece",
             {
+              opacity: 0.35,
+              y: -16,
+              stagger: 0.12,
+              duration: 0.65,
+              ease: "back.out(1.6)",
               immediateRender: false,
-              strokeWidth: 1,
-              stroke: j === 2 ? "#74e7c2" : "#3c606d",
-              duration: duration / 3,
             },
-            at,
+            0,
           );
-          if (j)
+          if (i === 0)
+            tl.to(
+              ".steam",
+              { y: -6, opacity: 0.3, duration: 0.85, yoyo: true, repeat: 3 },
+              0,
+            );
+          if (i === 9 || i === 11)
             tl.fromTo(
-              dots[j - 1],
-              { immediateRender: false, y: 0, opacity: 1 },
-              {
-                immediateRender: false,
-                y: 30,
-                duration: 0.58,
-                ease: "power1.inOut",
-              },
-              at - 0.58,
-            ).set(dots[j - 1], { opacity: 0 }, at);
-          tl.fromTo(
-            el,
-            { immediateRender: false, opacity: 0.5, y: -5 },
-            { immediateRender: false, opacity: 1, y: 0, duration: 0.48 },
-            at,
-          );
+              ".curve",
+              { strokeDasharray: 400, strokeDashoffset: 400 },
+              { strokeDashoffset: 0, duration: 1.7, immediateRender: false },
+              0,
+            );
         }
-      });
-      tl.timeScale(speed);
-      if (playing) tl.play();
+        if (i === 0 && beat === 1 && s !== 1) {
+          tl.to(
+            ".priceChip",
+            { opacity: 1, y: 45, duration: 0.45, stagger: 0.1 },
+            0,
+          );
+          tl.to(
+            ".priceChip",
+            {
+              x: (j: number) => (j - (x - 1) / 2) * 38,
+              y: 150,
+              stagger: 0.12,
+              duration: 0.85,
+              ease: "power2.inOut",
+            },
+            1,
+          );
+          tl.to(".priceChip", { opacity: 0, duration: 0.4 }, 2.6);
+        }
+        if (beat < 2)
+          tl.fromTo(
+            document.querySelectorAll(".packet")[beat],
+            { opacity: 1, y: 0 },
+            { y: 30, duration: 0.8, immediateRender: false },
+            duration - 0.8,
+          );
+      }
     });
     return () => ctx.revert();
-  }, [revision, reduced]);
+  }, [revision, beat, reduced]);
   useLayoutEffect(() => {
-    timeline.current?.timeScale(speed).paused(!playing);
-  }, [playing, speed]);
+    let current = true;
+    const tl = timeline.current!;
+    const speak = playing && voice && canSpeak;
+    speechDone.current = !speak;
+    let watchdog: number | undefined;
+    if (speak) {
+      const u = new SpeechSynthesisUtterance(narration);
+      u.lang = "en-US";
+      u.rate = Math.min(speed, 1.6);
+      const finish = (failed: boolean) => {
+        if (!current || speechDone.current) return;
+        speechDone.current = true;
+        clearTimeout(watchdog);
+        if (failed) {
+          setNotice("Voice unavailable. Follow the highlighted captions.");
+          setVoice(false);
+        }
+        if (!failed && tl.progress() === 1) advance();
+      };
+      u.onend = () => finish(false);
+      u.onerror = () => finish(true);
+      watchdog = window.setTimeout(
+        () => finish(true),
+        Math.max(12000, narration.length * 160),
+      );
+      try {
+        speechSynthesis.speak(u);
+      } catch {
+        finish(true);
+      }
+    }
+    tl.timeScale(speed).paused(!playing);
+    if (playing && !speak && tl.progress() === 1) advance();
+    return () => {
+      current = false;
+      clearTimeout(watchdog);
+      if (speak) speechSynthesis.cancel();
+    };
+  }, [playing, speed, voice, revision, beat, reduced]);
   useEffect(() => {
     const hide = () => {
       if (document.hidden) update({ playing: false });
@@ -236,10 +316,31 @@ function Lab() {
           <small>LESSON {pad(i + 1)} / 12</small>
         </div>
         <h1>{name}</h1>
+        <nav aria-label="Learning stages">
+          {phases.map((p, j) => (
+            <button
+              key={p}
+              aria-current={j === s ? "step" : undefined}
+              onClick={() => move(i, j)}
+            >
+              {pad(j + 1)}　{p}
+            </button>
+          ))}
+        </nav>
         <div className="panes">
           <section>
             <div className="row">
-              <small>●　VISUAL LAB</small>
+              <small>●　{architecture ? "SYSTEM FLOW" : "VISUAL LAB"}</small>
+              <button
+                disabled={!canSpeak}
+                aria-pressed={voice}
+                onClick={() => {
+                  setNotice("");
+                  setVoice(!voice);
+                }}
+              >
+                {canSpeak ? (voice ? "Voice on" : "Voice off") : "Captions"}
+              </button>
               <button
                 aria-label="Playback speed"
                 onClick={() =>
@@ -258,8 +359,28 @@ function Lab() {
                 {speed}×
               </button>
             </div>
-            <Scene key={revision} i={i} s={s} rows={rows} x={x} />
-            <div className="row slider">
+            <div data-beat={beat}>
+              {architecture ? (
+                <Flow
+                  key={revision + "-" + beat}
+                  i={i}
+                  x={x}
+                  inside={s === 5}
+                  beat={beat}
+                  rows={rows}
+                />
+              ) : (
+                <Scene
+                  key={revision}
+                  i={i}
+                  s={s}
+                  rows={s === 1 ? intuition[i] : rows}
+                  x={x}
+                />
+              )}
+            </div>
+            {notice && <div>{notice}</div>}
+            <div className="row slider" hidden={s < 2 || s === 5}>
               <label htmlFor="slider">{label}</label>
               <input
                 id="slider"
@@ -300,10 +421,12 @@ function Lab() {
                 className="play"
                 data-playing={playing}
                 onClick={() =>
-                  s === 5 ? move(i, 0, true) : update({ playing: !playing })
+                  ended === revision
+                    ? move(i, 0, true)
+                    : update({ playing: !playing })
                 }
               >
-                {s === 5 ? "↺ Replay" : playing ? "Ⅱ Pause" : "Play"}
+                {ended === revision ? "↺ Replay" : playing ? "Ⅱ Pause" : "Play"}
               </button>
               <button disabled={s === 5} onClick={() => move(i, s + 1)}>
                 Next →
@@ -319,9 +442,9 @@ function Lab() {
               <small>
                 STEP {pad(s + 1)} / 06　·　{phases[s].toUpperCase()}
               </small>
-              <h2>{title}</h2>
-              <p>{body}</p>
-              {s === 2 && (
+              <h2>{headings[s]}</h2>
+              <p>{descriptions[s]}</p>
+              {s === 3 && (
                 <div
                   className="formula"
                   aria-label={formula}
@@ -330,28 +453,33 @@ function Lab() {
                   }}
                 />
               )}
-              {s !== 5 ? (
-                <aside>
-                  <small>
-                    {s === 4
-                      ? "MODEL EXAMPLE"
-                      : s === 0
-                        ? "YOUR EXAMPLE"
+
+              <aside>
+                <small>
+                  {s === 5
+                    ? "MODEL EXAMPLE"
+                    : s === 0
+                      ? "GUIDED WALKTHROUGH"
+                      : s === 1
+                        ? "INTUITION"
                         : "LIVE CALCULATION"}
-                  </small>
-                  {rows.map((t, j) => (
-                    <div
-                      key={j}
-                      className={"line " + (j === beat ? "lit" : "")}
-                    >
-                      <span>{pad(j + 1)}</span>
-                      {t}
-                    </div>
-                  ))}
-                  {s === 0 && <p className="tip">{hints[i]}</p>}
-                </aside>
-              ) : (
+                </small>
+                {rows.map((t, j) => (
+                  <div key={j} className={"line " + (j === beat ? "lit" : "")}>
+                    <span>{pad(j + 1)}</span>
+                    {t}
+                  </div>
+                ))}
+                {s === 5 && <p className="tip">{modelNotes[i]}</p>}
+                {(s === 3 || s === 4) && work[3] && (
+                  <p className="tip">{work[3]}</p>
+                )}
+              </aside>
+              {s === 5 && (
                 <>
+                  {" "}
+                  <h3>Quick check</h3>
+                  <p>{test}</p>
                   {choices.map((_, j) => {
                     const n = (j + i + 1) % 3;
                     return (
@@ -395,15 +523,33 @@ function Lab() {
           Close
         </button>
         <h2>Module 01</h2>
-        {lessons.map(([n], j) => (
-          <button
-            className={"answer " + (i === j ? "hit" : "")}
-            key={j}
-            onClick={() => jump(j)}
+        <label>
+          Engineering scenarios{" "}
+          <select
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
           >
-            {pad(j + 1)}　{n} {done.includes(j) ? "✓" : ""}
-          </button>
-        ))}
+            {["All", ...new Set(cases.map((c) => c[0]))].map((t) => (
+              <option key={t}>{t}</option>
+            ))}
+          </select>
+        </label>
+        {lessons.map(
+          ([n], j) =>
+            (category === "All" || cases[j][0] === category) && (
+              <button
+                className={"answer " + (i === j ? "hit" : "")}
+                key={j}
+                onClick={() => jump(j)}
+              >
+                {pad(j + 1)}　{n} {done.includes(j) ? "✓" : ""}
+                <br />
+                <small>
+                  {cases[j][0]} · {cases[j][1]}
+                </small>
+              </button>
+            ),
+        )}
       </dialog>
     </>
   );

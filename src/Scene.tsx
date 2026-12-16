@@ -163,35 +163,10 @@ export function Scene({
 }) {
   return (
     <svg viewBox="0 0 540 395" role="img" aria-label={rows.join(" then ")}>
-      {s === 4 ? (
-        <>
-          {["Input", "Operation", "Output"].map((t, j) => (
-            <g key={t} className="piece">
-              <rect
-                x={26 + j * 172}
-                y="38"
-                width="144"
-                height="66"
-                rx="15"
-                fill="#28505d"
-              />
-              <text x={98 + j * 172} y="78" fill={mint}>
-                {t}
-              </text>
-              {j < 2 && (
-                <text x={184 + j * 172} y="78">
-                  →
-                </text>
-              )}
-            </g>
-          ))}
-        </>
-      ) : (
-        <Picture i={i} x={x} />
-      )}
+      <Picture i={i} x={x} />
       {rows.map((t, j) => (
         <g key={j}>
-          <g className="card">
+          <g className="card" data-index={j}>
             <rect
               x="42"
               y={155 + 88 * j}
@@ -229,7 +204,7 @@ export function Scene({
         </g>
       ))}
       {i === 0 &&
-        s !== 4 &&
+        s !== 1 &&
         Array.from({ length: x }, (_, j) => (
           <g key={j} transform="translate(270 82)">
             <g

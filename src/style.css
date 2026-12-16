@@ -274,3 +274,64 @@ dialog::backdrop {
   border-top: 1px solid #cedfda;
   padding-top: 12px;
 }
+nav {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+nav button {
+  flex: auto;
+  padding: 10px 6px;
+  font-size: 13px;
+}
+nav [aria-current],
+button[aria-pressed="true"] {
+  background: #106b61;
+  color: white;
+}
+select {
+  border: 1px solid #aec7c2;
+  border-radius: 8px;
+  padding: 7px;
+}
+h3 {
+  font-weight: bold;
+  margin-top: 20px;
+}
+.slider[hidden] {
+  display: none;
+}
+[data-beat="0"] [data-index="0"] rect,
+[data-beat="1"] [data-index="1"] rect,
+[data-beat="2"] [data-index="2"] rect {
+  stroke: #ffbf84;
+  stroke-width: 3;
+}
+.card rect {
+  transition: stroke 0.3s;
+}
+section button[aria-pressed] {
+  margin-left: auto;
+}
+article {
+  padding: 26px;
+}
+aside {
+  margin-top: 14px;
+}
+.line {
+  font-size: 15px;
+}
+@media (max-width: 640px) {
+  nav button {
+    width: 31%;
+    font-size: 11px;
+  }
+  .panes section small {
+    letter-spacing: 0;
+  }
+  .line {
+    font-size: 14px;
+  }
+}

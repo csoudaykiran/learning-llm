@@ -20,12 +20,12 @@ type Lesson = [
 export const lessons = topics as Lesson[];
 export const model = modelExamples as ((v: number) => string[])[];
 export const phases = [
-  "Discover",
-  "Calculate",
-  "Formula",
-  "Experiment",
-  "In an LLM",
-  "Check",
+  "Problem",
+  "Intuition",
+  "Visual explanation",
+  "Mathematics",
+  "Playground",
+  "LLM application",
 ];
 export const equations = [
   "T=3x",
@@ -67,7 +67,7 @@ export const usePlayer = create<Player>((set) => ({
     set((s) => ({
       lesson,
       step,
-      playing: playing && step < 5,
+      playing,
       revision: s.revision + 1,
     })),
 }));

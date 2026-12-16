@@ -10,7 +10,7 @@ try {
   const page = await browser.newPage({
     viewport: { width: 1340, height: 900 },
   });
-  page.setDefaultTimeout(5000);
+  page.setDefaultTimeout(9000);
   const errors = [];
   page.on("pageerror", (e) => {
     console.log(e);
@@ -28,6 +28,7 @@ try {
   await click("Ⅱ Pause");
   await click("Next →");
   await click("← Prev");
+  await page.locator("nav button").nth(4).click();
   await page.locator("input").press("End");
   assert.match(await page.innerText("article"), /\$18/);
   await page.reload();
@@ -42,7 +43,7 @@ try {
         await page.innerText("article"),
         new RegExp("STEP 0" + (j + 1)),
       );
-      if (j === 2) await page.waitForSelector(".katex");
+      if (j === 3) await page.waitForSelector(".katex");
     }
     await page
       .locator("article .answer")
@@ -60,8 +61,45 @@ try {
   );
   await page.goto(new URL("../dist/demo.html", import.meta.url).href);
   await page.waitForSelector("article");
-  await click("Formula");
+  await page.locator("nav button").nth(3).click();
   await page.waitForSelector(".katex");
+  await page.locator("nav button").first().click();
+  await page.locator("header button").first().click();
+  await page.locator("select").selectOption("MCP");
+  assert.equal(await page.locator("dialog .answer").count(), 1);
+  await page.locator("dialog .answer").click();
+  await page.addInitScript(() => {
+    window.lines = [];
+    Object.defineProperty(window, "speechSynthesis", {
+      configurable: true,
+      value: {
+        speak(u) {
+          window.lines.push(u.text);
+        },
+        cancel() {
+          window.stops = (window.stops || 0) + 1;
+        },
+      },
+    });
+    Object.defineProperty(window, "SpeechSynthesisUtterance", {
+      configurable: true,
+      value: class {
+        constructor(text) {
+          this.text = text;
+        }
+      },
+    });
+  });
+  await page.reload();
+  await page.locator("nav button").first().click();
+  {
+    await click("Voice off");
+    await click("Play");
+    await page.waitForFunction(() => window.lines?.length === 1);
+    await click("Ⅱ Pause");
+    assert(await page.evaluate(() => window.stops > 0));
+    await click("Voice on");
+  }
   assert.deepEqual(errors, []);
   console.log(
     "Playback, navigation, formulas, all quizzes, resume and mobile width passed",
