@@ -23,9 +23,10 @@
   "history": [
     "0.1.0 browser-native Module 1 prototype",
     "0.2.0 React and TypeScript player, synchronized GSAP scenes, KaTeX, offline export and Playwright checks",
-    "0.3.0 Six guided stages, optional narrated cues, engineering case filters and animated request / response paths. Quiz integrated into stage six."
+    "0.3.0 Six guided stages, optional narrated cues, engineering case filters and animated request / response paths. Quiz integrated into stage six.",
+    "Beginner review across 12 lessons. Added operation explanations, symbol keys, two-input comparisons and learner-controlled playback."
   ],
-  "resume": "Collect learner feedback on the 12 simulations. Check speech quality on the reviewer device. Module 2 is planned for linear algebra.",
+  "resume": "Observe first-time learners using the comparison and line replay controls. Check which terms still need explanation.",
   "checks": [
     "npm test",
     "npm run build",

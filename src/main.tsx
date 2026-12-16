@@ -1,3 +1,4 @@
+import { guides, symbols } from "./guide";
 import { Flow } from "./Flow";
 import { cases, modelNotes, intuition } from "./stories";
 import { useRef, useLayoutEffect, useState, useEffect } from "react";
@@ -45,36 +46,30 @@ function Lab() {
   const work = calc(x);
   const story = cases[i];
   const architecture = s === 0 || s === 5;
+  const guide = guides[i];
   const headings = [
-    story[1],
+    guide[0],
     question,
     "Follow each operation",
-    "Read the mathematics",
+    "What do the symbols mean?",
     "Try a different input",
     "How this connects to an LLM",
   ];
-  const explanation =
-    meaning +
-    ([
-      " T is the total price.",
-      "",
-      "",
-      "",
-      "",
-      "",
-      " Here μ means the mean and x is one observation.",
-      "",
-      " R means rain and C means clouds.",
-    ][i] || "");
+  const explanation = symbols[i];
+  const other = power
+    ? x === max
+      ? x / 2
+      : x * 2
+    : x === max
+      ? x - Number(stride)
+      : x + Number(stride);
   const descriptions = [
     story[0] + " · " + name,
-    "Think about an everyday example.",
+    why,
     hints[i],
     explanation,
-    "Predict the answer first. Drag the slider to change " +
-      label.toLowerCase() +
-      ". Then press Play to follow the new calculation.",
-    link,
+    guide[4],
+    guide[5],
   ];
   const rows = [
     story.slice(2, 5),
@@ -98,15 +93,23 @@ function Lab() {
   const cue =
     s < 2
       ? rows[beat]
-      : [
-          s === 3 ? explanation : s === 5 ? link : descriptions[s],
-          s === 5 ? modelNotes[i] : "Now follow the middle operation.",
-          s === 4
-            ? "Compare this result with your prediction."
-            : "Here is the result.",
-        ][beat] +
-        " " +
-        rows[beat];
+      : s === 5
+        ? [guide[5], modelNotes[i], "The model example gives"][beat] +
+          " " +
+          rows[beat]
+        : (s === 3 && beat === 0 ? explanation + " " : "") +
+          guide[beat + 1] +
+          " " +
+          rows[beat];
+  const [single, setSingle] = useState(-1);
+  const [take, setTake] = useState(0);
+  const playLine = (j: number) => {
+    setSingle(revision);
+    setCursor({ revision, beat: j });
+    setTake((v) => v + 1);
+    setEnded(-1);
+    update({ playing: true });
+  };
   const narration = (s === 0 && beat === 0 ? headings[0] + " " + cue : cue)
     .replaceAll("×", " times ")
     .replaceAll("÷", " divided by ")
@@ -118,8 +121,8 @@ function Lab() {
   const timeline = useRef<gsap.core.Timeline | null>(null);
   const speechDone = useRef(true);
   const advance = () => {
-    if (beat < 2) setCursor({ revision, beat: beat + 1 });
-    else if (s < 5) move(i, s + 1, true);
+    if (beat < 2 && single !== revision)
+      setCursor({ revision, beat: beat + 1 });
     else {
       update({ playing: false });
       setEnded(revision);
@@ -194,7 +197,7 @@ function Lab() {
           if (i === 0)
             tl.to(
               ".steam",
-              { y: -6, opacity: 0.3, duration: 0.85, yoyo: true, repeat: 3 },
+              { y: -6, opacity: 0.3, duration: 0.85, yoyo: true, repeat: 0 },
               0,
             );
           if (i === 9 || i === 11)
@@ -234,7 +237,7 @@ function Lab() {
       }
     });
     return () => ctx.revert();
-  }, [revision, beat, reduced]);
+  }, [revision, beat, reduced, take]);
   useLayoutEffect(() => {
     let current = true;
     const tl = timeline.current!;
@@ -274,7 +277,7 @@ function Lab() {
       clearTimeout(watchdog);
       if (speak) speechSynthesis.cancel();
     };
-  }, [playing, speed, voice, revision, beat, reduced]);
+  }, [playing, speed, voice, revision, beat, reduced, take]);
   useEffect(() => {
     const hide = () => {
       if (document.hidden) update({ playing: false });
@@ -362,7 +365,7 @@ function Lab() {
             <div data-beat={beat}>
               {architecture ? (
                 <Flow
-                  key={revision + "-" + beat}
+                  key={revision + "-" + beat + "-" + take}
                   i={i}
                   x={x}
                   inside={s === 5}
@@ -422,7 +425,7 @@ function Lab() {
                 data-playing={playing}
                 onClick={() =>
                   ended === revision
-                    ? move(i, 0, true)
+                    ? move(i, s, true)
                     : update({ playing: !playing })
                 }
               >
@@ -443,7 +446,25 @@ function Lab() {
                 STEP {pad(s + 1)} / 06　·　{phases[s].toUpperCase()}
               </small>
               <h2>{headings[s]}</h2>
-              <p>{descriptions[s]}</p>
+              {s !== 1 && <p>{descriptions[s]}</p>}
+              {s === 4 && (
+                <div className="compare">
+                  <strong>{label}</strong>
+                  <p>
+                    At {x} → {work[2]}
+                    <br />
+                    At {other} → {calc(other)[2]}
+                  </p>
+                  <button
+                    onClick={() => {
+                      update({ inputs: { ...inputs, [i]: other } });
+                      move(i, s);
+                    }}
+                  >
+                    Try {other}
+                  </button>
+                </div>
+              )}
               {s === 3 && (
                 <div
                   className="formula"
@@ -454,6 +475,10 @@ function Lab() {
                 />
               )}
 
+              <div className="instructions">
+                Play stops at the end of this stage. Select any line to hear or
+                watch just that step.
+              </div>
               <aside>
                 <small>
                   {s === 5
@@ -465,10 +490,19 @@ function Lab() {
                         : "LIVE CALCULATION"}
                 </small>
                 {rows.map((t, j) => (
-                  <div key={j} className={"line " + (j === beat ? "lit" : "")}>
+                  <button
+                    key={j}
+                    onClick={() => playLine(j)}
+                    className={"line " + (j === beat ? "lit" : "")}
+                  >
                     <span>{pad(j + 1)}</span>
-                    {t}
-                  </div>
+                    <div>
+                      {s >= 2 && s <= 4 && (
+                        <div className="guide">{guide[j + 1]}</div>
+                      )}
+                      {t}
+                    </div>
+                  </button>
                 ))}
                 {s === 5 && <p className="tip">{modelNotes[i]}</p>}
                 {(s === 3 || s === 4) && work[3] && (

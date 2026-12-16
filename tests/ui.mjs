@@ -26,6 +26,11 @@ try {
   await click("Play");
   await page.waitForSelector(".line:nth-child(3).lit");
   await click("Ⅱ Pause");
+  await page.locator(".line").last().click();
+  await page
+    .getByRole("button", { name: "↺ Replay" })
+    .waitFor({ timeout: 15000 });
+  assert.match(await page.innerText("article"), /STEP 01/);
   await click("Next →");
   await click("← Prev");
   await page.locator("nav button").nth(4).click();
