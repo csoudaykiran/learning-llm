@@ -47,7 +47,7 @@ function mathInfo(mode:Lesson["mode"],value:number){
  switch(mode){
  case "capacity":return [`Patterns = 2^${value} = ${2**value}`,`print(2 ** ${value})`];
  case "binary":return [`${binary(value,4)}₂ = ${bitWeights(4).map((w,i)=>w*Number(binary(value,4)[i])).join(" + ")} = ${value}`,`print(int("${binary(value,4)}", 2))`];
- case "signed":return [`signed(1101) = -8 + 4 + 0 + 1 = -3. Current: ${signed4(value)}`,`x = ${value}\nprint(x - 16 if x >= 8 else x)`];
+ case "signed":return [`${binary(value,4)}₂ = ${[-8,4,2,1].map((w,i)=>w*Number(binary(value,4)[i])).join(" + ")} = ${signed4(value)}`,`x = ${value}\nprint(x - 16 if x >= 8 else x)`];
  case "fraction":return [`Fractional weights: 1/2, 1/4, 1/8, 1/16. Current: ${fmt(value/16)}`,`bits = "${binary(value,4)}"\nprint(sum(int(b) * 2**(-i-1) for i,b in enumerate(bits)))`];
  case "floating":return [`value = +1.5 × 2^${value} = ${fmt(1.5*2**value)}`,`print(1.5 * 2 ** (${value}))`];
  case "precision":case "recap":return [`quantize(0.73, ${fmt(quantStep(value))}) = ${fmt(rounded(.73,quantStep(value)))}`,`step = ${quantStep(value)}\nprint(round(0.73 / step) * step)`];
