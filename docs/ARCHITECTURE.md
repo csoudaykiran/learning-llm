@@ -12,3 +12,8 @@ Vite outputs dist. offline.mjs also embeds the compiled CSS and JavaScript into 
 ## Number Systems chapter-by-chapter structure (design preview)
 
 `chapters/01-number-systems/` contains chapter documentation and the expansion roadmap. `src/chapters/01-number-systems/content.ts` owns typed numbered session data and pure numerical helpers. `NumberSystemsChapter.tsx` owns the new interactive storyboards, navigation, quiz feedback and separate progress; `chapter.css` scopes its visual style. The default App route opens the new chapter. `#/legacy` retains the existing components, mathematical engine and Mini Transformer without discarding historical progress. The new chapter route is `#/chapter/01/1.1` through `#/chapter/01/1.9`.
+
+
+### Intuition revision, current entry point
+
+The app now defaults to `src/chapters/01-number-systems/IntuitionSession.tsx` at `#/chapter/01/module/01/session/01-intuition`. Six typed scenes and tested pure calculations live in `intuition.ts`; responsive scoped styling lives in `intuition.css`. Continuous animation is controlled by a shared 0–100 timeline. Scrubbing works in either direction and automatically pauses playback. Play, Pause, Replay and Next step are directly **below** the visual canvas. Historical nine-screen prototype `#/chapter/01/1.1` and full legacy course `#/legacy` are retained. Canonical curriculum docs follow `chapters/01-mathematical-foundations/01-number-systems/01-intuition`.
