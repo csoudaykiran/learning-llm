@@ -1,4 +1,5 @@
 import { NumberSystemsChapter } from "./chapters/01-number-systems/NumberSystemsChapter";
+import { IntuitionSession } from "./chapters/01-number-systems/IntuitionSession";
 import { Session } from "./components/Session";
 import { Cap } from "./components/Cap";
 import { levels, Tabs, pad } from "./components/shared";
@@ -72,4 +73,4 @@ function LegacyApp() {
   );
 }
 
-export function App(){const [legacy,setLegacy]=useState(()=>location.hash.startsWith("#/legacy"));useEffect(()=>{const h=()=>setLegacy(location.hash.startsWith("#/legacy"));window.addEventListener("hashchange",h);return()=>window.removeEventListener("hashchange",h)},[]);return legacy?<><div style={{padding:"12px",textAlign:"center",background:"#e0f4eb"}}><a href="#/chapter/01/1.1">← View the new Chapter 1 learning studio</a></div><LegacyApp/></>:<NumberSystemsChapter/>}
+export function App(){const [hash,setHash]=useState(()=>location.hash);useEffect(()=>{const sync=()=>setHash(location.hash);window.addEventListener("hashchange",sync);return()=>window.removeEventListener("hashchange",sync)},[]);if(hash.startsWith("#/legacy"))return <><div style={{padding:"12px",textAlign:"center",background:"#e0f4eb"}}><a href="#/chapter/01/module/01/session/01-intuition">← Back to Number Systems: Intuition</a></div><LegacyApp/></>;if(/^#\/chapter\/01\/1\./.test(hash))return <NumberSystemsChapter/>;return <IntuitionSession/>}
