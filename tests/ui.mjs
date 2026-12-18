@@ -16,7 +16,7 @@ try {
     console.log(e);
     errors.push(e);
   });
-  await page.goto(server.resolvedUrls.local[0]);
+  await page.goto(server.resolvedUrls.local[0] + "#/legacy");
   const click = async (t) =>
     page.getByRole("button", { name: t, exact: true }).click();
   await page.waitForSelector("article");
@@ -90,7 +90,7 @@ try {
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   );
-  await page.goto(new URL("../dist/demo.html", import.meta.url).href);
+  await page.goto(new URL("../dist/demo.html", import.meta.url).href + "#/legacy");
   await page.waitForSelector("article");
   await page.locator(".choice").first().click();
   await page.locator("input").fill("-0.5");
@@ -98,6 +98,28 @@ try {
   await click("Next step");
   await page.locator(".mastery").first().click();
   await page.getByText(/Solved!/).waitFor();
+  // The numbered Chapter 01 lives alongside the preserved legacy labs.
+  await page.goto(server.resolvedUrls.local[0] + "#/chapter/01/1.1");
+  await page.getByText("How many numbers fit in memory?").waitFor();
+  assert.equal(await page.locator(".ns-sidebar nav button").count(), 9);
+  assert.match(await page.innerText(".ns-roadmap"), /1\.9/);
+  await page.getByRole("button", { name: "16 patterns" }).click();
+  const nextFrame = page.getByRole("button", { name: "Next frame →" });
+  for (let frame = 0; frame < 3; frame++) await nextFrame.click();
+  await page.getByText(/1 of 9 mastered/).waitFor();
+  await page.locator(".ns-sidebar nav button").nth(1).click();
+  await page.getByText("How does binary count?").waitFor();
+  const beforeBits = await page.locator(".ns-bit-grid .ns-bit b").allTextContents();
+  await page.locator(".ns-bit-grid button").first().click();
+  const afterBits = await page.locator(".ns-bit-grid .ns-bit b").allTextContents();
+  assert.notDeepEqual(beforeBits, afterBits);
+  await page.getByRole("button", { name: "Show the math" }).click();
+  assert.match(await page.innerText(".ns-view-panel"), /2/);
+  await page.locator(".ns-sidebar nav button").nth(2).click();
+  assert.match(await page.innerText(".ns-visual"), /signed/);
+  await page.setViewportSize({width:375,height:800});
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "New chapter mobile overflow");
+  await page.screenshot({path:"/tmp/chapter-01-mobile.png"});
   assert.deepEqual(errors, []);
   console.log(
     "Ten predictions, challenges, capstone, GPT-2, saved badge and offline startup passed",
