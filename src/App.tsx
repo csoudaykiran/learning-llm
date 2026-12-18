@@ -71,4 +71,5 @@ function LegacyApp() {
     </>
   );
 }
-\nexport function App(){const [legacy,setLegacy]=useState(()=>location.hash.startsWith("#/legacy"));useEffect(()=>{const h=()=>setLegacy(location.hash.startsWith("#/legacy"));window.addEventListener("hashchange",h);return()=>window.removeEventListener("hashchange",h)},[]);return legacy?<><div style={{padding:"12px",textAlign:"center",background:"#e0f4eb"}}><a href="#/chapter/01/1.1">← View the new Chapter 1 learning studio</a></div><LegacyApp/></>:<NumberSystemsChapter/>}\n
+
+export function App(){const [legacy,setLegacy]=useState(()=>location.hash.startsWith("#/legacy"));useEffect(()=>{const h=()=>setLegacy(location.hash.startsWith("#/legacy"));window.addEventListener("hashchange",h);return()=>window.removeEventListener("hashchange",h)},[]);return legacy?<><div style={{padding:"12px",textAlign:"center",background:"#e0f4eb"}}><a href="#/chapter/01/1.1">← View the new Chapter 1 learning studio</a></div><LegacyApp/></>:<NumberSystemsChapter/>}
