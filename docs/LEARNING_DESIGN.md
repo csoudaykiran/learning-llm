@@ -7,3 +7,8 @@ Choose Math, Code or Picture at any point. The current input and step are shared
 Each new completion requires a prediction, a valid challenge input, the final arithmetic step, a repaired experiment and a correct reasoning answer. The reasoning check permits retries. Completion remains after experimenting again. Migrated badges keep their credit.
 
 The Mini transformer requires a correct unscaled dot product, repairing the shortened key, and identifying the largest recorded weight in the sat row. Dragging an arrow restarts the practice calculation. The recorded data never follows the practice controls.
+
+
+## Numbered chapter preview
+
+For the new chapter, each 1.x session follows: story question, why it matters, moving numerical storyboard, explained control, prediction with feedback, and progressive chapter roadmap. The experiment has Play, Pause and Next frame buttons. Math and runnable Python examples accompany the live input. A session earns its independent preview completion only after a correct reasoning answer and playback through the final frame. Legacy progress retains the earlier stricter completion rules described above. Version one requires beginner review and browser accessibility verification before becoming a common design pattern.
