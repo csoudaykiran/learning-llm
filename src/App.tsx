@@ -1,9 +1,10 @@
+import { NumberSystemsChapter } from "./chapters/01-number-systems/NumberSystemsChapter";
 import { Session } from "./components/Session";
 import { Cap } from "./components/Cap";
 import { levels, Tabs, pad } from "./components/shared";
 import { useState, useEffect } from "react";
 import { initial, save, ids } from "./progress";
-export function App() {
+function LegacyApp() {
   const [i, go] = useState(initial.i),
     [level, L] = useState(initial.level),
     [done, mark] = useState(initial.done);
@@ -70,3 +71,4 @@ export function App() {
     </>
   );
 }
+\nexport function App(){const [legacy,setLegacy]=useState(()=>location.hash.startsWith("#/legacy"));useEffect(()=>{const h=()=>setLegacy(location.hash.startsWith("#/legacy"));window.addEventListener("hashchange",h);return()=>window.removeEventListener("hashchange",h)},[]);return legacy?<><div style={{padding:"12px",textAlign:"center",background:"#e0f4eb"}}><a href="#/chapter/01/1.1">← View the new Chapter 1 learning studio</a></div><LegacyApp/></>:<NumberSystemsChapter/>}\n
