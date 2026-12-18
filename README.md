@@ -1,5 +1,13 @@
 # LLM Math Lab • Number Systems
 
+## New Chapter 01 design preview
+
+The home page now opens **Chapter 01: Number Systems**, an original nine-session learning studio (**1.1–1.9**) with moving numerical storyboards, adjustable bits and precision, beginner explanations, predictions, and a progressively revealed chapter roadmap. See the [chapter folder](chapters/01-number-systems/README.md) and [design rules](docs/CHAPTER_DESIGN_V1.md).
+
+**Existing full lab** in the new chapter header opens the prior ten-lesson course and Mini Transformer at `#/legacy`; their progress and source remain intact. The new chapter stores its progress under a separate key. The new design is the first review version, not yet the final chapter template.
+
+
+
 How does a computer put a word on a map? Start with a single coordinate and follow what happens when that coordinate must fit in limited memory. This release focuses on one module.
 
 ## Run locally
