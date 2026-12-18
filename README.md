@@ -1,14 +1,14 @@
 # LLM Math Lab • Number Systems
 
-## New Chapter 01 design preview
+## New Chapter → Module → Session review
 
-The home page now opens **Chapter 01: Number Systems**, an original nine-session learning studio (**1.1–1.9**) with moving numerical storyboards, adjustable bits and precision, beginner explanations, predictions, and a progressively revealed chapter roadmap. See the [chapter folder](chapters/01-number-systems/README.md) and [design rules](docs/CHAPTER_DESIGN_V1.md).
+**Chapter 01: Mathematical Foundations → Module 01: Number Systems → Session 01: Intuition** is the only active redesigned session. It contains six conceptual scenes, each with a question, why it matters, a numerical visual, controls **below the animation**, and a frame scrubber that moves backward or forward.
 
-**Existing full lab** in the new chapter header opens the prior ten-lesson course and Mini Transformer at `#/legacy`; their progress and source remain intact. The new chapter stores its progress under a separate key. The new design is the first review version, not yet the final chapter template.
+[Read the actual hierarchy and review checklist](chapters/01-mathematical-foundations/01-number-systems/01-intuition/README.md).
 
+Open the live application at [learning-llm-five.vercel.app](https://learning-llm-five.vercel.app/#/chapter/01/module/01/session/01-intuition).
 
-
-How does a computer put a word on a map? Start with a single coordinate and follow what happens when that coordinate must fit in limited memory. This release focuses on one module.
+Earlier design: the numbered nine-scene prototype remains addressable at `#/chapter/01/1.1`; the original ten-lesson course and Mini Transformer remain at `#/legacy`. Both are preserved for comparison. Their existing progress is unaffected.
 
 ## Run locally
 
