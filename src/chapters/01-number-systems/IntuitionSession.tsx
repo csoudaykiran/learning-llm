@@ -23,7 +23,7 @@ function Frame({beat,progress,bits}:{beat:number;progress:number;bits:number}){
 }
 export function IntuitionSession(){
  const [beat,B]=useState(0),[position,P]=useState(0),[playing,Play]=useState(false),[bits,Bits]=useState(4),[choice,Choice]=useState(-1);
- const progress=position/100,one=intuitionBeats[beat],correct=beat===0?1:beat===1?0:beat===2?2:beat===3?1:beat===4?0:2;
+ const progress=position/100,one=intuitionBeats[beat],correct=[1,0,2,1,2,2][beat];
  const options=[["4","16","32"],["Less weight-only storage","More weight-only storage","The same"],["The value is always exact","The model changes its number of weights","The stored value can differ"],["Every operation must use INT4","Different operations may need different precision","Precision never matters"],["FP32 stopped being useful","Only integer formats remain","New formats widened the choices"],["Four times faster automatically","All processors support every format","Hardware support and conversion matter"]];
  const whyAnswer=["Four bits give 2⁴ = 16 possible bit patterns.","Lower bit width reduces the theoretical weight-only storage for the same number of weights.","A representation has limited values; rounding can change the stored result.","Different training and inference operations can choose different numerical formats.","Newer formats add choices, but older formats still have important uses.","Speed depends on hardware instructions, memory movement and conversions."][beat];
  useEffect(()=>{if(!playing)return;let last=performance.now(),id=0;const tick=(now:number)=>{const dt=now-last;last=now;P(v=>Math.min(100,v+dt/duration*100));id=requestAnimationFrame(tick)};id=requestAnimationFrame(tick);return()=>cancelAnimationFrame(id)},[playing]);
