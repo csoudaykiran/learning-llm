@@ -120,6 +120,33 @@ try {
   await page.setViewportSize({width:375,height:800});
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "New chapter mobile overflow");
   await page.screenshot({path:"/tmp/chapter-01-mobile.png"});
+  // New scope: Chapter 01 → Module 01 Number Systems → Session 01 Intuition.
+  await page.goto(server.resolvedUrls.local[0] + "#/chapter/01/module/01/session/01-intuition");
+  await page.getByRole("heading", {name:"What can a computer represent?"}).waitFor();
+  assert.match(await page.locator(".it-aside").innerText(), /Number Systems/);
+  assert.match(await page.locator(".it-aside").innerText(), /SESSION 01/);
+  assert.equal(await page.locator(".it-aside nav button").count(),6);
+  const video = page.locator(".it-screen");
+  const transport = page.locator(".it-transport");
+  const videoRect = await video.boundingBox(),transportRect=await transport.boundingBox();
+  assert(videoRect && transportRect && transportRect.y >= videoRect.y+videoRect.height-3,"Controls must be below animation");
+  await page.getByRole("slider", {name:"Animation frame slider"}).fill("80");
+  assert.equal(await page.getByRole("slider", {name:"Animation frame slider"}).inputValue(),"80");
+  await page.getByRole("slider", {name:"Animation frame slider"}).fill("20");
+  assert.equal(await page.getByRole("slider", {name:"Animation frame slider"}).inputValue(),"20");
+  await page.getByRole("button", {name:"Next step →"}).click();
+  assert.equal(await page.getByRole("slider", {name:"Animation frame slider"}).inputValue(),"40");
+  await page.locator(".it-aside nav button").nth(1).click();
+  await page.getByRole("heading", {name:"Why does this matter for an LLM?"}).waitFor();
+  assert.equal(await page.locator(".it-parameters input").count(),0,"Hide controls that do not affect this storyboard");
+  await page.locator(".it-aside nav button").nth(2).click();
+  await page.getByRole("heading", {name:"The precision versus efficiency trade-off"}).waitFor();
+  assert.equal(await page.locator(".it-parameters input").count(),1);
+  await page.getByRole("slider", {name:"Animation frame slider"}).fill("100");
+  assert.match(await page.locator(".it-result-row").innerText(),/Error:/);
+  await page.setViewportSize({width:375,height:800});
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"New Intuition session mobile overflow");
+  await page.screenshot({path:"/tmp/intuition-mobile.png"});
   assert.deepEqual(errors, []);
   console.log(
     "Ten predictions, challenges, capstone, GPT-2, saved badge and offline startup passed",
