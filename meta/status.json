@@ -1,12 +1,53 @@
 {
- "version":"1.2.0",
- "scope":"Number Systems only",
- "sessions":10,
- "capstone":"The cat sat",
- "storageKey":"word-map-v2",
- "migrates":"word-map-v1",
- "previous":"9488a59c6efaeccc744b1d3611bebb947be334f0",
- "completed":["Documentation reconciliation","Math extraction and validation","Component refactor","Prediction retries and misconception checks","Local progress migration","Toy and recorded attention separation","Offline and browser regression coverage"],
- "checks":["npm test","npm run build","npm run test:ui"],
- "remaining":["Observe beginner comprehension","Check keyboard and screen reader accessibility across browsers","Reproduce recorded measurements independently before changing model fixtures"]
+  "version": "1.2.0",
+  "scope": "Number Systems only",
+  "sessions": 10,
+  "capstone": "The cat sat",
+  "storageKey": "word-map-v2",
+  "migrates": "word-map-v1",
+  "previous": "9488a59c6efaeccc744b1d3611bebb947be334f0",
+  "completed": [
+    "Documentation reconciliation",
+    "Math extraction and validation",
+    "Component refactor",
+    "Prediction retries and misconception checks",
+    "Local progress migration",
+    "Toy and recorded attention separation",
+    "Offline and browser regression coverage"
+  ],
+  "checks": [
+    "npm test",
+    "npm run build",
+    "npm run test:ui"
+  ],
+  "remaining": [
+    "Observe beginner comprehension",
+    "Check keyboard and screen reader accessibility across browsers",
+    "Reproduce recorded measurements independently before changing model fixtures",
+    "Review numbered chapter on mobile",
+    "Observe Play/Pause/Next frame transitions",
+    "Check incorrect answer, reset and progress gates in browser",
+    "Obtain learner feedback before using layout for other chapters"
+  ],
+  "chapterDesign": {
+    "version": "v1-review",
+    "chapter": "01-number-systems",
+    "sessionIds": [
+      "1.1",
+      "1.2",
+      "1.3",
+      "1.4",
+      "1.5",
+      "1.6",
+      "1.7",
+      "1.8",
+      "1.9"
+    ],
+    "activeByDefault": true,
+    "legacyRoute": "#/legacy",
+    "newRoute": "#/chapter/01/1.1",
+    "progressKey": "learning-llm-number-systems-chapter-1-v1",
+    "source": "src/chapters/01-number-systems",
+    "status": "committed; browser feedback and verification pending"
+  }
 }
