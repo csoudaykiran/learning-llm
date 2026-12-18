@@ -7,3 +7,8 @@ src/math/core.ts provides validated reusable operations. src/math/lessons.ts sup
 src/progress.ts validates local storage. The word-map-v2 summary holds the current position, reading level and completed lesson names. Per-session keys store practice state. When no summary exists, valid word-map-v1 completions migrate without losing credit. Preserve lesson names or migrate the saved keys before renaming lessons. Browser data is local to a profile and origin. A new deployment domain starts with separate progress.
 
 Vite outputs dist. offline.mjs also embeds the compiled CSS and JavaScript into dist/demo.html. Keep a single local bundle for this export.
+
+
+## Number Systems chapter-by-chapter structure (design preview)
+
+`chapters/01-number-systems/` contains chapter documentation and the expansion roadmap. `src/chapters/01-number-systems/content.ts` owns typed numbered session data and pure numerical helpers. `NumberSystemsChapter.tsx` owns the new interactive storyboards, navigation, quiz feedback and separate progress; `chapter.css` scopes its visual style. The default App route opens the new chapter. `#/legacy` retains the existing components, mathematical engine and Mini Transformer without discarding historical progress. The new chapter route is `#/chapter/01/1.1` through `#/chapter/01/1.9`.
