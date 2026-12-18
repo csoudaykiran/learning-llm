@@ -100,7 +100,7 @@ try {
   await page.getByText(/Solved!/).waitFor();
   // The numbered Chapter 01 lives alongside the preserved legacy labs.
   await page.goto(server.resolvedUrls.local[0] + "#/chapter/01/1.1");
-  await page.getByText("How many numbers fit in memory?").waitFor();
+  await page.getByRole("heading", {name:"How many numbers fit in memory?"}).waitFor();
   assert.equal(await page.locator(".ns-sidebar nav button").count(), 9);
   assert.match(await page.innerText(".ns-roadmap"), /1\.9/);
   await page.getByRole("button", { name: "16 patterns" }).click();
@@ -108,7 +108,7 @@ try {
   for (let frame = 0; frame < 3; frame++) await nextFrame.click();
   await page.getByText(/1 of 9 mastered/).waitFor();
   await page.locator(".ns-sidebar nav button").nth(1).click();
-  await page.getByText("How does binary count?").waitFor();
+  await page.getByRole("heading", {name:"How does binary count?"}).waitFor();
   const beforeBits = await page.locator(".ns-bit-grid .ns-bit b").allTextContents();
   await page.locator(".ns-bit-grid button").first().click();
   const afterBits = await page.locator(".ns-bit-grid .ns-bit b").allTextContents();
