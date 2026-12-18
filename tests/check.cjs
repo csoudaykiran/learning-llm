@@ -129,3 +129,27 @@ chapter.lessons.forEach((l,i) => {
  assert(l.why.length>60 && l.misconception.length>20, l.id+" needs learner explanation");
 });
 console.log("Chapter 1 session IDs, signed binary, precision, memory defaults and stable softmax passed");
+
+const intuition = require("../src/chapters/01-number-systems/intuition.ts");
+assert.equal(intuition.intuitionBeats.length,6);
+assert.deepEqual(intuition.intuitionBeats.map(s=>s.id),["1.1","1.2","1.3","1.4","1.5","1.6"]);
+assert.equal(intuition.capacity(4),16);
+assert.equal(intuition.capacity(8),256);
+assert.throws(()=>intuition.capacity(0));
+assert.throws(()=>intuition.capacity(2.5));
+assert.equal(intuition.weightMB(32),4);
+assert.equal(intuition.weightMB(8),1);
+assert.equal(intuition.weightMB(4),.5);
+assert.throws(()=>intuition.weightMB(0));
+assert.equal(intuition.nearest(.73,2),2/3);
+assert(Math.abs(intuition.nearest(.73,4)-.7333333333333333)<1e-12);
+for(let b=2;b<=8;b++){
+ const n=intuition.capacity(b),spacing=intuition.gridStep(b);
+ assert(Math.abs(n*spacing-spacing-1)<1e-12);
+ for(const v of [0,.19,.73,1]){
+  const y=intuition.nearest(v,b);
+  assert(y>=0 && y<=1);
+  assert(Math.abs(y-v)<=spacing/2+1e-12);
+ }
+}
+console.log("Intuition section topics, bit capacity, weight storage and quantization math passed");
