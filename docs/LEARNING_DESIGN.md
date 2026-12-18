@@ -12,3 +12,8 @@ The Mini transformer requires a correct unscaled dot product, repairing the shor
 ## Numbered chapter preview
 
 For the new chapter, each 1.x session follows: story question, why it matters, moving numerical storyboard, explained control, prediction with feedback, and progressive chapter roadmap. The experiment has Play, Pause and Next frame buttons. Math and runnable Python examples accompany the live input. A session earns its independent preview completion only after a correct reasoning answer and playback through the final frame. Legacy progress retains the earlier stricter completion rules described above. Version one requires beginner review and browser accessibility verification before becoming a common design pattern.
+
+
+### Intuition-only review scope
+
+The current default page is a single **Intuition** session inside the Number Systems module of Mathematical Foundations. Its six concept scenes explain why a numerical representation choice affects range, precision, model weight memory, operations and hardware, without teaching the following positional arithmetic session yet. The numerical viewer can be played and scrubbed backward or forward with controls below the canvas. The legacy quiz and completion logic remains separate; do not imply the new Intuition reasoning check has the same completion gate.
