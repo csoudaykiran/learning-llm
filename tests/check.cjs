@@ -109,3 +109,23 @@ assert.equal(descent(4, 2).pos, 1);
 assert(Math.abs(descent(6, 2).pos) > 2);
 const docs=fs.readFileSync('docs/CURRICULUM.md','utf8')
 for (const l of labs) assert(docs.includes(l.name))
+
+const chapter = require("../src/chapters/01-number-systems/content.ts");
+assert.equal(chapter.lessons.length, 9);
+assert.deepEqual(chapter.lessons.map(l => l.id), ["1.1","1.2","1.3","1.4","1.5","1.6","1.7","1.8","1.9"]);
+assert.deepEqual(chapter.bitWeights(4), [8,4,2,1]);
+assert.equal(chapter.signed4(13), -3);
+assert.equal(chapter.signed4(8), -8);
+assert.equal(chapter.signed4(7), 7);
+assert.equal(chapter.quantStep(2), .25);
+assert.equal(chapter.rounded(.73,.25), .75);
+assert.equal(chapter.rounded(.73,.5), .5);
+assert.equal(chapter.stablePair(1000).reduce((a,b)=>a+b,0),1);
+assert(Math.abs(chapter.stablePair(1000)[0] - 1/(1+Math.exp(-1)))<1e-12);
+chapter.lessons.forEach((l,i) => {
+ assert.equal(l.options.length,3);
+ assert(l.correct>=0 && l.correct<3);
+ assert(l.initial>=l.min && l.initial<=l.max, l.id+" default outside control");
+ assert(l.why.length>60 && l.misconception.length>20, l.id+" needs learner explanation");
+});
+console.log("Chapter 1 session IDs, signed binary, precision, memory defaults and stable softmax passed");
