@@ -114,7 +114,7 @@ try {
   const afterBits = await page.locator(".ns-bit-grid .ns-bit b").allTextContents();
   assert.notDeepEqual(beforeBits, afterBits);
   await page.getByRole("button", { name: "Show the math" }).click();
-  assert.match(await page.innerText(".ns-view-panel"), /2/);
+  assert.match(await page.innerText(".ns-view-panel"), /0101₂/);
   await page.locator(".ns-sidebar nav button").nth(2).click();
   assert.match(await page.innerText(".ns-visual"), /signed/);
   await page.setViewportSize({width:375,height:800});
