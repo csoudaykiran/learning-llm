@@ -13,3 +13,42 @@ export function capacity(bits:number){if(!Number.isInteger(bits)||bits<1||bits>1
 export function weightMB(bits:number,weights=1_000_000){if(!Number.isInteger(bits)||bits<1||!Number.isFinite(weights)||weights<0)throw Error("invalid storage");return weights*bits/8/1_000_000}
 export function gridStep(bits:number){return 1/(capacity(bits)-1)}
 export function nearest(value:number,bits:number){const step=gridStep(bits);return Math.max(0,Math.min(1,Math.round(value/step)*step))}
+
+export const intuitionDetails = [
+ {heading:"Four questions every number format must answer", points:[
+  "Range: which small and large values can the format represent?",
+  "Precision: how closely can it store numbers between the endpoints?",
+  "Memory: how many bits does each stored value require?",
+  "Hardware: can the device perform operations efficiently in this format?"
+ ],example:"Four bits have 16 patterns. The same pattern count can be assigned to different numerical values depending on the encoding."},
+ {heading:"A 70-billion-parameter weight-storage example",points:[
+  "At 32 bits per parameter: 70 billion × 4 bytes = about 280 GB.",
+  "At 16 bits: 70 billion × 2 bytes = about 140 GB.",
+  "At 8 bits: 70 billion × 1 byte = about 70 GB.",
+  "At 4 bits: 70 billion × 0.5 bytes = about 35 GB."
+ ],example:"These are theoretical weights-only figures, with decimal GB and no additional metadata. Running a model also requires memory for activation buffers, cached attention keys and values, runtime structures and sometimes optimizer states. Precision changes can affect model quality."},
+ {heading:"What do we gain and what might we lose?",points:[
+  "Keeping more distinct numerical values can reduce rounding and quantization error.",
+  "Reducing bit width decreases storage size and can reduce memory traffic.",
+  "A smaller format may have less range, less precision, or both, depending on the encoding.",
+  "Some operations are sensitive to tiny changes, while others can tolerate them."
+ ],example:"For the illustrative uniform grid between 0 and 1, four bits offer 16 positions. Real FP16, BF16 and 4-bit schemes distribute their values differently."},
+ {heading:"Why mixed precision is useful",points:[
+  "Stored inference weights may be compressed to save memory, then interpreted or converted for computation.",
+  "Matrix multiplication may use lower-precision inputs on specialized hardware.",
+  "Accumulation often uses a wider format to preserve small additions.",
+  "Optimizer states and some training updates are commonly stored at higher precision."
+ ],example:"This diagram is a conceptual training-oriented pipeline; an inference-only pipeline does not have a training weight update. Exact formats depend on each model, kernel, and GPU."},
+ {heading:"A short, selective history",points:[
+  "Early deep-learning workloads commonly used FP32 on GPUs.",
+  "FP16 acceleration expanded with specialized tensor hardware, while BF16 offered a broader exponent range.",
+  "FP8 hardware expanded lower-precision options for suitable training and inference operations.",
+  "INT8 and 4-bit weight compression techniques made many inference systems more memory efficient."
+ ],example:"The dates and sequence are illustrative milestones. Hardware availability and software adoption are not identical, and no single format universally replaces the others."},
+ {heading:"Smaller numbers are not automatically faster",points:[
+  "Memory bandwidth matters when the processor spends time waiting for numbers to arrive.",
+  "The processor must have instructions or kernels that support the chosen number format.",
+  "Converting compressed numbers into a compute format costs additional work.",
+  "A smaller format can be slower if conversion or unsupported arithmetic outweighs the bandwidth benefit."
+ ],example:"Compare the same operation on the actual target GPU and workload. A weight-storage reduction is a storage calculation, not a reliable throughput prediction."}
+] as const;
