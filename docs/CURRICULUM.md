@@ -15,3 +15,10 @@ The ordered lesson definitions in src/labs.ts drive navigation and practice. The
 | Training stability | Underflow and loss scaling | Rescue a small gradient |
 | Memory budget | Packed weights versus runtime memory | Fit 0.5 MB |
 | Mini transformer | Practice attention versus recorded GPT-2 attention | Solve, repair and compare |
+
+
+## New numbered Chapter 01 preview (under review)
+
+The redesigned entry point is [Chapter 01 · Number Systems](../chapters/01-number-systems/README.md). Numbered sessions 1.1–1.9 teach finite-bit capacity, binary counting, two's complement, binary fractions, exponent scaling, quantization precision, weight-only memory, numerically stable softmax and synthesis. The complete technical expansion backlog is in [ROADMAP.md](../chapters/01-number-systems/ROADMAP.md).
+
+The table above describes the **preserved legacy course** and Mini Transformer, which are accessible through `#/legacy`; the new numbered design does not replace those lesson definitions.
