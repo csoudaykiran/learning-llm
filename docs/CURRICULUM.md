@@ -17,8 +17,15 @@ The ordered lesson definitions in src/labs.ts drive navigation and practice. The
 | Mini transformer | Practice attention versus recorded GPT-2 attention | Solve, repair and compare |
 
 
-## New numbered Chapter 01 preview (under review)
+## Historical nine-screen preview (preserved, not the current curriculum)
 
 The redesigned entry point is [Chapter 01 · Number Systems](../chapters/01-number-systems/README.md). Numbered sessions 1.1–1.9 teach finite-bit capacity, binary counting, two's complement, binary fractions, exponent scaling, quantization precision, weight-only memory, numerically stable softmax and synthesis. The complete technical expansion backlog is in [ROADMAP.md](../chapters/01-number-systems/ROADMAP.md).
 
 The table above describes the **preserved legacy course** and Mini Transformer, which are accessible through `#/legacy`; the new numbered design does not replace those lesson definitions.
+
+
+## Current curriculum hierarchy
+
+**Chapter 01** Mathematical Foundations → **Module 01** Number Systems → **Session 01** Intuition.
+
+Session 01 covers six scenes (1.1 number system fundamentals, 1.2 LLM memory impact, 1.3 precision and efficiency, 1.4 different formats in model operations, 1.5 history, 1.6 hardware). Only this session is active for review. [Read its canonical session outline](../chapters/01-mathematical-foundations/01-number-systems/01-intuition/README.md). The deeper number-system topics are planned sessions under the same module, not existing numbered chapter sessions.
