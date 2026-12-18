@@ -61,7 +61,7 @@ export const lessons: Lesson[] = [
     preview:"Less precision can alter a weight even though the original value does not change."
   },
   {
-    id:"1.7",title:"Why do small formats save memory?",mode:"memory",initial:16,min:0,max:3,step:1,control:"Choose a storage format",
+    id:"1.7",title:"Why do small formats save memory?",mode:"memory",initial:2,min:0,max:3,step:1,control:"Choose a storage format",
     question:"Imagine an LLM layer containing one million weights. If we change storage from 32 bits to 8 bits per weight, what happens to weight storage?",
     why:"Each weight uses fewer bits, so total storage shrinks. For one million weights, FP32 uses about 4 MB and an 8-bit representation uses about 1 MB, counting weights only. Real model runtime memory also includes other data and metadata.",
     instruction:"Switch the bit width and watch the same number of weights occupy a smaller or larger memory bar.",
@@ -90,6 +90,6 @@ export const lessons: Lesson[] = [
 ];
 export const bitWeights = (count: number) => Array.from({length:count},(_,i)=>2**(count-i-1));
 export function signed4(x:number){return x>=8?x-16:x}
-export function quantStep(p:number){return 2**(1-p)}
+export function quantStep(p:number){return 2**(-p)}
 export function rounded(x:number,step:number){return Math.round(x/step)*step}
 export function stablePair(high:number){const es=[1,Math.exp(-1)];return es.map(x=>x/(es[0]+es[1]))}
