@@ -1,26 +1,29 @@
-# Reusable chapter design · Version 1 (under review)
+# Reusable lesson design · review stage
 
-## Structural contract
+## Correct curriculum nesting
 
-Each new chapter lives under `src/chapters/NN-topic/`, with a discoverable top-level `chapters/NN-topic/` folder for curriculum documentation. A chapter is divided into numbered sessions `1.1`, `1.2`, etc.
+**Chapter → Module → Session → Concept scene**.
 
-Each session must present, in order:
-1. One everyday problem that motivates the math.
-2. Why a numerical operation is necessary.
-3. A concise, genuinely beginner-readable explanation.
-4. A numerical animation with **visible incoming values and outgoing result**.
-5. A control with clear meaning and before/after consequences.
-6. A correct/incorrect reasoning check with a helpful retry.
-7. A complete but progressively revealed chapter flow beneath the experiment.
+Chapter 01 Mathematical Foundations contains Module 01 Number Systems. We are developing only **Session 01 Intuition**, whose six scenes are labeled 1.1–1.6 within that session. The former nine-screen prototype is preserved for comparison, not an approved curriculum.
 
-## Visual system
+## Session template
 
-Forest-green explanation cards, mint outputs, amber inputs, round containers and clearly labeled SVG diagrams. No copied illustrations or text. Buttons support keyboard input; animations offer manual frames and a reduced-motion alternative.
+1. Start with an authentic, short question.
+2. Explain why the operation matters to a real LLM.
+3. Use original animated visuals to move data, not merely fade elements.
+4. Explain the numerical input and result in plain language.
+5. Put **Play / Pause / Replay / Next step below the animation**.
+6. Put a **bidirectional drag-to-scrub timeline below the animation**. Scrubbing pauses playback and updates the rendered scene immediately.
+7. Expose only controls that change the displayed mathematics.
+8. Add one misconception-oriented reasoning question and a progressively revealed session map.
+9. Preserve accessible keyboard focus, reduced-motion preferences, real dimensions and responsive layout.
 
-## Accuracy
+The current review implementation is documented in [Session Intuition](../chapters/01-mathematical-foundations/01-number-systems/01-intuition/README.md).
 
-Distinguish illustrative models from exact formats. Four-bit signed ranges −8 to 7. Binary fractional positions are 1/2, 1/4, 1/8 and 1/16. The floating-point scene fixes 1.5 and varies the exponent; it is not an IEEE bit encoder. Quantization error is |target − stored|. Weight-only size does not mean runtime VRAM. Stable softmax subtracts the maximum score before exponentiation.
+## Constraints
 
-## First-module review priorities
+The visuals and explanatory writing are original. Reference websites inform scope and desired motion clarity, not copied implementations, branding, artwork or paragraphs. Preserve the preexisting reference license file. Do not treat speculative throughput multipliers as universal hardware benchmarks.
 
-Review accessibility, mobile spacing, comprehension, mathematical equivalence, animation timing and the progress gate before treating this design as reusable.
+## Quality gate
+
+Do not port remaining sessions until the user reviews Intuition and its animation quality. Before approval, verify production build, browser scrubbing backward and forward, pause/play/replay, small-screen overflow, numerical correctness and controls.
