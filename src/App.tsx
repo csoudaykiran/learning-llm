@@ -1,3 +1,4 @@
+import { Atlas } from "./atlas/Atlas";
 import { NumberSystemsChapter } from "./chapters/01-number-systems/NumberSystemsChapter";
 import { IntuitionSession } from "./chapters/01-number-systems/IntuitionSession";
 import { Session } from "./components/Session";
@@ -73,4 +74,4 @@ function LegacyApp() {
   );
 }
 
-export function App(){const [hash,setHash]=useState(()=>location.hash);useEffect(()=>{const sync=()=>setHash(location.hash);window.addEventListener("hashchange",sync);return()=>window.removeEventListener("hashchange",sync)},[]);if(hash.startsWith("#/legacy"))return <><div style={{padding:"12px",textAlign:"center",background:"#e0f4eb"}}><a href="#/chapter/01/module/01/session/01-intuition">← Back to Number Systems: Intuition</a></div><LegacyApp/></>;if(/^#\/chapter\/01\/1\./.test(hash))return <NumberSystemsChapter/>;return <IntuitionSession/>}
+export function App(){const [hash,setHash]=useState(()=>location.hash);useEffect(()=>{const sync=()=>setHash(location.hash);window.addEventListener("hashchange",sync);return()=>window.removeEventListener("hashchange",sync)},[]);if(hash.startsWith("#/atlas"))return <Atlas route={hash}/>;if(hash.startsWith("#/legacy"))return <><div style={{padding:"12px",textAlign:"center",background:"#e0f4eb"}}><a href="#/chapter/01/module/01/session/01-intuition">← Back to Number Systems: Intuition</a></div><LegacyApp/></>;if(/^#\/chapter\/01\/1\./.test(hash))return <NumberSystemsChapter/>;return <IntuitionSession/>}

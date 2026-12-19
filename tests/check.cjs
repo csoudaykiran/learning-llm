@@ -153,3 +153,32 @@ for(let b=2;b<=8;b++){
  }
 }
 console.log("Intuition section topics, bit capacity, weight storage and quantization math passed");
+
+const {encode: atlasEncode} = require('../src/atlas/math.ts');
+const {frame: atlasFrame,gate: atlasGate,scenes: atlasScenes} = require('../src/atlas/content.ts');
+assert.equal(atlasGate(),3600);
+assert.equal(atlasFrame(3,10300).p,.5);
+assert.equal(atlasFrame(3,11800).cue.op,'read');
+assert.equal(atlasFrame(3,2000).cue.op,'showTarget');
+for(const [i,s] of atlasScenes.entries()){
+  assert.equal(atlasFrame(i,-1).time,0);
+  assert.equal(atlasFrame(i,Infinity).p,1);
+  for(const c of s.cues) assert.equal(atlasFrame(i,c.startMs).cue.op,c.op);
+}
+for (const bits of [1,2,3,4,5,8,9,10,16,32]){
+  for(const span of [1,10]){
+    for(let p=0;p<=100*span;p++){
+      const r=atlasEncode(p,bits,span);
+      assert(r.error<=span/(2*r.gaps)+1e-14);
+      assert.equal(r.code.length,bits);
+      assert(Math.abs(Math.abs(r.target-r.stored)-r.error)<1e-12);
+    }
+  }
+}
+assert.equal(atlasEncode(73,4,10).pass,false);
+assert.equal(atlasEncode(73,9,10).pass,true);
+assert.equal(atlasEncode(73,2).code,'10');
+assert.equal(atlasEncode(73,4).code,'1011');
+assert.equal(atlasEncode(50,2).index,2);
+assert.throws(()=>atlasEncode(120,2));
+console.log('Atlas timeline, ties, challenge and grid bounds passed');

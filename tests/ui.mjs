@@ -1,3 +1,4 @@
+import {testAtlas} from "./atlas.mjs";
 import { chromium } from "playwright";
 import { preview } from "vite";
 import assert from "node:assert/strict";
@@ -147,6 +148,7 @@ try {
   await page.setViewportSize({width:375,height:800});
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"New Intuition session mobile overflow");
   await page.screenshot({path:"/tmp/intuition-mobile.png"});
+  await testAtlas(page,server.resolvedUrls.local[0]);
   assert.deepEqual(errors, []);
   console.log(
     "Ten predictions, challenges, capstone, GPT-2, saved badge and offline startup passed",
