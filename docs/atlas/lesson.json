@@ -1,0 +1,163 @@
+{
+  "id": "representation",
+  "version": 1,
+  "targetPercent": 73,
+  "scenes": [
+    {
+      "id": "problem",
+      "role": "setup",
+      "question": "Can we save 0.73 exactly?",
+      "bits": 2,
+      "explain": "Imagine a tiny model with one learned number. Its memory has room for two switches. We will write the number, then read it back.",
+      "change": "The target stays visible throughout the lesson.",
+      "durationMs": 7700,
+      "cues": [
+        {
+          "startMs": 0,
+          "op": "target",
+          "text": "We want to remember zero point seven three."
+        },
+        {
+          "startMs": 3500,
+          "op": "switches",
+          "text": "We have two switches. Each one can be off or on."
+        }
+      ]
+    },
+    {
+      "id": "patterns",
+      "role": "concept",
+      "question": "How many messages can two switches hold?",
+      "bits": 2,
+      "explain": "One switch gives two choices. For each first choice there are two choices for the second switch. A switch with two possible states is a bit.",
+      "change": "The pair produces four distinct labels.",
+      "durationMs": 13000,
+      "cues": [
+        {
+          "startMs": 0,
+          "op": "single",
+          "text": "Start with one switch. We can label its positions zero and one."
+        },
+        {
+          "startMs": 3500,
+          "op": "enumerate",
+          "text": "Add a second switch. Try both positions for each choice of the first one."
+        },
+        {
+          "startMs": 10000,
+          "op": "count",
+          "text": "Two times two gives us four different patterns."
+        }
+      ]
+    },
+    {
+      "id": "meaning",
+      "role": "concept",
+      "question": "Which number does each pattern represent?",
+      "bits": 2,
+      "explain": "We choose an example rule that spreads four values evenly from zero to one, including both ends. Four marks leave three gaps. This is one possible codebook.",
+      "change": "Labels now have assigned values.",
+      "durationMs": 13600,
+      "cues": [
+        {
+          "startMs": 0,
+          "op": "enumerate",
+          "text": "We have four labels, but we still need to agree on their meanings."
+        },
+        {
+          "startMs": 3800,
+          "op": "grid",
+          "text": "Place four marks from zero to one. Each gap is one third."
+        },
+        {
+          "startMs": 9800,
+          "op": "showTarget",
+          "text": "Our target is between two marks. Can any mark hold it exactly?"
+        }
+      ]
+    },
+    {
+      "id": "round",
+      "role": "decision",
+      "question": "Which mark should we use?",
+      "bits": 2,
+      "explain": "Compare the distances to the neighbors. Two thirds is closer to 0.73 than one is. Keep the original visible so we can measure what was lost.",
+      "change": "The selected code is 10. Reading it returns two thirds.",
+      "durationMs": 16000,
+      "cues": [
+        {
+          "startMs": 0,
+          "op": "showTarget",
+          "text": "Predict the nearest mark before continuing."
+        },
+        {
+          "startMs": 3600,
+          "op": "distances",
+          "text": "The left gap is about zero point zero six three. The right gap is zero point two seven."
+        },
+        {
+          "startMs": 8800,
+          "op": "snap",
+          "text": "Move a copy to the closer mark."
+        },
+        {
+          "startMs": 11800,
+          "op": "read",
+          "text": "Reading the code gives us two thirds. The missing distance is the rounding error."
+        }
+      ]
+    },
+    {
+      "id": "repair",
+      "role": "trade-off",
+      "question": "Can we get within 0.01?",
+      "bits": 4,
+      "explain": "Four bits give sixteen labels. With fifteen equal gaps the nearest value is eleven fifteenths. We meet the tolerance, but still have a small error.",
+      "change": "Only the storage budget changed. The target and endpoints stayed fixed.",
+      "durationMs": 16000,
+      "cues": [
+        {
+          "startMs": 0,
+          "op": "grid",
+          "text": "Give the same number four switches. Now we can use sixteen marks."
+        },
+        {
+          "startMs": 5000,
+          "op": "showTarget",
+          "text": "The target is still zero point seven three."
+        },
+        {
+          "startMs": 8500,
+          "op": "snap",
+          "text": "Round to the nearest available mark again."
+        },
+        {
+          "startMs": 11500,
+          "op": "read",
+          "text": "The error is about zero point zero zero three three. That is below one hundredth."
+        }
+      ]
+    },
+    {
+      "id": "cost",
+      "role": "recap",
+      "question": "Why not keep adding bits?",
+      "bits": 4,
+      "explain": "At one billion weights, raw storage rises from 250 MB to 500 MB. More choices cost memory. Real systems may use different grids and extra data.",
+      "change": "Connect the better approximation to the price of storing a model.",
+      "durationMs": 10700,
+      "cues": [
+        {
+          "startMs": 0,
+          "op": "compare",
+          "text": "We gained a closer match by doubling the bits per weight."
+        },
+        {
+          "startMs": 5200,
+          "op": "memory",
+          "text": "Repeat that choice one billion times. Now it takes another two hundred and fifty megabytes."
+        }
+      ]
+    }
+  ]
+}
