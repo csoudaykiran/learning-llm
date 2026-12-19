@@ -12,3 +12,20 @@ export function encode(percent:number, bits:number, span=1) {
 }
 export const fmt=(x:number)=>Number(x.toFixed(5)).toString();
 export const clamp=(x:number,max:number)=>Math.max(0,Math.min(max,x));
+
+// Normalized illustrations, not format decoders.
+export const layouts=['Uniform','Dense center','Growing steps'];
+export const capacities=[4,8,16,32];
+export function grid(shape:number){
+  const positive=[
+    [1,3,5,7,9,11,13,15].map(v=>v/15),
+    [.035,.11,.19,.29,.41,.56,.74,1],
+    [1,2,3,4,6,8,12,16].map(v=>v/16)
+  ][shape];
+  return [...positive.slice().reverse().map(x=>-x),...positive];
+}
+export function closest(x:number,shape:number){
+  const marks=grid(shape);
+  const stored=marks.reduce((a,b)=>Math.abs(x-b)<Math.abs(x-a)-1e-12?b:a);
+  return {stored,error:Math.abs(x-stored),index:marks.indexOf(stored)};
+}

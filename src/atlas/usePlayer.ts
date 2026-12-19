@@ -48,7 +48,7 @@ export function usePlayer(route:string){
   },[]);
   useEffect(()=>{
     const save=()=>{
-      try{localStorage.setItem(storageKey,JSON.stringify({version:1,i,ms:position.current,
+      try{localStorage.setItem(storageKey,JSON.stringify({version:2,i,ms:position.current,
         visited,passed,finished,...preferences}))}catch{/* Keep in-memory state. */}
     };
     save();

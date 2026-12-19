@@ -156,10 +156,21 @@ console.log("Intuition section topics, bit capacity, weight storage and quantiza
 
 const {encode: atlasEncode} = require('../src/atlas/math.ts');
 const {frame: atlasFrame,gate: atlasGate,scenes: atlasScenes} = require('../src/atlas/content.ts');
-assert.equal(atlasGate(),3600);
-assert.equal(atlasFrame(3,10300).p,.5);
-assert.equal(atlasFrame(3,11800).cue.op,'read');
-assert.equal(atlasFrame(3,2000).cue.op,'showTarget');
+assert.equal(atlasGate(),6000);
+assert.equal(atlasFrame(3,9000).p,.5);
+assert.equal(atlasFrame(3,12000).cue.op,'table');
+assert.equal(atlasFrame(3,2000).cue.op,'ask');
+const {grid,closest,capacities}=require('../src/atlas/math.ts');
+assert.deepEqual(capacities.map(b=>2**b),[16,256,65536,4294967296]);
+for(const shape of [0,1,2]){
+  const marks=grid(shape);
+  assert.equal(new Set(marks).size,16);
+  assert.deepEqual(marks,[...marks].sort((a,b)=>a-b));
+  for(const x of marks) assert.equal(closest(x,shape).error,0);
+  for(let k=-100;k<=100;k++) assert(Math.abs(closest(k/100,shape).error-Math.min(...marks.map(y=>Math.abs(k/100-y))))<1e-12);
+}
+assert(closest(.1,1).error<closest(.1,0).error);
+assert(closest(.87,1).error>closest(.87,0).error);
 for(const [i,s] of atlasScenes.entries()){
   assert.equal(atlasFrame(i,-1).time,0);
   assert.equal(atlasFrame(i,Infinity).p,1);

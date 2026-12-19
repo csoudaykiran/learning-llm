@@ -114,21 +114,21 @@ export function Atlas({route}:{route:string}){
         {page===1?<div className="paper"><Course player={a} open={()=>open(0)}/></div>:<>
           
           {page===0&&<>
-            <p className="leadAtlas">Can two bits remember a model weight of <b>0.73</b>?</p>
+            <p className="leadAtlas">How do we fit an infinite number line into <b>four bits</b>?</p>
             <div className="timeline" aria-label="Lesson scenes">{names.map((x,j)=><button key={x} aria-current={i===j?'step':undefined} onClick={()=>a.jump(j)}>
               <b>{j+1}</b>{x}</button>)}</div>
             <div className="panes">
               <div className="player">
                 <div className="stage">
-                  <div className="stageTop"><b>{names[i]}</b><span>{scene.bits} bits　·　{scene.bits===2?'Tiny memory':'Expanded memory'}</span></div>
+                  <div className="stageTop"><b>{names[i]}</b><span>{scene.role}</span></div>
                   <Stage f={a.f}/>
                   <div className="captionAtlas">{a.preferences.cc||a.silent?cue.text:''}</div>
                 </div>
                 <Transport a={a} full={full}/>
-                {a.blocked?<div className="predict"><b>Which mark is closest to 0.73?</b>
-                  <div className="wrapBtns">{['2/3','1','Exactly 0.73','Skip'].map(x=><button key={x} onClick={()=>a.answer(x)}>{x}</button>)}</div>
+                {a.blocked?<div className="predict"><b>How many patterns can four bits store?</b>
+                  <div className="wrapBtns">{['8','16','32','Skip'].map(x=><button key={x} onClick={()=>a.answer(x)}>{x}</button>)}</div>
                 </div>:<div className="under">
-                  <span>{a.prediction&&cue.op==='distances'?(a.prediction==='2/3'?'Good prediction. Compare the gaps.':a.prediction==='Skip'?'Watch the two distances.':'0.73 is between marks. Look for the smaller gap.'):end?(i===5?'Try the quick check below.':'Ready for the next scene?'):a.playing?'Follow the highlighted values.':'Press play or explore a scene.'}</span>
+                  <span>{a.prediction&&cue.op==='expand'?(a.prediction==='16'?'Yes. Each bit doubles the count.':a.prediction==='Skip'?'Count the rows of patterns.':'Start with one choice and double it four times.'):end?(i===5?'Try the quick check below.':'Ready for the next scene?'):a.playing?'Follow the highlighted values.':'Press play or explore a scene.'}</span>
                   <button className="blue" onClick={()=>i===5?open(2):a.jump(i+1,0,a.preferences.guided)}>{i===5?'Notebook':names[i+1]} →</button>
                 </div>}
               </div>

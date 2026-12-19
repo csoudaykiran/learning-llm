@@ -1,59 +1,54 @@
 import {useState} from 'react';
-import {Drawing,Ruler} from './Stage';
-import {encode,fmt} from './math';
+import {Compare} from './Stage';
+import {capacities,closest,fmt,grid,layouts} from './math';
 
 export function Notebook(){
-  const [percent,input]=useState(73),[bits,budget]=useState(2),[span,scale]=useState(1);
-  const [tab,view]=useState(0),[changed,edit]=useState(false);
-  const r=encode(percent,bits,span);
-  const code=`x = ${r.target}             # original number
-maximum = ${span}        # right endpoint
-bits = ${bits}
-gaps = 2 ** bits - 1
-index = int(x * gaps / maximum + 0.5)
-stored = maximum * index / gaps
-error = abs(stored - x)`;
-  function experiment(x:number,b:number,max=1){
-    input(x);budget(b);scale(max);edit(true);
-  }
+  const [percent,input]=useState(10),[shape,select]=useState(0),[tab,view]=useState(0);
+  const x=percent/100, r=closest(x,shape);
+  const code=`x = ${x}
+marks = [${grid(shape).map((v,k)=>k%4===0?'\n  '+v:v).join(', ')}
+]
+stored = min(marks, key=lambda y: round(abs(x-y), 12))
+error = abs(x-stored)
+print(stored, error)`;
   return <div className="notebook">
     <div className="paper">
       <div className="eyebrow">Notebook　/　1.1</div>
-      <h2>How do switches remember a number?</h2>
-      <p>A language model learns numbers called weights. When you save a model, the computer has to represent those weights using bits. Each bit can hold one of two states, just like a light switch.</p>
-      <h3>Build a tiny dictionary</h3>
-      <p>Two switches give four messages. A message only gets its meaning from an agreed rule. Let’s use four equally spaced values from zero to one, including the endpoints.</p>
-      <table><thead><tr><th>Code</th><th>Index</th><th>Meaning</th></tr></thead><tbody>
-        {['00','01','10','11'].map((c,j)=><tr key={c}><td>{c}</td><td>{j}</td><td>{['0','1/3','2/3','1'][j]}</td></tr>)}
+      <h2>From symbols to a number line</h2>
+      <p>A number system combines symbols with rules that let us write, save and calculate with numbers. In binary, 11 means one pair plus one single. Add one and we have a group of four, written 100.</p>
+      <h3>Four questions for any format</h3>
+      <p><b>Range</b> tells us which values fit. <b>Precision</b> tells us how close neighboring values are. <b>Memory</b> counts bits per value. <b>Speed</b> depends on how many operations the hardware can perform per second with that format.</p>
+      <h3>Why do we have to choose?</h3>
+      <p>Between 0.5 and 0.5002 lies 0.5001. We can keep taking midpoints forever. A register, a small storage space in a processor, has a fixed number of bits. Each bit doubles its possible patterns.</p>
+      <table><thead><tr><th>Bits</th><th>Patterns</th><th>Maximum distinct values</th></tr></thead><tbody>
+        {capacities.map(b=><tr key={b}><td>{b}</td><td>2<sup>{b}</sup></td><td>{(2**b).toLocaleString('en-US')}</td></tr>)}
       </tbody></table>
-      <p>There are three spaces between four marks. With this rule, code 10 means two thirds. With a different rule the same bits could stand for the integer two.</p>
-      <h3>Write 0.73, then read it back</h3>
-      <p>Multiply 0.73 by three to find its position in gap units. The result, 2.19, is closer to index 2 than index 3. Write 10. Decoding gives 2/3. We lost 19/300, about 0.06333.</p>
-      <h3>Repair the error</h3>
-      <p>Four bits give 16 codes and 15 gaps. Now 0.73 × 15 = 10.95, which rounds to 11. Code 1011 stores 11/15. The error is 1/300, below our limit of 0.01.</p>
-      <p>With one billion weights, those extra two bits cost 250 million bytes, or 250 MB. This counts packed weights alone. Real models often use other grids and additional data.</p>
+      <h3>Where should the dots go?</h3>
+      <p>With four bits we can assign a different number to each of 16 patterns. Inputs on a mark are exact. Other inputs must move to a nearby mark. Their distance is the rounding error.</p>
+      <p>Scaled INT4 uses equal steps. NF4 puts many marks near zero. In FP4, steps can grow as numbers get larger. The lab illustrates these ideas on a shared scale from −1 to 1. It uses simplified rulers, not exact encodings.</p>
+      <h3>Look at the model’s numbers</h3>
+      <p>Learned weights often form a bell shape around zero. Activations, the signals inside a network, can have more extreme values. Gradients guide learning and may vary by orders of magnitude. A format that fits one group can lose important detail in another.</p>
     </div>
     <div className="paper labbench">
-      <h2>Try a different grid</h2>
-      <p>Predict which mark will be closest. Change one input and check your prediction in each view.</p>
-      <div className="seg">{['Picture','Math','Code'].map((x,j)=><button key={x} aria-pressed={tab===j} onClick={()=>view(j)}>{x}</button>)}</div>
-      {tab===0?<div className="stage"><Drawing label={`Original ${r.target}. Stored ${fmt(r.stored)}. Error ${fmt(r.error)}.`}><Ruler percent={percent} bits={bits} span={span}/></Drawing></div>:
-        tab===1?<div className="mathbox">
-        <p>Let x be the input, b the bits and L the upper endpoint. The lower endpoint is zero.</p>
-        <p>Gaps g = 2ᵇ − 1 = {r.gaps}</p>
-        <p>Step size = L / g = {fmt(span/r.gaps)}</p>
-        <p>Index k = round(x × g / L) = round({fmt(r.target*r.gaps/span)}) = {r.index}</p>
-        <p>Stored y = L × k / g = {span*r.index}/{r.gaps}</p>
-        <p>Absolute error = |x − y| ≈ {fmt(r.error)}</p>
-        </div>:<pre>{code}</pre>}
-      <label>Original value　<b>{r.target}</b><input type="range" aria-label="Original value" min="0" max={span*100} value={percent} onChange={e=>experiment(+e.target.value,bits,span)}/></label>
-      <label>Bits　<b>{bits}</b><input type="range" aria-label="Bits" min="1" max="10" value={bits} onChange={e=>experiment(percent,+e.target.value,span)}/></label>
-      <label>Range　<select value={span} onChange={e=>experiment(Math.min(percent,100*+e.target.value),bits,+e.target.value)}><option value="1">0 to 1</option><option value="10">0 to 10</option></select></label>
-      <div className="summary" aria-live="polite">{r.count} marks · {r.gaps} gaps · Code {r.code}<br/>Read back {fmt(r.stored)} · Error {fmt(r.error)}<br/><b>{r.pass?'Below':'At or above'} 0.01</b> · {r.mb} MB per billion weights</div>
-      <h3>Break it, then repair it</h3>
-      <p>Start with 0.73 at four bits. Stretch the range to ten. Keep the wider range and add bits until the error falls below 0.01.</p>
-      <div className="wrapBtns"><button onClick={()=>experiment(73,4)}>Start challenge</button><button onClick={()=>experiment(20,4)}>Try 0.20</button><button onClick={()=>experiment(50,2)}>Try a tie</button><button onClick={()=>{experiment(73,2);edit(false)}}>Reset</button></div>
-      {changed&&<p>{r.target===.2?'Compare four and five bits. Four represents 0.20 exactly. A finer grid need not keep every old mark.':r.target===.5&&span===1?'Exactly halfway? This example chooses the mark to the right.':span===10&&percent===73&&r.pass?'Repaired! You met the limit even with the wider range.':'The farthest a number can be from a mark is half a gap.'}</p>}
+      <div className="eyebrow">Four-bit experiment</div>
+      <h2>Same 16 dots, different errors</h2>
+      <p>Predict which ruler comes closest to 0.10. The gold dot is your input. The ring shows the nearest mark.</p>
+      <div className="seg">{['Picture','Math','Code'].map((t,j)=><button key={t} aria-pressed={tab===j} onClick={()=>view(j)}>{t}</button>)}</div>
+      {tab===0?<div className="stage"><Compare x={x} shape={shape}/></div>:tab===1?<div className="mathbox">
+        <p>Input x = {x}. For each mark y, measure |x − y|. Choose the smallest distance. Ties go to the lower mark.</p>
+        <p>Nearest y ≈ {fmt(r.stored)}. Error ≈ |{x} − ({fmt(r.stored)})| ≈ {fmt(r.error)}.</p>
+        <p>Four bits give 2⁴ = 16 patterns. On the uniform ruler, the 15 gaps each span 2/15.</p>
+      </div>:<pre>{code}</pre>}
+      <label>Input　<b>{x}</b><input type="range" aria-label="Input" min="-100" max="100" value={percent} onChange={e=>input(+e.target.value)}/></label>
+      <label>Spacing　<select value={shape} onChange={e=>select(+e.target.value)}>{layouts.map((t,k)=><option key={t} value={k}>{t}</option>)}</select></label>
+      <div className="summary" aria-live="polite">16 marks · {layouts[shape]}<br/>Stored ≈ {fmt(r.stored)} · Error ≈ {fmt(r.error)}</div>
+      <table><thead><tr><th>Ruler</th><th>Nearest</th><th>Error</th></tr></thead><tbody>
+        {layouts.map((t,k)=>{const a=closest(x,k);return <tr key={t}><td><button aria-pressed={k===shape} onClick={()=>select(k)}>{t}</button></td><td>{fmt(a.stored)}</td><td>{fmt(a.error)}</td></tr>})}
+      </tbody></table>
+      <h3>Can you break the rule?</h3>
+      <p>The dense center helps at 0.10. Move to 0.87 and compare again. Which ruler reduces the error now?</p>
+      <div className="wrapBtns"><button onClick={()=>input(10)}>Try 0.10</button><button onClick={()=>input(87)}>Try 0.87</button><button onClick={()=>input(100)}>Try 1</button></div>
+      <p>{percent===87?'The uniform ruler has a mark near 0.867. Concentrating dots in the middle left a big gap here.':Math.abs(percent)===100?'All three rulers store this endpoint exactly.':'Watch how moving a mark changes which inputs are close to it.'}</p>
     </div>
   </div>;
 }
