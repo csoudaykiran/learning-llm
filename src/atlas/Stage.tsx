@@ -29,8 +29,8 @@ function Plate({x,y,code}:{x:number;y:number;code:string}){
 
 function ChipStory({f}:{f:Frame}){
   const {i,cue,p}=f;
-  const step=cue.op==='single'?0:cue.op==='enumerate'?Math.min(3,Math.floor(p*4)):3;
-  const code=i===0?'00':cue.op==='single'?(p>.5?'1':'0'):step.toString(2).padStart(2,'0');
+  const step=i===2?3:cue.op==='single'?0:cue.op==='enumerate'?Math.min(3,Math.floor(p*4)):3;
+  const code=i===0?(cue.op==='switches'&&p>.32&&p<.76?'01':'00'):cue.op==='single'?(p>.5?'1':'0'):step.toString(2).padStart(2,'0');
   const first=i===0;
   const travel=cue.op==='target'?clamp((p-.3)*1.8,1):1;
   return <>
@@ -71,7 +71,7 @@ export function Ruler({percent,bits,span=1,op='read',p=1}:{percent:number;bits:n
     <path d="M64 150H736" stroke="#629aff" strokeWidth="4" className="lit"/>
     {Array.from({length:dots},(_,j)=>{
       const k=Math.round(j*r.gaps/(dots-1)),x=64+672*k/r.gaps;
-      return <g key={j} opacity={op==='grid'?clamp(p*2-j/dots,1):1}>
+      return <g key={j} opacity={op==='grid'?0.18+0.82*clamp(p*2-j/dots,1):1}>
         <path d={`M${x} 138v24`} stroke="#a5d9ff" strokeWidth={dots>32?1:3}/>
         <circle cx={x} cy="150" r={dots>32?2:5} fill="#e4ffff"/>
         {(r.count<=4||!j||j===dots-1)&&<text x={x} y="119" fill={pale}>{j===0?0:j===dots-1?span:span===1?k+'/'+r.gaps:fmt(k*span/r.gaps)}</text>}

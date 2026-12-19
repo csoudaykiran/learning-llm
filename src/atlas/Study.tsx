@@ -25,6 +25,9 @@ export function Study({player:a}:{player:Player}){
       <div className="idea"><b>{tab===2?'Work it out':'Key idea'}</b><p>{tab===2?math[i]:insights[i]}</p></div>
       <h3>{hidden?'Before you choose':'What changed?'}</h3>
       <p>{hidden?'The ring stays at 0.73. We move only a copy.':i===4&&cue.op!=='read'?'Two more switches give four times as many marks.':scene.change}</p>
+      <details key={scene.id}><summary>Scene transcript</summary>
+        {scene.cues.map((line,k)=><p key={line.startMs}>{hidden&&k>0?'Continue after the prediction to read this part.':line.text}</p>).slice(0,hidden?2:undefined)}
+      </details>
     </>}
   </div>;
 }

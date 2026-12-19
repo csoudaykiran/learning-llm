@@ -13,7 +13,7 @@
     "commit": "62f2e7c8e98abf6151a13c8cabccbeaeda07efc6",
     "guide": "docs/atlas/README.md"
   },
-  "version": "M0",
+  "version": "M1",
   "inheritedAppVersion": "1.2.0",
   "readFirst": [
     "AGENTS.md",
@@ -45,11 +45,12 @@
   },
   "completed": [
     "M0 project memory",
-    "Reference walkthrough and original Node fixture"
+    "Reference walkthrough and original Node fixture",
+    "M1 lesson 1.1 pilot implemented for review"
   ],
-  "currentApplication": "Inherited main prototype only. New guided player has not been implemented.",
-  "nextMilestone": "M1",
-  "nextAction": "Verify baseline, then build the isolated 1.1 route and deterministic player controller. Prove backward seek hides the result before expanding the scene.",
+  "currentApplication": "Lesson 1.1 runs at #/atlas/ with a six-scene player, Notebook and quick check. The default route still opens the inherited app.",
+  "nextMilestone": "M2",
+  "nextAction": "Collect learner feedback on 1.1, especially the prediction and reveal. Address confusion and wait for explicit approval before expanding.",
   "stopAfter": "Present 1.1 locally for review. Keep 1.2 through 1.6 upcoming until approved.",
   "approvalToExpand": false,
   "restrictions": {
@@ -61,11 +62,11 @@
     "memory": "passed locally",
     "fixture": "6/6 passed locally",
     "app": "npm test and npm run build passed locally on 2026-12-19. Check GitHub Actions for browser results.",
-    "visual": "New player pending implementation"
+    "visual": "GitHub Actions run 50481796269 passed browser checks. Reviewed opening scene screenshots at 375 and 1366 px. Device audio and learner review pending."
   },
   "limitations": [
     "The original screenshot is described in DESIGN_SYSTEM.md, not stored here.",
     "Atlas vendor internals are unverified.",
-    "No recorded voice tracks or completed UI in the research example."
+    "Optional browser speech depends on installed voices. Automated interaction checks run muted."
   ]
 }

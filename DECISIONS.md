@@ -16,3 +16,7 @@
 Use the two-bit 0.73 story, reversible time-based rendering, SVG for number lines, a free narration option and an opt-in route. Avoid unexplained glowing dots, unrelated static cards, arbitrary fixed timers and repeating a short caption as a Notebook. The student needs to see the transformation that produced each number.
 
 Append new dated decisions and name what they supersede. A test pass is technical evidence. Only the learner's explicit review establishes design approval.
+
+## 2026-12-19 · M1 implementation choices
+
+Keep `#/atlas/` opt-in during review. Use SVG for a precise grid, a custom isometric memory illustration and browser speech synthesis for optional narration. No new dependencies. The Notebook supports up to ten bits so a target of 0.73 on [0,10] can meet a strict 0.01 limit at nine bits. Local review remains pending.

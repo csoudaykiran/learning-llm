@@ -18,3 +18,7 @@ Use the [detailed module and event contract](docs/atlas/03-architecture.md). Sta
 | Persistence | Versioned local checkpoints with recovery from invalid data. Keep legacy keys isolated. |
 
 The [sample model](docs/atlas/model.mjs) is a Node reference using file reads. Do not import it directly into a browser bundle. Port its pure logic and validate parity against the fixture. Verify offline behavior before changing bundling. Keep accounts, analytics and hosting outside the initial milestone.
+
+## Pilot implementation
+
+The opt-in `#/atlas/` route renders [Atlas](src/atlas/Atlas.tsx). A trailing scene ID such as `#/atlas/round` opens a particular scene. The generic route resumes a local checkpoint. [Content](src/atlas/content.ts) reads the research JSON cues. [Math](src/atlas/math.ts) handles endpoint-inclusive grids and strict error comparisons. [Player](src/atlas/usePlayer.ts) drives [SVG](src/atlas/Stage.tsx), [study and checks](src/atlas/Study.tsx) and [Notebook](src/atlas/Notebook.tsx). Progress uses `llm-for-math:atlas:v1`. Notebook experiments remain in memory while the pilot is mounted.

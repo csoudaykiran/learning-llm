@@ -18,10 +18,6 @@ export async function testAtlas(page,base){
     await fits(w,h);
     const stage=await el('.player .stage').boundingBox(), transport=await el('.transport').boundingBox();
     assert(stage && transport && transport.y>=stage.y+stage.height-2);
-    if(process.env.CI && (w===375||w===1366)){
-      const preview=await page.screenshot({type:'jpeg',quality:55,fullPage:true});
-      console.log('ATLAS_PREVIEW_'+w+' '+preview.toString('base64')+' END_PREVIEW');
-    }
     await page.screenshot({path:'/tmp/atlas-'+w+'.png',fullPage:true});
   }
   await fits(1366,860);

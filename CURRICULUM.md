@@ -6,7 +6,7 @@
 
 | ID | Lesson | New player status |
 | --- | --- | --- |
-| 1.1 | What Are Number Systems? | First implementation target |
+| 1.1 | What Are Number Systems? | Pilot implemented · awaiting learner review |
 | 1.2 | Why Number Systems Matter for AI | Upcoming |
 | 1.3 | The Precision-Efficiency Frontier | Upcoming |
 | 1.4 | Levels of Number System Usage in LLMs | Upcoming |
