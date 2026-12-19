@@ -1,21 +1,9 @@
-# 1.2.0
+# LLM for Math changes
 
-Extracted math and lesson components. Added mastery checks, symbol explanations, intermediate values, stable softmax, shape validation and progress migration. Retained the ten sessions, Mini transformer, recorded GPT-2 example and offline HTML build.
+## 2026-12-19 · M0
 
+Created llm-for-math from main. Added the startup procedure, master brief, decision log, design, curriculum, technical and testing specifications, machine-readable status and consistency check. Included the Atlas research snapshot and executable example. Kept old project records in docs/baseline. Disabled automatic Vercel Git deployments on this branch. Application code and legacy data remain unchanged.
 
-## Chapter 01 new numbered design (December 18, 2026)
+[Inherited changelog](docs/baseline/CHANGELOG.md)
 
-- Introduced a separate chapter-wise curriculum folder and a new React Number Systems studio with sessions 1.1–1.9.
-- Added bit-value movement, binary/signed/fraction controls, exponent scaling, precision grid, weight-only memory bar and safe softmax comparison.
-- Added beginner-first explanations, controlled inputs, numerical equations, progressive chapter roadmap, prediction feedback, replay/frame controls, separate local progress and legacy-course toggle.
-- Preserved the existing ten detailed labs, Mini Transformer and progress key.
-- Added typed curriculum and numerical tests. Browser verification pending until CI succeeds.
-
-
-## Session scope correction, December 18, 2026
-
-- Corrected **Chapter → Module → Session → Concept** hierarchy: Mathematical Foundations → Number Systems → Intuition → six concept scenes.
-- Replaced default nine-screen overview with focused six-topic Intuition review; previous preview retained as an alternate route, legacy labs unchanged.
-- Built new original responsive numerical scenes and real 0–100 bidirectional timeline scrubbing.
-- Moved Play, Pause, Replay and Next step **beneath** the animation, with explicit control labels, explained bit-width manipulation and immediate numerical updates.
-- Added documented hierarchy and mathematical tests. User review pending for animation fidelity and beginner comprehension.
+Local verification passed for the memory checker, six research tests, existing application tests and production build. Browser checks run separately in GitHub Actions.

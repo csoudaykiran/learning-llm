@@ -1,60 +1,71 @@
 {
-  "version": "1.2.0",
-  "scope": "Chapter 01 Mathematical Foundations; Module 01 Number Systems; Session 01 Intuition is active",
-  "sessions": 10,
-  "capstone": "The cat sat",
-  "storageKey": "word-map-v2",
-  "migrates": "word-map-v1",
-  "previous": "9488a59c6efaeccc744b1d3611bebb947be334f0",
-  "completed": [
-    "Documentation reconciliation",
-    "Math extraction and validation",
-    "Component refactor",
-    "Prediction retries and misconception checks",
-    "Local progress migration",
-    "Toy and recorded attention separation",
-    "Offline and browser regression coverage"
+  "schemaVersion": 1,
+  "project": "LLM for Math",
+  "repository": "csoudaykiran/learning-llm",
+  "branch": "llm-for-math",
+  "updated": "2026-12-19",
+  "base": {
+    "branch": "main",
+    "commit": "9b4f4676e8fc22263c88adccb6932d2f7eecc206"
+  },
+  "research": {
+    "branch": "reverseenginnerd-atlas",
+    "commit": "62f2e7c8e98abf6151a13c8cabccbeaeda07efc6",
+    "guide": "docs/atlas/README.md"
+  },
+  "version": "M0",
+  "inheritedAppVersion": "1.2.0",
+  "readFirst": [
+    "AGENTS.md",
+    "PROJECT_CONTEXT.md",
+    "MASTER_PROMPT.md",
+    "DECISIONS.md",
+    "ROADMAP.md",
+    "CHANGELOG.md",
+    "DESIGN_SYSTEM.md",
+    "LEARNING_METHODOLOGY.md",
+    "CURRICULUM.md",
+    "ARCHITECTURE.md",
+    "ANIMATION_SPEC.md",
+    "TESTING.md",
+    "docs/atlas/README.md"
   ],
-  "checks": [
-    "npm test",
-    "npm run build",
-    "npm run test:ui"
-  ],
-  "remaining": [
-    "Observe beginner comprehension",
-    "Check keyboard and screen reader accessibility across browsers",
-    "Reproduce recorded measurements independently before changing model fixtures",
-    "Review numbered chapter on mobile",
-    "Observe Play/Pause/Next frame transitions",
-    "Check incorrect answer, reset and progress gates in browser",
-    "Obtain learner feedback before using layout for other chapters",
-    "Observe Intuition session clarity and animation against user feedback",
-    "Review all six concepts for scientific accuracy",
-    "Keep subsequent sessions inactive until approval"
-  ],
-  "chapterDesign": {
-    "version": "intuition-v2-review",
-    "chapter": "01-mathematical-foundations",
-    "module": "01-number-systems",
-    "activeSession": "01-intuition",
-    "conceptScenes": [
-      "1.1",
+  "scope": {
+    "chapter": "01 Mathematical Foundations",
+    "module": "01 Number Systems",
+    "session": "01 Intuition",
+    "pilot": "1.1",
+    "upcoming": [
       "1.2",
       "1.3",
       "1.4",
       "1.5",
       "1.6"
-    ],
-    "newRoute": "#/chapter/01/module/01/session/01-intuition",
-    "preservedPrototypeRoute": "#/chapter/01/1.1",
-    "legacyRoute": "#/legacy",
-    "source": "src/chapters/01-number-systems/IntuitionSession.tsx",
-    "features": [
-      "Playback below scene",
-      "Bidirectional frame scrubber",
-      "Original numerical diagrams",
-      "Single reviewed session"
-    ],
-    "status": "source committed; build and browser checks require latest-run confirmation"
-  }
+    ]
+  },
+  "completed": [
+    "M0 project memory",
+    "Reference walkthrough and original Node fixture"
+  ],
+  "currentApplication": "Inherited main prototype only. New guided player has not been implemented.",
+  "nextMilestone": "M1",
+  "nextAction": "Verify baseline, then build the isolated 1.1 route and deterministic player controller. Prove backward seek hides the result before expanding the scene.",
+  "stopAfter": "Present 1.1 locally for review. Keep 1.2 through 1.6 upcoming until approved.",
+  "approvalToExpand": false,
+  "restrictions": {
+    "deploy": false,
+    "merge": false,
+    "modifyLegacy": false
+  },
+  "checks": {
+    "memory": "passed locally",
+    "fixture": "6/6 passed locally",
+    "app": "npm test and npm run build passed locally on 2026-12-19. Check GitHub Actions for browser results.",
+    "visual": "New player pending implementation"
+  },
+  "limitations": [
+    "The original screenshot is described in DESIGN_SYSTEM.md, not stored here.",
+    "Atlas vendor internals are unverified.",
+    "No recorded voice tracks or completed UI in the research example."
+  ]
 }

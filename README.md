@@ -1,56 +1,35 @@
-# LLM Math Lab • Number Systems
+# LLM for Math
 
-## New Chapter → Module → Session review
+**Working branch — `llm-for-math`** · [Start here](AGENTS.md) · [Current status](meta/status.json) · [Next milestone](ROADMAP.md)
 
-**Chapter 01: Mathematical Foundations → Module 01: Number Systems → Session 01: Intuition** is the only active redesigned session. It contains six conceptual scenes, each with a question, why it matters, a numerical visual, controls **below the animation**, and a frame scrubber that moves backward or forward.
+This branch carries project memory across conversations. The existing application still runs the earlier Intuition prototype. The new guided player is planned. The first review covers lesson 1.1 only.
 
-[Read the actual hierarchy and review checklist](chapters/01-mathematical-foundations/01-number-systems/01-intuition/README.md).
+## Resume in a new conversation
 
-Open the live application at [learning-llm-five.vercel.app](https://learning-llm-five.vercel.app/#/chapter/01/module/01/session/01-intuition).
+> Continue https://github.com/csoudaykiran/learning-llm on branch llm-for-math. Read AGENTS.md and meta/status.json first, then continue the next unfinished milestone.
 
-Earlier design: the numbered nine-scene prototype remains addressable at `#/chapter/01/1.1`; the original ten-lesson course and Mini Transformer remain at `#/legacy`. Both are preserved for comparison. Their existing progress is unaffected.
+Open the [branch](https://github.com/csoudaykiran/learning-llm/tree/llm-for-math) with repository access. A link by itself identifies the work. Include “continue” to request implementation, or “status” for a read-only update.
 
-## Run locally
+| Question | Authoritative record |
+| --- | --- |
+| What are we building? | [Project context](PROJECT_CONTEXT.md) · [Master prompt](MASTER_PROMPT.md) |
+| What did we decide and why? | [Decisions](DECISIONS.md) · [Changes](CHANGELOG.md) |
+| What should it look and feel like? | [Design system](DESIGN_SYSTEM.md) · [Teaching](LEARNING_METHODOLOGY.md) |
+| What goes in the course? | [Curriculum](CURRICULUM.md) · [Storyboard](docs/atlas/04-storyboard.md) |
+| How should it work? | [Architecture](ARCHITECTURE.md) · [Animation](ANIMATION_SPEC.md) |
+| How do we verify it? | [Testing](TESTING.md) · [Progress](meta/status.json) |
+| What did we observe in AI Atlas? | [Evidence](docs/atlas/01-evidence.md) · [Walkthrough](docs/atlas/02-player.md) |
 
-From the main branch of an existing checkout with Node.js 22.12 or later and npm installed, run
+## Run the inherited application
+
+Use Node 22.12+ with npm in the repository root.
 
 ```sh
-git pull --ff-only origin main
+git fetch origin
+git switch llm-for-math
+git pull --ff-only origin llm-for-math
 npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite, usually http://localhost:5173. Stop with Ctrl+C. For a first checkout, clone https://github.com/csoudaykiran/learning-llm and enter the learning-llm folder before installing. The reviewer ZIP also contains demo.html, which runs offline when opened directly.
-
-## Teaching path
-
-[Number Systems](docs/CURRICULUM.md) contains ten sessions followed by the Mini transformer. Make a prediction, explore the three synchronized views, meet the challenge and pass a reasoning check. Earlier completion credit is preserved on the same browser origin. The app restores inputs, steps, selected views and progress locally.
-
-Read [Learning design](docs/LEARNING_DESIGN.md), [Mathematics](docs/MATHEMATICS.md), [Architecture](docs/ARCHITECTURE.md), [Testing](docs/TESTING.md) and [Changes](CHANGELOG.md).
-
-## Deployment
-
-Use the Vite preset with npm ci, npm run build and dist as the output directory. Open /demo.html to access the downloadable single-file version.
-
-## Real model and practice model
-
-The practice model fixes two background scores and isolates the score for cat. It uses one simplified attention head and one scalar feed-forward calculation. The real panel shows recorded measurements for the exact text “The cat sat” with no added starting token. GPT-2 token IDs are 464, 3797 and 3332. The latter two include leading spaces.
-
-The full GPT-2 small checkpoint is not bundled. The app reads src/gpt.json. To reproduce it, download model.safetensors from [GPT-2](https://huggingface.co/openai-community/gpt2) and run the following with Python 3.11+ and NumPy.
-
-```sh
-python tools/extract.py /path/to/model.safetensors
-```
-
-The script verifies the checkpoint SHA-256, reads the first three embedding coordinates and computes layer 0, head 0 attention using token and position embeddings, layer normalization, learned query and key projections, causal masking and softmax. This is a fixed example. No user text or API key is sent anywhere.
-
-## Verification
-
-```sh
-npm test
-npm run build
-npx playwright install chromium
-npm run test:ui
-```
-
-The production build writes dist/demo.html. The UI suite starts its own preview. GitHub Actions runs both suites. Read meta/status.json before continuing.
+Open the local URL printed by Vite. The original course remains at `#/legacy`. [Inherited application notes](docs/baseline/README.md) describe the old version. Historical deployment instructions do not apply to this branch.
