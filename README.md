@@ -1,56 +1,31 @@
-# LLM Math Lab • Number Systems
+# LLM Math Lab
 
-## New Chapter → Module → Session review
-
-**Chapter 01: Mathematical Foundations → Module 01: Number Systems → Session 01: Intuition** is the only active redesigned session. It contains six conceptual scenes, each with a question, why it matters, a numerical visual, controls **below the animation**, and a frame scrubber that moves backward or forward.
-
-[Read the actual hierarchy and review checklist](chapters/01-mathematical-foundations/01-number-systems/01-intuition/README.md).
-
-Open the live application at [learning-llm-five.vercel.app](https://learning-llm-five.vercel.app/#/chapter/01/module/01/session/01-intuition).
-
-Earlier design: the numbered nine-scene prototype remains addressable at `#/chapter/01/1.1`; the original ten-lesson course and Mini Transformer remain at `#/legacy`. Both are preserved for comparison. Their existing progress is unaffected.
+This review branch contains the new Number Systems → Intuition experience and the original course. Open Settings → Open legacy course, or visit `#/legacy`. The earlier prototypes have been retired. Automatic Vercel Git deployments are disabled in this branch.
 
 ## Run locally
 
-From the main branch of an existing checkout with Node.js 22.12 or later and npm installed, run
+Use Node 22.12+ and npm in the repository root.
 
 ```sh
-git pull --ff-only origin main
 npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite, usually http://localhost:5173. Stop with Ctrl+C. For a first checkout, clone https://github.com/csoudaykiran/learning-llm and enter the learning-llm folder before installing. The reviewer ZIP also contains demo.html, which runs offline when opened directly.
+Open the local URL that Vite prints. The default screen starts lesson 1.1. Use Learning path to switch lessons on smaller screens.
 
-## Teaching path
+## Review the six lessons
 
-[Number Systems](docs/CURRICULUM.md) contains ten sessions followed by the Mini transformer. Make a prediction, explore the three synchronized views, meet the challenge and pass a reasoning check. Earlier completion credit is preserved on the same browser origin. The app restores inputs, steps, selected views and progress locally.
+Explore opens with a problem, then walks through a solution. Pause or select a numbered step to study one frame. Moving a slider pauses playback. Choose Notebook for an explanation and an interactive figure. Quick checks record correct answers for the current visit only. Legacy storage is separate.
 
-Read [Learning design](docs/LEARNING_DESIGN.md), [Mathematics](docs/MATHEMATICS.md), [Architecture](docs/ARCHITECTURE.md), [Testing](docs/TESTING.md) and [Changes](CHANGELOG.md).
+1. What Are Number Systems? Zoom in on a number line, then compare finite grids.
+2. Why Number Systems Matter for AI. Fit 70 billion raw weights into a memory budget.
+3. The Precision-Efficiency Frontier. Round a weight and test an error threshold.
+4. Levels of Number System Usage in LLMs. Follow a mixed-precision training example into inference.
+5. Historical Timeline. Scrub through selected milestones.
+6. The Role of Hardware. Compare theoretical dense peak arithmetic rates.
 
-## Deployment
+Adapted from [RiazML, Math for LLMs, Number Systems §1](https://github.com/RiazML/math-for-llms/blob/master/01-Mathematical-Foundations/01-Number-Systems/notes.md#1-intuition) under the [MIT license](REFERENCE-LICENSE.txt). Memory estimates exclude overhead. Peak rates are illustrative, not measured speedups.
 
-Use the Vite preset with npm ci, npm run build and dist as the output directory. Open /demo.html to access the downloadable single-file version.
+## Checks
 
-## Real model and practice model
-
-The practice model fixes two background scores and isolates the score for cat. It uses one simplified attention head and one scalar feed-forward calculation. The real panel shows recorded measurements for the exact text “The cat sat” with no added starting token. GPT-2 token IDs are 464, 3797 and 3332. The latter two include leading spaces.
-
-The full GPT-2 small checkpoint is not bundled. The app reads src/gpt.json. To reproduce it, download model.safetensors from [GPT-2](https://huggingface.co/openai-community/gpt2) and run the following with Python 3.11+ and NumPy.
-
-```sh
-python tools/extract.py /path/to/model.safetensors
-```
-
-The script verifies the checkpoint SHA-256, reads the first three embedding coordinates and computes layer 0, head 0 attention using token and position embeddings, layer normalization, learned query and key projections, causal masking and softmax. This is a fixed example. No user text or API key is sent anywhere.
-
-## Verification
-
-```sh
-npm test
-npm run build
-npx playwright install chromium
-npm run test:ui
-```
-
-The production build writes dist/demo.html. The UI suite starts its own preview. GitHub Actions runs both suites. Read meta/status.json before continuing.
+Run `npm test` and `npm run build`. The latter also writes a standalone `dist/demo.html`. For browser checks run `npx playwright install chromium` and `npm run test:ui` after building. Files under docs describe the legacy course.

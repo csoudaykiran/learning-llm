@@ -110,46 +110,15 @@ assert(Math.abs(descent(6, 2).pos) > 2);
 const docs=fs.readFileSync('docs/CURRICULUM.md','utf8')
 for (const l of labs) assert(docs.includes(l.name))
 
-const chapter = require("../src/chapters/01-number-systems/content.ts");
-assert.equal(chapter.lessons.length, 9);
-assert.deepEqual(chapter.lessons.map(l => l.id), ["1.1","1.2","1.3","1.4","1.5","1.6","1.7","1.8","1.9"]);
-assert.deepEqual(chapter.bitWeights(4), [8,4,2,1]);
-assert.equal(chapter.signed4(13), -3);
-assert.equal(chapter.signed4(8), -8);
-assert.equal(chapter.signed4(7), 7);
-assert.equal(chapter.quantStep(2), .25);
-assert.equal(chapter.rounded(.73,.25), .75);
-assert.equal(chapter.rounded(.73,.5), .5);
-assert.equal(chapter.stablePair(1000).reduce((a,b)=>a+b,0),1);
-assert(Math.abs(chapter.stablePair(1000)[0] - 1/(1+Math.exp(-1)))<1e-12);
-chapter.lessons.forEach((l,i) => {
- assert.equal(l.options.length,3);
- assert(l.correct>=0 && l.correct<3);
- assert(l.initial>=l.min && l.initial<=l.max, l.id+" default outside control");
- assert(l.why.length>60 && l.misconception.length>20, l.id+" needs learner explanation");
-});
-console.log("Chapter 1 session IDs, signed binary, precision, memory defaults and stable softmax passed");
-
-const intuition = require("../src/chapters/01-number-systems/intuition.ts");
-assert.equal(intuition.intuitionBeats.length,6);
-assert.deepEqual(intuition.intuitionBeats.map(s=>s.id),["1.1","1.2","1.3","1.4","1.5","1.6"]);
-assert.equal(intuition.capacity(4),16);
-assert.equal(intuition.capacity(8),256);
-assert.throws(()=>intuition.capacity(0));
-assert.throws(()=>intuition.capacity(2.5));
-assert.equal(intuition.weightMB(32),4);
-assert.equal(intuition.weightMB(8),1);
-assert.equal(intuition.weightMB(4),.5);
-assert.throws(()=>intuition.weightMB(0));
-assert.equal(intuition.nearest(.73,2),2/3);
-assert(Math.abs(intuition.nearest(.73,4)-.7333333333333333)<1e-12);
-for(let b=2;b<=8;b++){
- const n=intuition.capacity(b),spacing=intuition.gridStep(b);
- assert(Math.abs(n*spacing-spacing-1)<1e-12);
- for(const v of [0,.19,.73,1]){
-  const y=intuition.nearest(v,b);
-  assert(y>=0 && y<=1);
-  assert(Math.abs(y-v)<=spacing/2+1e-12);
- }
+const {lessons,patterns,nearest,weightGB} = require("../src/intuition/lessons.ts");
+assert.equal(lessons.length,6);
+for (const lesson of lessons) {
+  assert.equal(lesson.steps.length,5);
+  assert(lesson.quiz[1][lesson.quiz[2]]);
+  assert(lesson.start >= lesson.min && lesson.start <= lesson.max);
 }
-console.log("Intuition section topics, bit capacity, weight storage and quantization math passed");
+assert.deepEqual([4,8,16,32].map(patterns),[16,256,65536,4294967296]);
+assert.deepEqual([0,1,2,3].map(weightGB),[280,140,70,35]);
+for(let b=2;b<=8;b++) assert(Math.abs(nearest(b)-.73)<=.5/(patterns(b)-1));
+assert.equal(nearest(4),11/15);
+console.log("Six Intuition lessons, bit patterns, weight storage and rounding passed");

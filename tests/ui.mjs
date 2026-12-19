@@ -98,59 +98,37 @@ try {
   await click("Next step");
   await page.locator(".mastery").first().click();
   await page.getByText(/Solved!/).waitFor();
-  // The numbered Chapter 01 lives alongside the preserved legacy labs.
-  await page.goto(server.resolvedUrls.local[0] + "#/chapter/01/1.1");
-  await page.getByRole("heading", {name:"How many numbers fit in memory?"}).waitFor();
-  assert.equal(await page.locator(".ns-sidebar nav button").count(), 9);
-  assert.match(await page.innerText(".ns-roadmap"), /1\.9/);
-  await page.getByRole("button", { name: "16 patterns" }).click();
-  const nextFrame = page.getByRole("button", { name: "Next frame →" });
-  for (let frame = 0; frame < 3; frame++) await nextFrame.click();
-  await page.getByText(/1 of 9 mastered/).waitFor();
-  await page.locator(".ns-sidebar nav button").nth(1).click();
-  await page.getByRole("heading", {name:"How does binary count?"}).waitFor();
-  const beforeBits = await page.locator(".ns-bit-grid .ns-bit b").allTextContents();
-  await page.locator(".ns-bit-grid button").first().click();
-  const afterBits = await page.locator(".ns-bit-grid .ns-bit b").allTextContents();
-  assert.notDeepEqual(beforeBits, afterBits);
-  await page.getByRole("button", { name: "Show the math" }).click();
-  assert.match(await page.innerText(".ns-view-panel"), /0101₂/);
-  await page.locator(".ns-sidebar nav button").nth(2).click();
-  assert.match(await page.innerText(".ns-visual"), /signed/);
-  await page.setViewportSize({width:375,height:800});
-  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "New chapter mobile overflow");
-  await page.screenshot({path:"/tmp/chapter-01-mobile.png"});
-  // New scope: Chapter 01 → Module 01 Number Systems → Session 01 Intuition.
-  await page.goto(server.resolvedUrls.local[0] + "#/chapter/01/module/01/session/01-intuition");
-  await page.getByRole("heading", {name:"What can a computer represent?"}).waitFor();
-  assert.match(await page.locator(".it-aside").innerText(), /Number Systems/);
-  assert.match(await page.locator(".it-aside").innerText(), /SESSION 01/);
-  assert.equal(await page.locator(".it-aside nav button").count(),6);
-  const video = page.locator(".it-screen");
-  const transport = page.locator(".it-transport");
-  const videoRect = await video.boundingBox(),transportRect=await transport.boundingBox();
-  assert(videoRect && transportRect && transportRect.y >= videoRect.y+videoRect.height-3,"Controls must be below animation");
-  await page.getByRole("slider", {name:"Animation frame slider"}).fill("80");
-  assert.equal(await page.getByRole("slider", {name:"Animation frame slider"}).inputValue(),"80");
-  await page.getByRole("slider", {name:"Animation frame slider"}).fill("20");
-  assert.equal(await page.getByRole("slider", {name:"Animation frame slider"}).inputValue(),"20");
-  await page.getByRole("button", {name:"Next step →"}).click();
-  assert.equal(await page.getByRole("slider", {name:"Animation frame slider"}).inputValue(),"40");
-  await page.locator(".it-aside nav button").nth(1).click();
-  await page.getByRole("heading", {name:"Why does this matter for an LLM?"}).waitFor();
-  assert.equal(await page.locator(".it-parameters input").count(),0,"Hide controls that do not affect this storyboard");
-  await page.locator(".it-aside nav button").nth(2).click();
-  await page.getByRole("heading", {name:"The precision versus efficiency trade-off"}).waitFor();
-  assert.equal(await page.locator(".it-parameters input").count(),1);
-  await page.getByRole("slider", {name:"Animation frame slider"}).fill("100");
-  assert.match(await page.locator(".it-result-row").innerText(),/Error:/);
-  await page.setViewportSize({width:375,height:800});
-  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"New Intuition session mobile overflow");
-  await page.screenshot({path:"/tmp/intuition-mobile.png"});
+  await page.setViewportSize({width:1672,height:941});
+  await page.goto(server.resolvedUrls.local[0]);
+  await page.locator(".sceneTitle button").click();
+  assert.equal(await page.locator(".result output").innerText(),"65,536");
+  await page.getByRole("slider").fill("4");
+  assert.equal(await page.locator(".result output").innerText(),"16");
+  for (const [index,correct] of [1,2,0,1,0,2].entries()) {
+    await page.locator(".rail button").nth(index).click();
+    for (let frame=0;frame<5;frame++) {
+      await page.locator(".steps button").nth(frame).click();
+      assert(await page.locator(".figure").isVisible());
+    }
+    await page.getByRole("button",{name:"Notebook"}).click();
+    await page.getByRole("slider").press("Home");
+    const before=await page.locator(".result output").innerText();
+    await page.getByRole("slider").press("End");
+    assert.notEqual(await page.locator(".result output").innerText(),before);
+    await page.setViewportSize({width:375,height:800});
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"Notebook overflow "+index);
+    await page.locator(".views button").first().click();
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"Lesson overflow "+index);
+    await page.locator(".steps button").last().click();
+    await page.locator(".quiz button").nth((correct+1)%3).click();
+    assert.match(await page.locator(".quiz p").innerText(),/Try again/);
+    await page.locator(".quiz button").nth(correct).click();
+    assert.match(await page.locator(".quiz p").innerText(),/Correct!/);
+    await page.setViewportSize({width:1340,height:900});
+  }
+  assert.match(await page.locator(".journey").innerText(),/6 of 6/);
   assert.deepEqual(errors, []);
-  console.log(
-    "Ten predictions, challenges, capstone, GPT-2, saved badge and offline startup passed",
-  );
+  console.log("Legacy course, offline demo and six Intuition lessons passed");
 } finally {
   await browser.close();
   server.httpServer.close();
