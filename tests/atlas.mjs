@@ -39,11 +39,6 @@ export async function testAtlas(page,base){
   assert.doesNotMatch(await el('.study').innerText(),/sixteen patterns/i);
   await scene(4);await seek(17000);
   assert.match(await text(),/FP4/);
-  for(const w of [1366,375]){
-    await fits(w,850);
-    const preview=await el('.player .stage').screenshot({type:'jpeg',quality:65});
-    console.log('ATLAS_PREVIEW_'+w+' '+preview.toString('base64')+' END_PREVIEW');
-  }
   await btn('Notebook').click();
   await el('.labbench select').selectOption('1');
   assert.match(await el('.summary').innerText(),/Error ≈ 0.01/);

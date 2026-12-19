@@ -1,6 +1,6 @@
 # Project context
 
-Build **LLM for Math**, a beginner-first course that lets learners follow a number through a computation, explain why it changed and try a different input. The user will review locally. The lesson 1.1 pilot is available at `#/atlas/` for review. Keep future work on 1.1 until the user approves expansion.
+Build **LLM for Math**, a beginner-first course that lets learners follow a number through a computation, explain why it changed and try a different input. The user will review locally. The lesson follows [the notes section by section](CURRICULUM.md). The redesigned lesson 1.1 pilot is available at `#/atlas/` for review. Keep future work on 1.1 until the user approves expansion.
 
 ## Starting points
 

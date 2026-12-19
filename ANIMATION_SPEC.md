@@ -1,6 +1,6 @@
 # Animation specification
 
-Use the [scene walkthrough](docs/atlas/02-player.md), [controller transitions](docs/atlas/03-architecture.md), [storyboard](docs/atlas/04-storyboard.md) and [timed example](docs/atlas/lesson.json). The example's durations are provisional. Let the narration determine cue timing. Do not force a fixed number of scenes or a single timer interval.
+Use the [scene walkthrough](docs/atlas/02-player.md), [controller transitions](docs/atlas/03-architecture.md), [active scene map](CURRICULUM.md) and [timing example for research only](docs/atlas/lesson.json). The example's durations are provisional. Let the narration determine cue timing. Do not force a fixed number of scenes or a single timer interval.
 
 - Keep actor identities stable. Reveal one operation at a time. Highlight its input, action and output. Show intermediate values and preserve the original for comparison.
 - Use one playhead for narration, captions, geometry, counters, timeline, calculations and explanation. With audio use media time. Without it use anchored monotonic time. Never apply playback rate twice.
@@ -11,4 +11,4 @@ Use the [scene walkthrough](docs/atlas/02-player.md), [controller transitions](d
 
 ## Pilot timing limits
 
-The pilot uses browser speech synthesis with phrase-level cues and a monotonic fallback clock. The player waits for a long phrase within a bounded timeout. Pause cancels speech and resume can repeat the current phrase. A seek cannot address individual phonemes. There is no bundled recording. The 3,600 ms prediction in scene four holds before the reveal. A backward seek clears the answer. Manual mode holds at scene boundaries. Reduced motion uses discrete states.
+The pilot uses browser speech synthesis with phrase-level cues and a monotonic fallback clock. The player waits for a long phrase within a bounded timeout. Pause cancels speech and resume can repeat the current phrase. A seek cannot address individual phonemes. There is no bundled recording. The 6,000 ms prediction in scene four holds before the reveal. A backward seek clears the answer. Manual mode holds at scene boundaries. Reduced motion uses discrete states.

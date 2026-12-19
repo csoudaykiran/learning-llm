@@ -13,7 +13,7 @@
     "commit": "62f2e7c8e98abf6151a13c8cabccbeaeda07efc6",
     "guide": "docs/atlas/README.md"
   },
-  "version": "M1",
+  "version": "M2-review",
   "inheritedAppVersion": "1.2.0",
   "readFirst": [
     "AGENTS.md",
@@ -46,11 +46,12 @@
   "completed": [
     "M0 project memory",
     "Reference walkthrough and original Node fixture",
-    "M1 lesson 1.1 pilot implemented for review"
+    "M1 lesson 1.1 pilot implemented for review",
+    "M2 first revision from section 1.1 and source map. Learner approval still pending."
   ],
-  "currentApplication": "Lesson 1.1 runs at #/atlas/ with a six-scene player, Notebook and quick check. The default route still opens the inherited app.",
+  "currentApplication": "Redesigned section 1.1 at #/atlas/symbols. See CURRICULUM.md for the source map. The old 0.73 storyboard is archived research only.",
   "nextMilestone": "M2",
-  "nextAction": "Collect learner feedback on 1.1, especially the prediction and reveal. Address confusion and wait for explicit approval before expanding.",
+  "nextAction": "Review the new lesson with the learner. Check the midpoint zoom, pattern count and placement trade-off. Wait for explicit approval to expand.",
   "stopAfter": "Present 1.1 locally for review. Keep 1.2 through 1.6 upcoming until approved.",
   "approvalToExpand": false,
   "restrictions": {
@@ -62,11 +63,12 @@
     "memory": "passed locally",
     "fixture": "6/6 passed locally",
     "app": "npm test and npm run build passed locally on 2026-12-19. Check GitHub Actions for browser results.",
-    "visual": "GitHub Actions run 50481796269 passed browser checks. Reviewed opening scene screenshots at 375 and 1366 px. Device audio and learner review pending."
+    "visual": "Run 50483319786 passed UI checks. Reviewed Place the dots at 375 and 1366 pixels. Device voice and learner review pending."
   },
   "limitations": [
     "The original screenshot is described in DESIGN_SYSTEM.md, not stored here.",
     "Atlas vendor internals are unverified.",
-    "Optional browser speech depends on installed voices. Automated interaction checks run muted."
+    "Optional browser speech depends on installed voices. Automated interaction checks run muted.",
+    "Rulers illustrate spacing principles and histograms use synthetic data."
   ]
 }

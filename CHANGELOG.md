@@ -1,5 +1,11 @@
 # LLM for Math changes
 
+## 2026-12-19 · M2 source-based revision
+
+The first review identified that the pilot had followed an illustrative storyboard in place of the requested section. Rebuilt the script, animation, Notebook and assessment using [the 1.1 source map](CURRICULUM.md). The README and startup instructions now require section mapping for future work. Old pilot progress stays separate from the new lesson.
+
+Run the [local steps](README.md) and start at `#/atlas/symbols`. Memory, fixture, numerical and build checks passed locally. [Browser tests](https://github.com/csoudaykiran/learning-llm/actions/runs/50483319786) passed including offline playback entry. Reviewed the spacing scene on desktop and phone. The zoom highlight received a final geometry correction. Device voice, assistive technology and learner feedback remain open. Keep later lessons gated.
+
 ## 2026-12-19 · M1
 
 Added the isolated 1.1 pilot at `#/atlas/`. Follow a weight of 0.73 through six scenes, predict its stored value, compare memory costs and experiment in the Notebook. The quick check uses a new value. Legacy routes remain unchanged.

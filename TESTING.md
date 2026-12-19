@@ -23,4 +23,4 @@ Inspect the offline demo, exercise legacy progress and compare its route with th
 
 ## Pilot coverage
 
-[Browser checks](tests/atlas.mjs) run through the existing UI suite. They exercise the opt-in route, layout bounds, transport, gate, reverse seek, repair, Notebook, reasoning check, reload and offline entry. The automated run mutes the device voice. Listen on the target device and check assistive technology and 200% zoom separately. [Numerical tests](tests/check.cjs) include cue boundaries, exact ties and a sweep of both ranges.
+[Browser checks](tests/atlas.mjs) run through the existing UI suite. They exercise the opt-in route, layout bounds, transport, gate, reverse seek, capacity, spacing, Notebook, reasoning check, reload and offline entry. The automated run mutes the device voice. Listen on the target device and check assistive technology and 200% zoom separately. [Numerical tests](tests/check.cjs) include cue boundaries, the capacity table, nearest values across all three layouts, and earlier grid math.

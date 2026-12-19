@@ -9,4 +9,4 @@
 
 ## M2 · Review lesson 1.1
 
-Open `#/atlas/`. Play through the prediction, compare the two-bit and four-bit read-back, then use the Notebook and quick check. Verify the device voice, timing and readability on the learner's computer. Collect the first point of confusion and revise 1.1. Wait for explicit approval before implementing 1.2–1.6.
+Open `#/atlas/`. Play through the prediction, compare all three ways of placing 16 dots, then use the Notebook and quick check. Verify the device voice, timing and readability on the learner's computer. Collect the first point of confusion and revise 1.1. Wait for explicit approval before implementing 1.2–1.6.

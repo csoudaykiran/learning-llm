@@ -2,7 +2,7 @@
 
 **Chapter 01 · Mathematical Foundations → Module 01 · Number Systems → Session 01 · Intuition**
 
-[Concept source](https://github.com/RiazML/math-for-llms/blob/master/01-Mathematical-Foundations/01-Number-Systems/notes.md#1-intuition) · [Original pilot storyboard](docs/atlas/04-storyboard.md)
+[Concept source](https://github.com/RiazML/math-for-llms/blob/master/01-Mathematical-Foundations/01-Number-Systems/notes.md#1-intuition) · [Active script](src/atlas/content.ts)
 
 | ID | Lesson | New player status |
 | --- | --- | --- |
@@ -13,6 +13,19 @@
 | 1.5 | Historical Timeline | Upcoming |
 | 1.6 | The Role of Hardware | Upcoming |
 
-Implement only 1.1 first. Explain why a model stores a weight, build bit patterns from switches, assign numbers to them, round 0.73 on an illustrative [0,1] grid, repair the error with more bits and scale the cost to a billion weights. Connect the ending to 1.2. The old prototype's six scenes do not satisfy these six new lesson requirements.
+## 1.1 source-to-scene map
 
-Verify facts independently. Four bits on this grid give 16 labels and 15 intervals. A packed 70-billion-weight model at four bits requires 35 decimal GB before overhead. Keep illustrative measurements separate from observed hardware or model data. No additional sessions until approved.
+Read [Number Systems §1.1](https://github.com/RiazML/math-for-llms/blob/master/01-Mathematical-Foundations/01-Number-Systems/notes.md#11-what-are-number-systems) up to 1.2. Reviewed notes blob `f7a591ee4779907f2055378d2b42b989c428b4a1`. These scene names are our teaching choices.
+
+| Source idea | Scene and visual action | Check |
+| --- | --- | --- |
+| Finite symbols and arithmetic | Symbols groups three dots into a pair and a single, then adds one. | Read binary 11 and 100. |
+| Four questions | Four questions marks range and spacing, attaches codes and shows a sum. | Separate bits per value from operations per second. |
+| Infinite real line | Between marks magnifies a small interval twice. | Locate another midpoint. |
+| Fixed register | Bit budget pauses for a prediction, unfolds 16 codes and compares 4, 8, 16 and 32 bits. | Explain why each bit doubles capacity. |
+| Source diagram | Place the dots maps the same 16 positions to uniform, center-dense and growing steps. | Compare error at 0.10 and 0.87. |
+| Model data | Inside an LLM contrasts weights, activation tails and gradient magnitudes. | Explain the cost of moving marks toward zero. |
+
+The dots, midpoint examples and Notebook inputs are added illustrations. The three signed rulers are normalized sketches inspired by INT4, NF4 and FP4. Do not use them as encoding tables. The histograms are synthetic. The source's approximation statement needs qualification. Exactly representable inputs have zero error. A b-bit register has 2ᵇ patterns and at most that many distinct values.
+
+The archived Atlas storyboard and JSON test the player concept. They are historical examples only. Keep 1.2–1.6 pending review.

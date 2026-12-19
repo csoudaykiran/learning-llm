@@ -13,4 +13,4 @@ Offer Kid, Normal and Equations levels when useful. Picture, Math and Code must 
 
 The Notebook is a standalone interactive textbook. Interleave definitions, diagrams, equations, worked examples, editable calculations, common errors, LLM use, exercises, explanations and summary. Preserve its experimental state separately from guided playback. A learner can explicitly transfer an example between them.
 
-For review, ask a beginner to enumerate two-bit codes, explain why four marks create three gaps, and predict the stored value for 0.60. Record the first point of confusion and revise before expanding.
+For review, ask a beginner why four bits allow 16 patterns, why a continuous line cannot fit and why concentrating marks near zero can increase error elsewhere. Record the first point of confusion and revise before expanding.

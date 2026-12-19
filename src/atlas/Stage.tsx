@@ -61,7 +61,7 @@ function Zoom({j,p}:Frame){
     {line(94)}{label(31,102,'←')}{label(689,102,'→')}
     {[a,mid,b].map((t,k)=><g key={k}>{dot(112+248*k,94,k===1?13:8,k===1?gold:ice)}{label(112+248*k,79,t)}</g>)}
     {j===0?<>{dot(112+248*p,94,11,gold)}{label(360,218,'There is always a halfway point.',ice,30)}</>:
-    <g><path d={`M${j===2?112:360} 108 L${(j===2?112:360)*(1-p)+100*p} 236 H${360*(1-p)+620*p} Z`} fill="#85adff30" stroke="#acc4ff" strokeWidth="2"/>
+    <g><path d={`M${j===2?112:360} 108 L${(j===2?112:360)*(1-p)+100*p} 236 H${360*(1-p)+620*p} L360 108 Z`} fill="#85adff30" stroke="#acc4ff" strokeWidth="2"/>
       {label(360,193,'Zoom in',gold)}
       {line(236,100,620,ice)}
       {(j===1?['0.5','0.5001','0.5002']:['0.5','0.50005','0.5001']).map((t,k)=><g key={k} opacity={p}>{dot(100+260*k,236,12,k===1?gold:ice)}{label(100+260*k,284,t)}</g>)}

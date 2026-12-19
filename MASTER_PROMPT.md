@@ -8,7 +8,7 @@ Teach the mathematics behind language models from first principles. Combine the 
 
 ## Product requirements
 
-- Build a reusable player, interactive Notebook, learning path and assessments. Start with **one complete 1.1 lesson**. Follow the [storyboard](docs/atlas/04-storyboard.md) and [roadmap](ROADMAP.md). Keep 1.2–1.6 upcoming in the new interface until review.
+- Build a reusable player, interactive Notebook, learning path and assessments. Start with **one complete 1.1 lesson**. Read the exact math notes section before writing. Follow the [source-to-scene map](CURRICULUM.md) and [roadmap](ROADMAP.md). Keep 1.2–1.6 upcoming in the new interface until review.
 - Teach through one continuous example. Introduce the problem, demonstrate a failed attempt, construct the solution, show the calculation, compare the outcome and connect it to LLMs. Explain every unfamiliar symbol. Keep exact, approximate, illustrative and measured values clearly distinct.
 - Use [design](DESIGN_SYSTEM.md), [teaching](LEARNING_METHODOLOGY.md) and [animation](ANIMATION_SPEC.md) as the detailed requirements. Preserve the user's ability to learn by watching, listening, reading, manipulating values and reasoning independently.
 - Give the player one synchronized timeline. Support meaningful animation, original voice guidance, captions, reversible navigation, scene-specific explanations, prediction and repair. Make the Notebook understandable independently of playback.

@@ -16,4 +16,4 @@ Start near a fifth of desktop width for navigation. Give the stage most of the r
 
 ## Visual meaning
 
-Carry the same 0.73 marker through the first lesson. A hollow ring represents the original, a filled triangle the stored value, and a bracket their distance. Labels and shapes must work in grayscale. Reserve space for annotations and captions. Use motion to show an operation. Avoid decorative pulsing, unrelated persistent metric cards, random scene swaps and decorative 3D. A dark stage suits luminous geometry, a light one suits printed diagrams. Preserve focus outlines, captions, keyboard navigation and reduced motion.
+Keep the same scale when comparing placements. In the Notebook a gold dot and dashed guide identify the input. A ring surrounds the nearest mark. Labels and shapes must work in grayscale. Reserve space for annotations and captions. Use motion to show an operation. Avoid decorative pulsing, unrelated persistent metric cards, random scene swaps and decorative 3D. A dark stage suits luminous geometry, a light one suits printed diagrams. Preserve focus outlines, captions, keyboard navigation and reduced motion.
