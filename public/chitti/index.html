@@ -1,95 +1,392 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Number Systems with Chitti • LLM Math Lab</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chitti and the Infinite World of Numbers · LLM Math Lab</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font:15px/1.55 system-ui,sans-serif;color:#182f39;background:#f7faf9}button,input,select{cursor:pointer;accent-color:#047d72}button,select{font:inherit;color:inherit;border:0;background:none;border-radius:10px;padding:9px 13px;font-weight:550}button:hover,select:hover{background:#e1f2ed}button:disabled{opacity:.38;cursor:default}header,.row,footer,.tools,.brand{display:flex;align-items:center;gap:12px}header{height:72px;background:white;border-bottom:1px solid #dde7e5;padding:0 4%;justify-content:space-between}.brand{font-size:20px;font-weight:750;letter-spacing:-.8px}.brand svg{width:36px}.sub,small{font-size:13px;color:#577078}.sub{border-left:1px solid #ccdcd7;padding-left:20px;margin-left:10px;font-weight:500;letter-spacing:0}main{max-width:1430px;margin:32px auto;padding:0 4%;display:grid;grid-template-columns:255px minmax(0,1fr);gap:4%}aside{padding:12px 0}h1,h2,p{margin:0}h1{font-size:clamp(28px,3vw,42px);letter-spacing:-1.5px;line-height:1.22;margin:7px 0 20px}h2{font-size:21px;letter-spacing:-.6px;margin:5px 0 10px}b,label{color:#057669}label{font-size:11px;letter-spacing:1.7px;font-weight:760;text-transform:uppercase}nav{margin-top:18px}nav button{position:relative;display:flex;align-items:center;gap:11px;text-align:left;width:100%;font-size:14px;padding:11px 9px;color:#455c65}nav i{display:grid;place-items:center;width:25px;height:25px;border:1px solid #cad8d7;border-radius:50%;background:white;font:600 12px system-ui;flex:none}nav button+button:before{content:"";position:absolute;top:-12px;left:21px;height:23px;border-left:1px solid #c7dbd6}nav button[aria-current=true]{background:#dcf3eb;color:#036e61;font-weight:700}nav button[aria-current=true] i,.primary{background:#067d70;color:white;border-color:transparent}.primary:hover{background:#075f57}progress{width:100%;height:7px;border:none;border-radius:10px;overflow:hidden;display:block;margin:10px 0}progress::-webkit-progress-bar{background:#dbe7e5}progress::-webkit-progress-value{background:#078474}.row,footer{justify-content:space-between}.panel:fullscreen{overflow:auto}.panel:fullscreen #stage{max-height:65vh}.panel{border-radius:21px;background:white;border:1px solid #dbe6e4;overflow:hidden;box-shadow:0 6px 22px #12372d08}#stage{aspect-ratio:2.43;position:relative;background:#d7f2f5;overflow:hidden;isolation:isolate}.land{position:absolute;width:100%;height:100%;z-index:-2}.bot{position:absolute;width:29%;left:2%;top:12%;filter:drop-shadow(0 10px 8px #1b586334);animation:hovering 4s ease-in-out infinite}.eyes{transform-origin:130px 105px;animation:blink 5s infinite}@keyframes hovering{50%{translate:0 -4%}}@keyframes blink{95%,100%{scale:1}97%{scale:1 .08}}#demo{position:absolute;left:31%;right:4%;top:6%;bottom:7%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;font-size:clamp(14px,1.45vw,21px);font-weight:650}#demo button{background:white;box-shadow:0 2px 6px #12443720;font-size:14px}#demo button.on{background:#096e65;color:white}#demo svg{width:100%;overflow:visible}#demo input{width:84%}.tools{flex-wrap:wrap;justify-content:center;gap:6px}.caption{padding:20px 26px;min-height:118px;font-size:17px}.caption p{margin-top:4px;max-width:78ch}.control{padding:12px 20px;border-top:1px solid #e2ebe9;gap:8px}.control input{flex:1;min-width:40px}.circle{border-radius:50%;width:40px;height:40px;padding:0;display:grid;place-items:center}.outline,select{border:1px solid #dae5e2;background:white;font-size:14px}footer{margin-top:20px}footer .primary{padding:12px 22px}#menu{display:none}.bar{background:#ffffffad;border-radius:9px;overflow:hidden;width:88%;height:17px}.bar div{background:#068271;height:100%;transition:width .45s}#demo strong{font-size:1.35em}#demo small{color:#173942;background:#ffffffc9;border-radius:8px;padding:5px 10px}dialog{max-width:min(500px,90vw);border:none;border-radius:20px;padding:26px;color:inherit}dialog::backdrop{background:#00292765}dialog p{margin:14px 0}button svg{vertical-align:middle}#result{font-weight:600;color:#046e65}
-@media(max-width:1000px){aside{display:none}aside.open{display:block}main{display:block;margin:20px auto}#menu{display:block}.sub{display:none}}
-@media(max-width:650px){header{height:60px}.brand{font-size:16px;gap:6px}header button{padding:6px;font-size:13px}#stage{aspect-ratio:auto;height:340px}.bot{width:90px;top:1%;left:calc(50% - 45px)}#demo{top:30%;left:4%;bottom:3%;gap:9px}.caption{font-size:15px;padding:14px 17px}.control{padding:10px;gap:3px}.control button,select{padding:6px}.tools button{padding:7px!important}footer button{font-size:14px}footer small{display:none}.brand svg{width:28px}#demo svg{max-height:127px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
-<header><div class="brand"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#067d70"/><path d="M8 15l12-7 12 7-12 7zM8 21l12 7 12-7M8 27l12 7 12-7" fill="none" stroke="white" stroke-width="2.4" stroke-linejoin="round"/></svg>LLM Math Lab<span class="sub">Mathematical Foundations</span></div><div class="tools"><button id="menu">Scenes</button><button class="outline" id="notes">Study notes</button></div></header>
-<main><aside><label>Session 01 · Intuition</label><h2>Number Systems</h2><progress max="10" value="0"></progress><small id="count"></small><nav></nav></aside>
-<section><div class="row"><label id="eyebrow"></label><button id="sound" class="outline">Narration off</button></div><h1></h1>
-<div class="panel"><div id="stage">
-<svg class="land" viewBox="0 0 1000 410" preserveAspectRatio="none"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#bde6f6"/><stop offset=".67" stop-color="#fff8db"/><stop offset="1" stop-color="#9eddd8"/></linearGradient><path id="tree" d="M0 0l-9 17h4l-10 16h6l-10 18h38L9 33h6L5 17h4Z"/></defs>
-<rect width="1000" height="410" fill="url(#sky)"/><circle cx="865" cy="81" r="52" fill="#fffce5" opacity=".88"/>
-<path fill="white" opacity=".65" d="M-15 74Q5 53 28 59Q55 8 103 48Q134 40 148 63Q179 59 192 74ZM660 49Q683 34 696 40Q730 5 759 38Q789 35 796 49Z"/>
-<path fill="#99c7ce" d="M0 236L135 124 282 256 377 195 476 259 579 222 682 260 837 154 1000 239V410H0"/>
-<path fill="#edf6f3" d="M77 172L135 124 204 186 146 155 128 165 116 152ZM780 193L837 154 920 197 850 177 832 186 825 174Z"/>
-<path fill="#75b6bb" d="M0 186Q95 173 240 270T600 286T1000 191V410H0"/>
-<path fill="#4f9898" d="M0 237Q103 225 263 309L511 341Q832 280 1000 241V410H0"/>
-<path fill="#b8e9e1" d="M0 328H1000V410H0"/><path fill="#e6fff4" d="M220 343h577l-319 6zM333 370h483l-284 5zM84 389h479l-137 5z"/>
-<g id="forest" fill="#246967"></g><path fill="#174f52" d="M0 303Q96 308 245 387L400 410H0M1000 287Q940 349 751 387L560 410H1000"/>
-<path fill="none" stroke="#417380" stroke-width="2.5" d="M289 74q8-3 14 5q4-10 14-10m10-12q6-2 10 3q4-7 10-7"/></svg>
-<svg class="bot" viewBox="0 0 260 285" aria-label="Chitti, a hovering white robot with turquoise eyes" role="img"><defs>
-<radialGradient id="shell" cx=".35" cy=".25" r=".8"><stop stop-color="white"/><stop offset=".56" stop-color="#f6ffff"/><stop offset=".86" stop-color="#bdd7e0"/><stop offset="1" stop-color="#7195a8"/></radialGradient>
-<linearGradient id="face" x2=".4" y2="1"><stop stop-color="#29546b"/><stop offset="1" stop-color="#071e32"/></linearGradient>
-<g id="arm"><rect width="34" height="68" rx="17" fill="url(#shell)" stroke="#628a9b"/><path d="M2 24h30" stroke="#168c91" stroke-width="6"/></g></defs>
-<path d="M125 55L111 19" stroke="#245067" stroke-width="6"/><circle cx="110" cy="16" r="12" fill="#009c96"/><circle cx="107" cy="12" r="4" fill="#baffeb"/>
-<g transform="rotate(-6 126 125)"><rect x="14" y="86" width="222" height="55" rx="22" fill="#08747b"/><rect x="27" y="39" width="196" height="137" rx="63" fill="url(#shell)" stroke="#84a9b8"/><rect x="51" y="62" width="159" height="97" rx="44" fill="url(#face)" stroke="#5e8c9c" stroke-width="4"/><path d="M65 99Q67 74 100 72" fill="none" stroke="white" stroke-opacity=".24" stroke-width="5" stroke-linecap="round"/>
-<g class="eyes" fill="#61ffe4"><rect x="90" y="90" width="17" height="34" rx="9"/><rect x="158" y="90" width="17" height="34" rx="9"/></g><path d="M122 129q11 13 22 0" fill="none" stroke="#64ffe6" stroke-width="5" stroke-linecap="round"/></g>
-<use href="#arm" transform="translate(63 174) rotate(25)"/><use href="#arm" transform="translate(199 225) rotate(-137)"/><path d="M75 182Q123 195 176 177Q184 264 127 266Q75 264 75 182" fill="url(#shell)" stroke="#86a5b9"/><circle cx="128" cy="218" r="19" fill="#174e61"/><circle cx="128" cy="218" r="12" fill="#22ddc7"/><circle cx="128" cy="218" r="6" fill="white"/></svg>
-<div id="demo"></div></div>
-<div class="caption"><label>Chitti</label><p id="words" aria-live="polite"></p></div>
-<div class="control row"><button class="primary circle" id="play" aria-label="Play">▶</button><button id="replay" aria-label="Replay" title="Replay">↺</button><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Scene timeline"><small id="time"></small><select id="speed" aria-label="Speed"><option>0.5×</option><option selected>1×</option><option>1.5×</option><option>2×</option></select><button id="expand" aria-label="Full screen" title="Full screen">⛶</button></div></div>
-<footer><button id="back" class="outline">← Previous</button><small id="counter"></small><button class="primary" id="next">Next scene →</button></footer></section></main>
-<dialog><button style="float:right" onclick="this.parentNode.close()">✕</button><h2></h2><div></div></dialog>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fb;color:#17203c;font:15px/1.5 system-ui,sans-serif}
+header,main{max-width:1480px;margin:auto;padding:0 4%}
+header,.row,footer,.controls,.tabs,.brand{display:flex;align-items:center;gap:13px}
+header,.row,footer{justify-content:space-between}
+header{height:70px}body:before{content:"";position:absolute;inset:0 0 auto;height:69px;z-index:-1;background:white;border-bottom:1px solid #dce1ed}
+.brand{font-size:20px;font-weight:760;letter-spacing:-.7px}.brand svg{width:36px}
+button,select{background:white;cursor:pointer;color:inherit;font:600 14px system-ui;border:1px solid #dbe1ef;border-radius:10px;padding:10px 14px}
+button:hover,button[aria-pressed=true]{color:#4235ba;background:#eeeaff}
+button:disabled{opacity:.38;cursor:default}button:focus-visible{outline:3px solid #ee955e}
+.primary{background:#5545d9;color:white;border:0;padding:13px 21px}.primary:hover{background:#3c30a7;color:white}
+small{color:#606c83;font-size:13px}
+h1{font-size:clamp(24px,2.65vw,40px);line-height:1.18;letter-spacing:-1.3px;margin:7px 0 22px}main{padding-top:26px;padding-bottom:35px}
+label,.tag{color:#5341ca;text-transform:uppercase;font-size:11px;font-weight:780;letter-spacing:1.45px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 318px;gap:22px}
+article,aside{background:white;border:1px solid #dce1ed;box-shadow:0 5px 14px #2e356309;border-radius:18px;overflow:hidden}
+#stage{display:block;width:100%;background:#101a3f}
+article:fullscreen{overflow:auto}article:fullscreen #stage{max-height:68vh}
+#caption{padding:17px 24px 10px;display:flex;gap:15px;align-items:flex-start;min-height:104px}
+#caption p{margin:0;font-size:17px;font-weight:480}
+#speaker{border-radius:8px;background:#efeaff;padding:5px 9px;color:#5341ca;font-weight:700;font-size:13px}
+.controls{padding:12px 19px 15px;gap:9px}
+.controls button{border:none;padding:8px;font-size:19px;min-width:32px}
+.controls #play{border-radius:50%;width:44px;height:44px;font-size:17px;flex:none}
+input{accent-color:#5948da;min-width:30px;cursor:pointer}#seek{flex:1}#clock{white-space:nowrap;font-variant-numeric:tabular-nums}
+footer{margin-top:16px}footer div{display:flex;gap:8px;align-items:center}
+.tabs{border-bottom:1px solid #e2e6ef;gap:0}
+.tabs button{flex:1;padding:16px;border:0;border-radius:0;border-bottom:3px solid transparent;color:#69748a}
+.tabs .active{border-color:#5b4bea;color:#5040ce}
+#explain{padding:21px}h2{font-size:21px;line-height:1.25;letter-spacing:-.55px;margin:8px 0 12px}
+#why{color:#465470;min-height:74px;margin:0 0 16px}
+#steps button,nav button{border:none;text-align:left;width:100%;display:flex;gap:9px;align-items:center;line-height:1.35;padding:9px}
+i{font:600 12px system-ui;border-radius:50%;background:#eef1f8;display:grid;place-items:center;width:24px;height:24px;flex:none}
+button.active{background:#eeedff;color:#4638c8}button.active i{background:#5545d9;color:white}
+nav{padding:12px}#try{margin-top:15px;border-top:1px solid #e5e7f2;padding-top:15px}
+#try p{margin:5px 0 10px;font-size:14px}#try button{font-size:13px;padding:8px;margin:2px}#try input{width:100%}output{display:block;color:#3d36a3;font-size:14px;font-weight:600;margin-top:7px}
+dialog{width:min(690px,94vw);border:0;border-radius:18px;color:inherit;padding:28px;line-height:1.7}dialog::backdrop{background:#0e194b99}
+#marks{display:flex;gap:5px;padding:0 24px}#marks button{padding:3px 0;border:0;flex:1;background:#e1e5f1}#marks .active{background:#5846db}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}#why{min-height:auto}aside{order:2}.brand small{display:none}}
+@media(max-width:620px){header,main{padding-inline:12px}header{height:62px}.brand{font-size:16px;gap:5px}.brand svg{width:28px}header button,footer button,footer .primary,select{padding:8px;font-size:12px}header .row,.controls{gap:3px}.controls{padding:10px 6px}.controls button{min-width:24px;padding:4px}.controls #play{height:32px;width:32px}#clock{font-size:11px}#caption{display:block;padding:12px;min-height:122px}#caption p{font-size:15px;margin-top:7px}footer small{display:none}#speaker{padding:3px 7px}#stage{aspect-ratio:1.6;object-fit:cover}}
+</style></head><body>
+<header><div class="brand"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#5545d9"/><path d="M8 15l12-7 12 7-12 7zM8 21l12 7 12-7M8 27l12 7 12-7" fill="none" stroke="white" stroke-width="2.4" stroke-linejoin="round"/></svg>LLM Math Lab <small> / &nbsp; Mathematical Foundations</small></div><div class="row"><button id="book">Read story</button><button id="voice">Voice off</button></div></header>
+<main><div class="row"><label>Number systems · Session 01 · Intuition</label><small id="progress"></small></div>
+<h1>Chitti and the Infinite World of Numbers</h1>
+<div class="layout"><section><article>
+<svg id="stage" viewBox="0 0 960 500" role="img" aria-label="Chitti and the engineer in their laboratory">
+<defs>
+<linearGradient id="night" x2="0" y2="1"><stop stop-color="#101731"/><stop offset=".75" stop-color="#23396b"/><stop offset="1" stop-color="#121f49"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#5488ff" stop-opacity=".55"/><stop offset="1" stop-color="#4867ea" stop-opacity="0"/></radialGradient>
+<radialGradient id="planet" cx=".35" cy=".25" r=".8"><stop stop-color="#f7ebff"/><stop offset=".35" stop-color="#b3a0ff"/><stop offset=".75" stop-color="#805ce4"/><stop offset="1" stop-color="#382787"/></radialGradient>
+<linearGradient id="coat"><stop stop-color="#a0b5dc"/><stop offset=".6" stop-color="#f4f8ff"/><stop offset="1" stop-color="#c3d4ef"/></linearGradient>
+<pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#9dbefe" opacity=".08"/></pattern>
+<path id="spark" d="M0 -11L2 -2 10 0 2 2 0 11 -2 2 -10 0 -2 -2Z"/>
+</defs>
+<rect width="960" height="500" fill="url(#night)"/><rect width="960" height="500" fill="url(#grid)"/>
+<circle cx="480" cy="210" r="315" fill="url(#halo)"/>
+<g id="stars"></g>
+<path d="M0 0h144L98 34H0M960 0H816l46 34h98" fill="#455689"/><path d="M0 30h95l31-24m834 24h-95L834 6" stroke="#86efff" stroke-width="4" fill="none"/>
+<path fill="#0f1b39" d="M0 435H960V500H0"/><path stroke="#728aca" d="M0 437H960"/>
+<g id="set"></g><g id="human"></g><g id="robot"></g><g id="diagram"></g>
+</svg>
+<div id="caption"><span id="speaker"></span><p id="line" aria-live="polite"></p></div>
+<div id="marks"></div>
+<div class="controls"><button id="play" class="primary" aria-label="Play">▶</button><button id="reset" aria-label="Replay chapter">↺</button><input id="seek" aria-label="Chapter timeline" type="range" min="0" step=".01"><small id="clock"></small><select id="speed" aria-label="Playback speed"><option>0.75×</option><option selected>1×</option><option>1.5×</option><option>2×</option></select><button id="full" aria-label="Full screen">⛶</button></div></article>
+<footer><button id="prev">← Previous step</button><small id="position"></small><div><button id="next" class="primary">Next step →</button></div></footer></section>
+<aside><div class="tabs"><button id="exTab" class="active">Explain</button><button id="navTab">Chapters</button></div><nav hidden></nav>
+<div id="explain"><label id="chapter"></label><h2 id="title"></h2><p id="why"></p><div id="steps"></div><div id="try"></div></div></aside></div>
+<dialog><button style="float:right" onclick="this.parentElement.close()">Close</button><h2 id="heading"></h2><div id="text"></div></dialog>
+</main>
 <script>
-const $=s=>document.querySelector(s), id=s=>document.getElementById(s), demo=id('demo'), dialog=$('dialog')
-for(let i=0;i<46;i++){let x=i%2?i*4:1000-i*4;id('forest').innerHTML+='<use href="#tree" transform="translate('+x+' '+(212+i*3+20*Math.sin(i))+') scale('+(2.6-i*.04)+')"/>'}
-const scenes=[
-['The infinite line','How many numbers fit between 1 and 2?','Hi, I’m Chitti! My engineer asked me to remember every number between 1 and 2. I found one halfway across. Can you find another?','Try halving the gap again. Even if the marks look like they touch, there’s always another number halfway between them.','For any two distinct real numbers, their average lies strictly between them. Our zoom stops after eight steps so the labels stay readable.'],
-['Tiny switches','How much can a switch remember?','Inside my memory, a tiny switch can be off or on. We call this a bit. Flip the switches to change my pattern.','Add a bit. Every old pattern now comes in two versions, one ending in 0 and one ending in 1.','With b bits there are 2ᵇ patterns. Four bits give 16 patterns, eight give 256. We still need rules for what each pattern means.'],
-['Sixteen stones','Where should I put my 16 stones?','Each stone is a number I can store. Drag the target. When it falls between stones, I choose the nearest one.','Try changing the spacing. Clustering stones near zero helps with small values, but leaves wider gaps elsewhere.','Equal steps model scaled integers. Center clustering illustrates the motivation for NF4. Growing gaps illustrate floating point across scales. These teaching grids are illustrative, not exact encodings. Error is the absolute distance to the nearest stone.'],
-['Four trade-offs','How far can my ruler reach?','I have a fixed number of marks. Stretch my ruler and watch what happens to the gap between neighbors.','Add more bits to get finer steps. That costs memory. Calculation speed also depends on which formats my processor supports.','Range describes the span. Precision describes detail. Memory counts the bits used. Speed depends on the work and hardware. This ruler includes both endpoints.'],
-['A giant brain','Can my brain fit in memory?','Imagine I have 70 billion learned numbers called weights. At 32 bits each, their storage alone takes 280 GB.','Try fewer bits. Each halving cuts the raw size in half. We still need to test how well I answer questions.','70 billion × bits ÷ 8 gives decimal GB. Real systems need extra space for scales, temporary results and other data.'],
-['Lost updates','Why did I stop learning?','My engineer keeps adding 0.004 to a weight. Watch what happens when I round to two decimal places after every step.','The tiny change disappears each time. Keeping three places lets the updates build up. Try a different number of steps.','This decimal example isolates rounding. Another risk is underflow, where a value too small for a format can round to zero.'],
-['Inside Chitti','What happens inside my brain?','When you ask me a question, I use learned weights and create temporary results. During training I also need clues about how to improve.','Explore each room. The numbers in these rooms behave differently, so they can benefit from different formats.','Weights often cluster near zero. Activations can contain unusually large values. Gradients can span many scales. These patterns vary across models.'],
-['Mixed precision','Which numbers need extra care?','I can work with a compact copy of my weights and keep a more detailed copy for tiny corrections.','Compare learning with answering. Once training ends, I can use compressed weights without updating them after every question.','Mixed precision uses several formats in one computation. FP32 uses 32 bits, BF16 uses 16. INT4 uses four bits per code, often with additional scaling data. These are example choices.'],
-['Faster hardware','Do fewer bits always mean faster?','Engineers built chips that could process more small numbers together. Follow the milestones, then switch processors.','A chip may need to convert unfamiliar numbers before calculating. Smaller storage alone can’t promise faster arithmetic.','These dates are selected hardware milestones. A100 and H100 support BF16 tensor operations. H100 also supports FP8 tensor operations. Actual speed depends on software and workload.'],
-['Final challenge','Can you help me learn again?','My memory is almost full and tiny updates are disappearing. Which plan saves space while protecting the updates?','Choose a plan to finish our first session.','The goal is enough precision for each task within the available memory and computing budget. Check the result on real examples.']]
-
-let saved={},key='chitti.session1.v1'
-try{saved=JSON.parse(localStorage.getItem(key))||{}}catch{}
-let n=Number.isInteger(saved.n)&&scenes[saved.n]?saved.n:0,done=new Set(Array.isArray(saved.done)?saved.done:[]),t=0,playing=false,audio=false,last=0,cue=-1,x=0,y=0,manual=false
-function save(){try{localStorage.setItem(key,JSON.stringify({n,done:[...done]}))}catch{}
-$('progress').value=done.size;id('count').textContent=done.size+' of 10 scenes complete'
-$('nav').innerHTML=scenes.map(([a],i)=>'<button aria-current="'+(i===n)+'" onclick="go('+i+')"><i>'+(done.has(i)?'✓':i+1)+'</i>'+a+'</button>').join('')}
-const buttons=(arr,v,k='x')=>'<div class="tools">'+arr.map((a,i)=>'<button class="'+(i===v?'on':'')+'" onclick="choose('+i+',\''+k+'\')">'+a+'</button>').join('')+'</div>'
-function choose(i,k){pause();manual=true;if(k==='x')x=i;else y=i;paint();if(n===9&&x===1){done.add(n);save();id('next').disabled=false}}
-function slide(min,max,step,title){return '<input aria-label="'+title+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+x+'" oninput="pause();manual=true;x=+this.value;paint(true)">'}
-function paint(drag=false){
-let h='',a=manual?x:Math.floor(t*3.99),v=manual?x:[0,1,2,1][a],bar=p=>'<div class="bar"><div style="width:'+p+'%"></div></div>'
-if(n===0){
-let j=manual?x:Math.floor(t*2.99),end=1+2**-j,mid=(1+end)/2
-h='<svg viewBox="0 0 560 163"><path d="M42 97H518" stroke="#245064" stroke-width="4"/>'+Array.from({length:21},(_,i)=>'<path d="M'+(42+i*23.8)+' 90v14" stroke="#447183" stroke-width="2"/>').join('')+'<path d="M42 90Q164 -28 280 90Q404 -28 518 90" fill="none" stroke="#048677" stroke-width="2.6" stroke-dasharray="6 6" stroke-dashoffset="'+(-t*130)+'"/>'+[1,mid,end].map((val,i)=>'<g transform="translate('+(42+238*i)+' 97)"><circle r="'+(i===1?20+4*Math.sin(t*32):13)+'" fill="'+(i===1?'#079a83':'#234c5e')+'" opacity=".18"/><circle r="10" fill="'+(i===1?'#078b78':'#224459')+'" stroke="white" stroke-width="3"/><text text-anchor="middle" y="'+(i===1?-43:47)+'" font-size="'+(i===1?29:(j>3?16:23))+'" fill="#153b49">'+val+'</text></g>').join('')+'</svg><button onclick="choose('+(j===8?0:j+1)+',\'x\')">'+(j===8?'Start over':'Find another midpoint  +')+'</button>'}
-if(n===1){let b=manual?x+1:a+1;h='<strong>'+2**b+' possible patterns</strong><div class="tools">'+Array.from({length:b},(_,i)=>'<button class="'+(y>>i&1?'on':'')+'" onclick="x='+(b-1)+';choose(y^'+2**i+',\'y\')">'+(y>>i&1)+'</button>').join('')+'</div>'+buttons(['1 bit','2 bits','3 bits','4 bits'],b-1)}
-if(n===2){let mode=manual?y:v,z=manual?x:.18;y=mode;let pts=Array.from({length:16},(_,i)=>{let p=(i-8)/8;return mode===0?p:mode===1?p*Math.abs(p):Math.sign(p)*(2**Math.abs(i-8)-1)/256});let near=pts.reduce((b,p)=>Math.abs(z-p)<Math.abs(z-b)?p:b)
-h=buttons(['Equal','Near zero','Across scales'],mode,'y')+'<svg viewBox="0 0 520 55"><path d="M10 33H510" stroke="#164558"/>'+pts.map(p=>'<circle cx="'+(260+p*250)+'" cy="33" r="'+(near===p?8:4)+'" fill="'+(near===p?'#078573':'#234455')+'"/>').join('')+'<path d="M'+(260+z*250)+' 29l-8 -18h16Z" fill="#e37028"/></svg>'+slide(-1,1,.01,'Target')+'<small>Target '+z.toFixed(2)+' · Stored '+(+near.toFixed(5))+' · Error '+(+Math.abs(near-z).toFixed(5))+'</small>'}
-if(n===3){let b=y+2,r=manual?x:5+a*5;x=r;h=buttons(['2 bits','3 bits','4 bits'],y,'y')+'<svg viewBox="0 0 500 44"><rect width="500" height="44" rx="6" fill="#ffdf92"/>'+Array.from({length:2**b},(_,i)=>'<path d="M'+(5+i*490/(2**b-1))+' 0v23" stroke="#614b29" stroke-width="3"/>').join('')+'</svg>'+slide(1,30,1,'Range')+'<small>0 to '+r+' · '+2**b+' marks · Step ≈ '+(r/(2**b-1)).toFixed(2)+'</small>'}
-if(n===4){let b=32/2**a;h='<strong>'+8.75*b+' GB</strong>'+bar(b/32*100)+buttons(['32 bits','16 bits','8 bits','4 bits'],a)+'<small>70 billion weights only</small>'}
-if(n===5){let m=manual?x:Math.floor(10*t);x=m;h='After '+m+' updates of +0.004<small>2 decimal places → 1.00</small><small>3 decimal places → '+(1+m*.004).toFixed(3)+'</small>'+slide(0,10,1,'Update count')}
-if(n===6)h=buttons(['Library','Thinking room','Workshop'],v)+'<strong>'+['Weights','Activations','Gradients'][v]+'</strong><small>'+['Numbers learned during training','Temporary results as I process your words','How changing a weight affects my error'][v]+'</small>'
-if(n===7){let i=manual?x:+(t>=.5);h=buttons(['Training','Answering'],i)+(i?'INT4 weights → BF16 calculations':'BF16 calculations → FP32 updates')+'<small>'+(i?'Compact storage for learned weights':'Keep a detailed copy to preserve small changes')+'</small>'}
-if(n===8)h=buttons(['2017','2020','2022'],v)+['Volta · FP16','A100 · BF16','H100 · FP8'][v]+buttons(['A100','H100'],y,'y')+'<small>'+['FP8 needs conversion for tensor arithmetic','Native FP8 tensor arithmetic'][y]+'</small>'
-if(n===9)h=buttons(['Round every update','Keep precise updates, compress working copies','Use 32 bits everywhere'],x)+'<small>'+(['Tiny updates can vanish. Try again.','Exactly! Small changes survive while working copies use less memory.','This protects detail but doesn’t save space. Try again.'][x]||'Choose one plan')+'</small>'
-if(!drag&&demo.dataset.last===h)return;demo.dataset.last=h;let old=demo.querySelector('input'),focus=Array.from(demo.querySelectorAll('button')).indexOf(document.activeElement)
-if(drag&&old){let tmp=document.createElement('div');tmp.innerHTML=h;Array.from(tmp.children).forEach((c,i)=>{if(c.tagName!=='INPUT')demo.children[i].replaceWith(c)})}
-else{demo.innerHTML=h;if(focus>=0)demo.querySelectorAll('button')[focus]?.focus({preventScroll:true})}
+const $=id=>document.getElementById(id), dialog=document.querySelector('dialog')
+const story=[["A machine that wanted to understand the world", "\nIn a small laboratory, an engineer created a little artificial intelligence named Chitti.\n\nChitti had one extraordinary dream: to understand everything in the world.\n\nHe wanted to understand the distance between stars, the temperature of the oceans, the movement of animals, and even the meaning behind human language.\n\nOne morning, Chitti asked his creator:\n\nChitti: \"What is the first thing I need to learn to understand the world?\"\n\nEngineer: \"Numbers.\"\n\nChitti looked confused.\n\n\"Why numbers?\"\n\nThe engineer smiled.\n\n\"Because numbers are how machines describe the world. Even when you read a sentence, recognize a face, or generate an answer, you are performing calculations with numbers.\"\n\nThere was, however, a problem that Chitti had not yet discovered."], ["The number line that never ends", "\nThe engineer drew a line and marked two numbers on it: 1 and 2.\n\n\"Can you find a number between them?\"\n\nChitti immediately answered, \"1.5!\"\n\n\"Wonderful. Now find a number between 1 and 1.5.\"\n\n\"1.25!\"\n\n\"And between 1 and 1.25?\"\n\n\"1.125!\"\n\nChitti continued.\n\n1.0625, 1.03125, 1.015625...\n\nNo matter how close two numbers became, he could always find another number between them.\n\n\"Will this ever end?\" Chitti asked.\n\n\"No,\" replied the engineer. \"The mathematical world contains infinitely many real numbers.\"\n\nChitti became worried.\n\n\"Then how am I supposed to remember them all?\"\n\nThe engineer pointed toward Chitti's memory chip.\n\n\"That is your first great challenge. The world of numbers is infinite, but your memory is finite.\""], ["The magic of tiny switches", "\nThe engineer took Chitti inside his own memory system.\n\nInside were millions of tiny electronic switches.\n\nEach switch could have only two states.\n\n0\n\nOFF\n\n1\n\nON\n\n\"Each of these switches represents a bit,\" explained the engineer.\n\nWith one bit, Chitti could create two different patterns.\n\nWith two bits, he could create four.\n\nWith three bits, eight.\n\n1 bit → 2 patterns\n2 bits → 4 patterns\n3 bits → 8 patterns\n4 bits → 16 patterns\n\nChitti discovered a beautiful pattern.\n\nEvery time he added another bit, the number of possible combinations doubled.\n\nPossible patterns = 2ᵇ\n\n| Available memory per number | Possible patterns |\n| --------------------------- | ----------------- |\n| 4 bits                      | 16                |\n| 8 bits                      | 256               |\n| 16 bits                     | 65,536            |\n| 32 bits                     | 4,294,967,296     |\n\n\"Now I understand!\" said Chitti. \"More bits give me more possibilities.\"\n\n\"Exactly. But having possibilities is only half the problem. You must also decide what each pattern means.\""], ["The challenge of the sixteen stones", "\nThe engineer gave Chitti sixteen magical stones.\n\nEach stone represented one numerical value that Chitti could remember exactly.\n\nHe then took Chitti to an endless road representing the number line.\n\n\"Place these sixteen stones wherever you want. But remember, if a number lies between two stones, you may need to approximate it using one of them.\"\n\nChitti thought for a moment.\n\nHe discovered three possible strategies.\n\nStrategy A: The road of equal distances\n\nChitti placed all sixteen stones at equal distances.\n\nUniform spacing — every step has the same size.\n\n\"This seems fair,\" said Chitti. \"Every number gets equal treatment.\"\n\nThe engineer nodded.\n\n\"This is the basic idea behind uniform integer representation, such as INT4.\"\n\nBut soon Chitti encountered a different problem.\n\nStrategy B: The crowded city\n\nChitti visited a city where most people lived near the city center, while very few lived in distant areas.\n\nHe was asked to construct sixteen bus stops.\n\nWould he distribute them equally across the entire city?\n\nOr would he place more stops where most people lived?\n\nChitti chose the second option.\n\nMore representation points where values are concentrated.\n\n\"Why waste resources where almost nobody lives?\" he explained.\n\n\"Exactly!\" replied the engineer. \"Many neural network weights behave similarly. Their values often concentrate around zero.\"\n\nA specialized format called NF4 uses this kind of distribution-aware representation to preserve useful information with very few bits.\n\nStrategy C: The journey from an ant to a planet\n\nChitti was given a new challenge.\n\nHe needed to record the sizes of tiny insects, humans, mountains, and entire planets.\n\nThese measurements differed enormously.\n\nIf he used equally spaced markers, he might capture large distances but lose the details of tiny objects.\n\nSo he tried a new idea: increasing the scale at every step.\n\nUniform\n\nAdd 10 each time\n\n0\n\n10\n\n20\n\n30\n\n40\n\nLogarithmic\n\nMultiply by 10 each time\n\n0.1\n\n1\n\n10\n\n100\n\n1000\n\nThis allowed Chitti to cover dramatically different scales using relatively few markers.\n\nThe engineer explained that floating-point formats use a similar multi-scale idea through exponents. Formats such as FP4 can represent different magnitudes using very few bits, although their actual values are not necessarily purely logarithmically spaced.\n\nChitti finally realized:\n\nChoosing where to place the stones is just as important as choosing how many stones to use."], ["The four laws of number systems", "\nBefore continuing his journey, the engineer introduced Chitti to four important questions.\n\nRange — How far can I reach?\n\nCan Chitti represent extremely small and extremely large numbers?\n\nPrecision — How much detail can I preserve?\n\nCan Chitti distinguish 1.001 from 1.002, or must he round both to 1.00?\n\nMemory — How much space does it cost?\n\nHow many bits does Chitti need to remember each number?\n\nSpeed — How quickly can I calculate?\n\nHow efficiently can Chitti's processor work with those numbers?\n\nChitti wanted the highest precision, the largest range, the smallest memory consumption, and the fastest computation.\n\nUnfortunately, achieving all four simultaneously was not always possible.\n\nBeing a good engineer meant learning how to balance them."], ["The brain that was too big", "\nChitti was now ready to become a large language model.\n\nBut his new brain required 70 billion parameters — billions of numerical values that would help determine how he understood and generated language.\n\nHis creator initially decided to store every parameter using 32 bits.\n\nThe memory requirement was enormous.\n\nMemory needed for 70 billion parameters\n\nFP32 32 bits\n\n280 GB\n\nBF16 16 bits\n\n140 GB\n\nINT8 8 bits\n\n70 GB\n\nINT4 4 bits\n\n35 GB\n\nINT2 2 bits\n\n17.5 GB\n\nIdeal weight storage only, excluding additional runtime and quantization overhead.\n\nChitti was amazed.\n\nBy representing each parameter using four bits instead of thirty-two, he could reduce the raw weight storage requirement by eight times.\n\n\"But will I still be as intelligent?\" Chitti asked.\n\n\"Possibly, if we choose and use the representation carefully. But reducing precision too aggressively can damage what you have learned.\"\n\nChitti understood that successful compression was not simply about making his brain smaller.\n\nIt was about making it smaller without forgetting important information."], ["The day Chitti stopped learning", "\nOne day, the engineer noticed that Chitti was no longer improving.\n\nHe was making mistakes but seemingly unable to learn from them.\n\nThe engineer investigated and found that Chitti was using a simplified representation that kept only two decimal places.\n\nHis original weight was:\n\n1.00\n\nHis next learning update was:\n\n+0.004\n\nThe correct result was 1.004, but Chitti rounded it back to 1.00.\n\nHe tried again.\n\nThe same thing happened.\n\nLow precision\n\nInitial: 1.000\n\nUpdate 1 → 1.00\n\nUpdate 2 → 1.00\n\nUpdate 3 → 1.00\n\n1.00\n\nThe updates disappear.\n\nHigher precision\n\nInitial: 1.000\n\nUpdate 1 → 1.004\n\nUpdate 2 → 1.008\n\nUpdate 3 → 1.012\n\n1.012\n\nThe updates accumulate.\n\nEven though Chitti was receiving instructions to improve, his representation was too coarse to preserve those tiny changes.\n\nThis was a simplified example of numerical precision loss.\n\nThe engineer also discovered that some numbers could become too small to retain or too large for their chosen format.\n\nChitti realized that choosing the wrong numerical representation could do more than reduce accuracy.\n\nIt could interfere with his ability to learn."], ["The three rooms inside Chitti's brain", "\nThe engineer divided Chitti's brain into three important rooms.\n\n\n\nThe Library — Weights\n\nContains the numerical knowledge Chitti has acquired through training.\n\n\n\nThe Thinking Room — Activations\n\nContains temporary numerical results generated while Chitti processes information.\n\n\n\nThe Learning Workshop — Gradients\n\nContains numerical information that guides Chitti in correcting his mistakes.\n\nEach room had different requirements.\n\nThe library needed efficient storage.\n\nThe thinking room needed fast computation and sufficient numerical range.\n\nThe learning workshop needed to preserve subtle changes.\n\nInstead of forcing every room to use the same number format, the engineer allowed them to use different formats suited to their tasks.\n\nThis approach is known as mixed precision."], ["The evolution of Chitti", "\nYears passed, and Chitti's numerical abilities continued to evolve.\n\n1. The FP32 era\n\n   Chitti relied heavily on 32-bit numbers. He could preserve considerable numerical detail, but required substantial memory and computational resources.\n2. The FP16 and BF16 era\n\n   Chitti discovered that many calculations could be performed using 16-bit numbers without sacrificing too much quality.\n3. The FP8 era\n\n   New hardware and numerical techniques allowed Chitti to perform suitable calculations using even fewer bits.\n4. The quantization era\n\n   INT8, INT4, NF4 and other compact representations made it possible to store large models more efficiently.\n5. The future\n\n   Researchers continued exploring even smaller and more specialized numerical representations.\n\nHowever, Chitti discovered that a new number format was not automatically faster.\n\nHis processor also needed to support it efficiently.\n\nIt was like owning a high-speed train without having suitable railway tracks.\n\nThe number format and the hardware needed to work together."], ["The final discovery", "\nChitti returned to his creator after completing his journey.\n\nEngineer: \"Do you still want to remember every number in the universe?\"\n\nChitti smiled.\n\n\"No. I want to remember the right numbers, with the right amount of detail, using the resources available to me.\"\n\nHe had finally understood the foundation of numerical representation in artificial intelligence.\n\nThe real challenge was not storing the largest possible collection of numbers.\n\nIt was finding the balance between precision, range, memory, speed, and the quality of his intelligence.\n\nAnd with that discovery, Chitti was finally ready to begin learning the mathematics behind large language models.\n\n> The world gives us infinitely many numbers. Computers give us finitely many bits. The art of numerical representation is building a bridge between the two."]]
+// Each row binds a speaker, a visible action, the spoken line and the synchronized explanation.
+const chapters=[
+[
+['Narrator','Chitti wakes up','In a small laboratory, an engineer created a little artificial intelligence named Chitti. He wanted to understand everything in the world.','Watch the star, ocean and words around Chitti. Each raises a different question that a machine can answer using numbers.'],
+['Chitti','A question for my creator','What is the first thing I need to learn to understand the world?','The engineer can send a measurement to Chitti. Follow Chitti’s question as it travels to the engineer.'],
+['Engineer','A measurement travels','Numbers. Look at the ocean. I can send you its temperature as a number.','The sensor measures 24 degrees Celsius. The glowing packet carries 24 from the sensor to Chitti’s memory.'],
+['Chitti','What about words?','Why numbers? I want to read a sentence, too!','A machine splits text into pieces called tokens. Here the word sky is one token.'],
+['Engineer','A word becomes a code','Even when you read a sentence, you perform calculations with numbers. Let me show you how a word gets a number.','Follow sky through the lookup table. Its example ID is 42. The ID labels a token and doesn’t measure its meaning.'],
+['Narrator','The first obstacle','There was one problem Chitti had yet to discover. How many numbers would he have to remember?','The chip has a fixed number of switches. The next chapter asks how many numbers fit on a very short line.']
+],[
+['Engineer','Draw the line','Can you find a number between 1 and 2?','Look halfway between the endpoints. Add the endpoints and divide by two.'],
+['Chitti','Find the middle','1.5!','The two dots move toward the midpoint. (1 + 2) ÷ 2 = 1.5.'],
+['Engineer','Zoom into the left half','Wonderful. Now find a number between 1 and 1.5.','Keep 1 fixed. The previous midpoint becomes the right endpoint.'],
+['Chitti','Repeat the pattern','1.25! And between 1 and 1.25 I can find 1.125!','Each zoom divides the remaining distance by two.'],
+['Chitti','Will this ever end?','Will this ever end? How am I supposed to remember them all?','The screen eventually runs out of pixels. Mathematics still has a midpoint between every pair of distinct real numbers.'],
+['Engineer','A finite chip','The world of numbers is infinite, but your memory is finite.','Four bits provide only sixteen patterns. A fixed number of bits cannot encode every real number exactly.']
+],[
+['Engineer','One tiny switch','Each switch is a bit. Off is zero and on is one.','One switch has two possible states. Watch its value travel to memory.'],
+['Chitti','Two switches','With two switches I can make four patterns!','Each previous pattern can end in 0 or 1. That doubles the count.'],
+['Chitti','Three switches','Another switch gives me eight patterns.','The third bit splits every pair into two possibilities again.'],
+['Chitti','Four switches','Sixteen! Every new bit doubles my possibilities.','With b bits, there are 2ᵇ patterns. Eight bits give 256. Sixteen bits give 65,536.'],
+['Engineer','Give each code a meaning','Exactly. Now you must decide what each pattern means.','A code is a label. Four bits allow at most sixteen distinct values in a fixed format.']
+],[
+['Engineer','An endless road','Here are sixteen magical stones. Each marks a value you can remember exactly. Where would you put them?','When the orange target lies between stones, round it to the closest stone. The gap is the error.'],
+['Chitti','The road of equal distances','Every step is the same size. That seems fair!','The stones form an evenly spaced grid, like scaled INT4. Follow the orange target to its nearest stone.'],
+['Engineer','The crowded city','Most people live near the center. Would you put more bus stops there? Many weights cluster near zero, too.','Watch the stones move toward the crowd. NF4 also favors common values near zero. This grid illustrates the idea.'],
+['Chitti','From an ant to a planet','I need tiny steps for ants and big steps for planets. What if I multiply by ten each time?','The scale grows by multiplication. Floating point uses exponents to span scales. This example is not an exact FP4 encoding.'],
+['Chitti','Same budget, different gaps','Where I put the stones matters just as much as how many I have.','Try the same target on different grids. Moving stones closer in one region leaves wider gaps elsewhere.']
+],[
+['Engineer','Range','How far can your ruler reach?','The endpoints set the span. Stretch it and follow the last mark.'],
+['Engineer','Precision','Can you tell two nearby measurements apart?','With a fixed number of marks, stretching the ruler widens each gap.'],
+['Chitti','Memory','I can add more marks, but each value will need more bits.','Four bits can name 16 marks. Three bits can name 8.'],
+['Engineer','Speed','How quickly can your processor calculate with those numbers?','Packets move through parallel lanes. A processor needs suitable hardware to benefit from a compact format.'],
+['Chitti','Balance','I want all four! Now I see why I have to balance them.','Compare range, step size and bits. Speed depends on the chip and the operation.']
+],
+[
+['Narrator','70 billion weights','Chitti was ready to become a large language model. Imagine his new brain needed seventy billion weights.','A weight is a number learned during training. Here each stack represents part of the raw storage.'],
+['Engineer','Start with 32 bits','At thirty-two bits each, your weights alone take 280 gigabytes.','70 billion × 32 bits ÷ 8 bits per byte = 280 GB.'],
+['Chitti','Fold the stacks','Sixteen bits take half the space. Eight bits halve it again!','BF16 needs 140 GB and INT8 needs 70 GB. Each smaller code leaves less room for detail.'],
+['Chitti','Eight times smaller','At four bits I need only 35 gigabytes. But will I still be as intelligent?','INT4 uses one eighth of the original raw storage. INT2 would use 17.5 GB. Real models also need working memory and scale data.'],
+['Engineer','Test the result','We must check what you remember. Too much compression can damage what you have learned.','Smaller weights save space. Quality must be tested on the tasks the model will perform.']
+],[
+['Narrator','Something is wrong','One day Chitti kept making mistakes. His engineer watched a correction travel to a weight.','Start with 1.000. Each update adds 0.004. Watch the result just before it enters storage.'],
+['Engineer','The missing update','You reach 1.004. But if you keep only two decimal places, you go straight back to 1.00.','The upper path rounds after every addition. The lower path preserves three decimal places.'],
+['Chitti','Try again','I tried again. My two-place copy still says 1.00!','The upper path starts from 1.00 again. The lower path starts from 1.004 and reaches 1.008.'],
+['Engineer','Keep the detail','After three tries, the more precise copy has reached 1.012.','Three corrections survive on the lower path. This simplified decimal example illustrates rounding, distinct from underflow.'],
+['Chitti','Repair my memory','Now I can keep the tiny changes that help me learn.','Small updates can matter over many steps. A higher precision master copy can preserve them.']
+],[
+['Engineer','The library','Let’s visit the library. The weights hold patterns you learned during training.','Follow one example weight, 0.50, as it leaves the library.'],
+['Chitti','The thinking room','If the input is 2 and the weight is 0.50, I get 1. That’s a temporary result.','In this one-weight example, 2 × 0.50 = 1. Intermediate results are called activations.'],
+['Engineer','The learning workshop','Your target was 1.2. The workshop can tell us how a change in the weight would affect your error.','With half squared error, the gradient is (1 − 1.2) × 2 = −0.4. It points toward increasing loss.'],
+['Chitti','Send the correction back','I can send a correction back to my library!','At a learning rate of 0.01, subtracting 0.01 × (−0.4) adds 0.004. The weight becomes 0.504.'],
+['Engineer','Mixed precision','Each room has different needs. We can use different formats in one computation. That’s mixed precision.','Compact working copies can save space while detailed copies keep tiny updates. Weights, activations and gradients need different care.']
+],[
+['Narrator','FP32','Early deep learning systems often used 32-bit numbers. Chitti could keep considerable detail.','The wide packet represents a 32-bit value. Watch it cross the processor.'],
+['Engineer','FP16 and BF16','Sixteen-bit formats let us do many calculations with smaller numbers in memory.','These formats spend their 16 bits differently. BF16 offers a wider exponent range than FP16.'],
+['Chitti','FP8','Can my processor work directly with eight-bit floating point?','Some chips have dedicated FP8 arithmetic. Try changing the processor below.'],
+['Engineer','Quantization','INT8, INT4 and NF4 give us compact ways to store weights.','Compact codes can be converted before calculation. Storage and arithmetic can use different formats.'],
+['Chitti','The train needs tracks','A fast train needs the right tracks. Smaller numbers need compatible hardware, too.','The train analogy explains why smaller storage alone does not guarantee faster arithmetic. The animation is not a benchmark.']
+],[
+['Engineer','Back in the laboratory','Do you still want to remember every number in the universe?','Think of the infinite line and those sixteen stones. What details should Chitti preserve?'],
+['Chitti','My answer','No. I want to remember the right numbers, with the right amount of detail, using the resources available to me.','Use the challenge below to help Chitti save space while keeping tiny corrections.'],
+['Narrator','The final discovery','The world gives us infinitely many numbers. Computers give us finitely many bits. The art of numerical representation is building a bridge between the two.','The bridge connects a continuous line to a limited set of stored values. Every design balances range, precision, memory and speed.']
+]]
+const colors=['#74eeda','#aa9bff','#ffc379','#ff9b92'],mint=colors[0],gold=colors[2]
+const group=(x,y,body,s=1,r=0)=>`<g transform="translate(${x} ${y}) scale(${s}) rotate(${r})">${body}</g>`
+const txt=(x,y,value,size=23,color='white')=>`<text x="${x}" y="${y}" font-family="system-ui" font-weight="650" text-anchor="middle" font-size="${size}" fill="${color}">${value}</text>`
+const rect=(x,y,w,h,c,r=12,edge='none')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" stroke="${edge}" stroke-width="2"/>`
+const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`
+const path=(d,c,w=3,fill='none')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="${fill}" stroke-linecap="round" stroke-linejoin="round"/>`
+const many=(num,fn)=>Array.from({length:num},(_,i)=>fn(i)).join('')
+const clamp=v=>Math.max(0,Math.min(1,v)),ease=v=>clamp(v)**2*(3-2*clamp(v)),mix=(a,b,t)=>a+(b-a)*t
+const card=(x,y,title,sub='',c=mint,w=142)=>group(x,y,rect(-w/2,-32,w,68,'#17264a',13,c)+txt(0,sub?-3:10,title,23,c)+txt(0,22,sub,16))
+const badge=(x,y,v,c=mint)=>group(x,y,rect(-54,-20,108,40,c,18)+txt(0,7,v,20,'#122045'))
+function packet(x,y,X,Y,v,t,c=mint){
+ const k=ease(t),a=mix(x,X,k),b=mix(y,Y,k)
+ return path('M'+x+' '+y+'L'+X+' '+Y,'#7691bf',3)+path('M'+x+' '+y+'L'+a+' '+b,c,4)+badge(a,b,v,c)
 }
-function speak(){if(!audio)return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(id('words').textContent);u.rate=Math.min(parseFloat(id('speed').value,10),1.6);u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error)){audio=false;id('sound').textContent='Voice unavailable'}};speechSynthesis.speak(u)}
-function frame(){let c=t>=.5?1:0;if(c!==cue){cue=c;id('words').textContent=scenes[n][2+c];if(playing)speak()}
-id('seek').value=Math.round(t*1000);id('time').textContent='0:'+String(Math.floor(24*t)).padStart(2,'0')+' / 0:24';paint()}
-function pause(){playing=false;cancelAnimationFrame(last);window.speechSynthesis?.cancel();id('play').textContent='▶';id('play').ariaLabel='Play'}
-function start(){pause();manual=false;if(t>=1)t=0;playing=true;cue=-1;id('play').textContent='Ⅱ';id('play').ariaLabel='Pause';let before=performance.now();function tick(now){t=Math.min(1,t+(now-before)*parseFloat(id('speed').value)/24000);before=now;frame();if(t===1){pause();if(n<9){done.add(n);save()}}else last=requestAnimationFrame(tick)}tick(before)}
-function go(i){pause();n=i;x=[0,0,.18,5,0,0,0,0,0,-1][n];y=0;cue=-1;t=0;manual=false;$('aside').classList.remove('open');$('h1').textContent=scenes[n][1];id('eyebrow').textContent='Scene '+String(n+1).padStart(2,'0')+' / 10 · '+scenes[n][0];id('counter').textContent='Session 01 · Intuition';id('back').disabled=!n;id('next').disabled=n===9&&!done.has(9);id('next').textContent=n===9?'Review progress':'Next scene →';frame();save()}
-id('seek').oninput=e=>{pause();manual=false;t=e.target.value/1000;frame()}
-id('play').onclick=()=>playing?pause():start();id('replay').onclick=()=>{t=0;start()}
-id('sound').onclick=()=>{if(!window.speechSynthesis){id('sound').textContent='Voice unavailable';return}audio=!audio;id('sound').textContent=audio?'Narration on':'Narration off';if(audio){if(playing)speak();else start()}else speechSynthesis.cancel()}
-id('menu').onclick=()=>$('aside').classList.toggle('open')
-id('expand').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('.panel').requestFullscreen()
-if(!document.fullscreenEnabled)id('expand').hidden=true
-function info(title,content){pause();$('dialog h2').textContent=title;$('dialog div').innerHTML=content;dialog.showModal()}
-id('notes').onclick=()=>info(scenes[n][0],scenes[n].slice(2).map(s=>'<p>'+s+'</p>').join(''))
-id('back').onclick=()=>go(n-1)
-id('next').onclick=()=>{if(n<9){done.add(n);go(n+1)}else info(done.size===10?'Session complete!':'Your progress','<p>'+done.size+' of 10 scenes complete. '+(done.size===10?'You helped Chitti preserve tiny updates.':'Return to the scenes you skipped.')+'</p><button class="primary" onclick="dialog.close();go('+Math.max(0,scenes.findIndex((_,i)=>!done.has(i)))+')">Review session</button>')}
-go(n)
-</script></html>
+const ring=(x,y,w,h,c,rot=0)=>`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" stroke="${c}" stroke-width="2" fill="none" transform="rotate(${rot} ${x} ${y})"/>`
+$('stars').innerHTML=many(105,i=>dot((i*79)%952,52+(i*i*29)%363,1+i%3*.46,['#59749f','#95a6ce','#e4e6ff'][i%3]))+many(9,i=>`<use href="#spark" fill="#dfe8ff" transform="translate(${110+i*93} ${80+i*97%291}) scale(.7)"/>`)
+$('set').innerHTML=[144,816,480].map((x,i)=>group(x,426,rect(-99,-5,198,24,'#0b1431',8)+dot(0,0,1,mint)+`<ellipse rx="99" ry="18" fill="#293c6b" stroke="#628dd6" stroke-width="2"/>`+ring(0,-1,81,12,i===2?mint:'#8796ff'))).join('')
+const botParts=["<defs>\n<radialGradient id=\"shell\" cx=\".35\" cy=\".25\" r=\".8\"><stop stop-color=\"white\"/><stop offset=\".56\" stop-color=\"#f6ffff\"/><stop offset=\".86\" stop-color=\"#bdd7e0\"/><stop offset=\"1\" stop-color=\"#7195a8\"/></radialGradient>\n<linearGradient id=\"face\" x2=\".4\" y2=\"1\"><stop stop-color=\"#29546b\"/><stop offset=\"1\" stop-color=\"#071e32\"/></linearGradient>\n<g id=\"arm\"><rect width=\"34\" height=\"68\" rx=\"17\" fill=\"url(#shell)\" stroke=\"#628a9b\"/><path d=\"M2 24h30\" stroke=\"#168c91\" stroke-width=\"6\"/></g></defs>\n<path d=\"M125 55L111 19\" stroke=\"#245067\" stroke-width=\"6\"/><circle cx=\"110\" cy=\"16\" r=\"12\" fill=\"#009c96\"/><circle cx=\"107\" cy=\"12\" r=\"4\" fill=\"#baffeb\"/>\n<g transform=\"rotate(-6 126 125)\"><rect x=\"14\" y=\"86\" width=\"222\" height=\"55\" rx=\"22\" fill=\"#08747b\"/><rect x=\"27\" y=\"39\" width=\"196\" height=\"137\" rx=\"63\" fill=\"url(#shell)\" stroke=\"#84a9b8\"/><rect x=\"51\" y=\"62\" width=\"159\" height=\"97\" rx=\"44\" fill=\"url(#face)\" stroke=\"#5e8c9c\" stroke-width=\"4\"/><path d=\"M65 99Q67 74 100 72\" fill=\"none\" stroke=\"white\" stroke-opacity=\".24\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n<g class=\"eyes\" fill=\"#61ffe4\"><rect x=\"90\" y=\"90\" width=\"17\" height=\"34\" rx=\"9\"/><rect x=\"158\" y=\"90\" width=\"17\" height=\"34\" rx=\"9\"/></g>", "<use href=\"#arm\" transform=\"translate(199 225) rotate(-137)\"/><path d=\"M75 182Q123 195 176 177Q184 264 127 266Q75 264 75 182\" fill=\"url(#shell)\" stroke=\"#86a5b9\"/><circle cx=\"128\" cy=\"218\" r=\"19\" fill=\"#174e61\"/><circle cx=\"128\" cy=\"218\" r=\"12\" fill=\"#22ddc7\"/><circle cx=\"128\" cy=\"218\" r=\"6\" fill=\"white\"/>"]
+function actors(p,who){
+ const wave=Math.sin(p*6.28),talk=Math.abs(Math.sin(p*53)),robot=who==='Chitti',human=who==='Engineer'
+ const skin='#dc9062',hair='#261d39'
+ const arm=group(44,6,rect(-16,-10,35,79,'url(#coat)',17)+rect(-13,62,29,35,skin,14)+rect(-8,87,12,28,skin,6),1,human?-122+15*wave:-32+6*wave)
+ const head=group(0,-60,dot(-12,-42,65,hair)+dot(-56,-89,34,hair)+rect(-51,-93,108,118,skin,46)+dot(-49,-30,13,skin)+path('M-55 -32Q-8 -57 3 -92Q36 -67 62 -71Q55 -134 -23 -116Q-74 -102 -55 -32',hair,2,hair)+
+ many(2,i=>group(i*45-12,-39,ring(0,0,20,17,'#1c2242')+dot(5,0,5,hair)+dot(7,-2,1.7,'white')+path('M-10 -24q8 -5 17 -2',hair,4)))+path('M8 -40h5M-32 -43l-17 -4',hair)+path('M4 -6q13 '+(human?8+12*talk:10)+' 25 -2',hair,3,human?'#963e4c':'none'),1,human?wave*4:-4)
+ $('human').innerHTML=group(134,287,arm+rect(-67,-12,131,146,'url(#coat)',34)+path('M-22 -9L6 99 30 -8Z','#244179',2,'#1b3865')+path('M-22 -8l-12 34 16 7 -8 10 32 57 33 -62 -14 -8 12 -10 -7 -29','#94afd2',3)+rect(-4,-65,24,66,skin)+head+rect(-75,12,35,94,'url(#coat)',15)+group(-51,67,rect(0,0,88,64,'#101c37',8,'#7da2d7')+dot(43,29,8,mint)+rect(-9,28,32,22,skin),1,-13),.95)
+ const blink=1-.91*Math.max(0,Math.cos(13*p-4))**80
+ $('robot').innerHTML=group(714,129+wave*8,botParts[0].replace('class="eyes"', 'class="eyes" transform="translate(0 '+(107*(1-blink))+') scale(1 '+blink+')"')+group(132,129,robot?rect(-11,-3,23,5+10*talk,mint,6):path('M-11 0q11 13 22 0',mint,5))+'</g>'+group(63,174,'<use href="#arm"/>',1,robot?122+16*wave:38+12*wave)+botParts[1],.89)
+}
+function cosmos(p,k){
+ let h=ring(480,213,199,103,'#6588ce',-20)+ring(480,213,157,146,'#506ca5',25)
+ const angle=p*4.5+k
+ h+=group(480,211+Math.sin(angle)*6,dot(0,0,79,'url(#planet)')+path('M-76 -20C-212 70 56 60 131 -14Q147 -37 72 -31','#f8cb98',8)+path('M-70 -19Q-22 -46 45 -46M-46 46Q-7 49 56 26','#d0b8ff',3),1,-11)
+ h+=dot(480+156*Math.cos(angle),213+145*Math.sin(angle),12,gold)
+ return h+txt(480,85,'✦   Stars',22,gold)+badge(324,302,'Ocean','#8edfff')+badge(631,152,'“sky”','#dcc7ff')
+}
+function gridPoints(mode){
+ return Array.from({length:16},(_,i)=>{let v=(i-8)/8;return [v,v*Math.abs(v),Math.sign(v)*(2**Math.abs(i-8)-1)/256][mode]})
+}
+function nearest(points,z){return points.reduce((a,b)=>Math.abs(z-b)<Math.abs(z-a)?b:a)}
+const num=v=>+v.toFixed(6)
+function draw(n,k,p){
+ let h='',q=ease(p*1.75),u=ease((p-.42)*2.2),label='',v=experiment
+ const title=s=>txt(480,92,s,27)
+ if(n===0){
+ if(k===0)h=cosmos(p,k)
+ if(k===1)h=txt(480,168,'What can I measure?',30)+packet(694,262,264,262,'?',p,gold)
+ if(k===2)h=title('Ocean temperature')+card(344,230,'Sensor','24 °C')+card(608,230,'Memory',q>.9?'24 °C':'…',gold)+packet(344,309,608,309,'24 °C',q)+many(3,i=>path('M265 '+(140+i*12)+'q32 -12 64 0t64 0t64 0t64 0t64 0t64 0t64 0','#71d9ff',3))
+ if(k===3)h=title('Can I read this?')+['The','sky','glows'].map((s,i)=>badge(345+i*135,230+25*Math.sin(p*5+i),s,i===1?gold:mint)).join('')
+ if(k===4)h=title('A word becomes a number')+card(305,210,'Text','sky')+card(480,210,'Lookup','sky → 42',gold)+card(655,210,'Memory',u>.9?'42':'…')+packet(305,300,480,300,'sky',q,gold)+(q>.98?packet(480,300,655,300,'42',u):'')
+ if(k===5)h=title('Infinite possibilities')+txt(480,196,'∞',107,gold)+packet(480,230,480,297,'?',p)+card(480,352,'Finite chip','limited space',mint,208)
+ }
+ if(n===1){
+ if(v!==null)q=1
+ let j=v??[0,0,1,1+(p>.58?1:0),3+Math.floor(p*2.99),5][k],r=1+2**-j,m=(1+r)/2,show=v!==null||![0,2].includes(k)
+ h=title(k===5?'No last midpoint':'Zoom × '+2**j)+path('M260 231H700',mint,4)+many(17,i=>path('M'+(260+i*27.5)+' 223v16','white',2))+txt(260,276,'1')+txt(700,276,r,21)
+ if(show)h+=dot(260+220*q,231,10,gold)+dot(700-220*q,231,10,gold)+badge(480,177,m,gold)+txt(480,346,'(1 + '+r+') ÷ 2 = '+m,22)
+ else h+=txt(480,193,'?',48,gold)
+ }
+ if(n===2){
+ let b=v??Math.min(4,k+1),count=2**b,code=(bits%count).toString(2).padStart(b,'0')
+ h=title(b+' bit'+(b>1?'s':'')+'   →   '+count+' patterns')+many(b,i=>group(480+(i-(b-1)/2)*73,137,rect(-29,-19,58,38,code[i]==='1'?mint:'#435680',17)+dot(code[i]==='1'?11:-11,0,13,'white')))+packet(335,201,625,201,code,q,gold)
+ h+=many(count,i=>{let c=i.toString(2).padStart(b,'0');return group(480+((i%4)-(Math.min(count,4)-1)/2)*105,260+Math.floor(i/4)*39,rect(-46,-16,92,33,c===code?'#077771':'#273a66',7,c===code?mint:'#6077ab')+txt(0,7,c,20))})
+ }
+ if(n===3){
+ if(v!==null)u=1
+ let mode=v??[0,0,1,2,1][k],pts=gridPoints(mode),old=gridPoints([0,0,0,1,2][k]),z=target,near=nearest(pts,z),px=a=>480+218*a
+ h=title(['Equal distances','The crowded city','From ant to planet'][mode])
+ if(mode===1)h+=many(13,i=>{let size=15+(6-Math.abs(i-6))*12;return rect(303+i*28,204-size,24,size,'#7776cd',2)+many(Math.floor(size/15),j=>rect(310+i*28,191-j*15,9,5,'#ffe1a3',1))})
+ else h+=txt(480,164,mode===2?'0.1 → 1 → 10 → 100 → 1,000':'16 stones   ·   16 codes',24,gold)
+ h+=path('M260 243H700','#788ab5',13)+many(16,i=>dot(px(mix(old[i],pts[i],v!==null?1:q)),243,pts[i]===near?10:6,pts[i]===near?gold:mint))
+ h+=path('M'+px(z)+' 292L'+px(near)+' 254',gold,3)+dot(px(mix(z,near,u)),mix(292,254,u),7,gold)+txt(480,342,'Target '+z+'   →   Stored '+num(near),22)+txt(480,380,'Error = '+num(Math.abs(z-near)),22,gold)
+ }
+
+ if(n===4){
+ let b=v??(k<2?3:4),r=span??(k===0?7:15),count=2**b,w=420*(k===0&&span===null?.45+.55*q:1)
+ h=title(['Range','Precision','Memory','Speed','Balance'][k])
+ if(k===3&&v===null)h+=many(3,i=>packet(302,171+i*75,658,171+i*75,'lane '+(i+1),p*1.4-i*.18,colors[i]))
+ else h+=rect(258,180,w+24,61,gold,5)+many(count,i=>path('M'+(270+w*i/(count-1))+' 180v32','#49294f',4))+txt(270,277,0)+txt(270+w,277,r)+txt(480,327,b+' bits  →  '+count+' marks')+txt(480,373,'Step ≈ '+num(r/(count-1)),22,mint)
+ }
+ if(n===5){
+ if(v!==null){q=1;p=1}
+ let idx=v??[0,0,p>.55?2:1,3,3][k],b=32/2**idx
+ h=title('70 billion weights')+card(341,168,['FP32','BF16','INT8','INT4','INT2'][idx],b+' bits')+card(619,168,b*8.75+' GB','weights only',gold)+packet(341,248,619,248,'÷ 8',q)+many(16,i=>rect(274+i*26,306,21,53,i<16/2**idx&&i<=p*30?mint:'#50618b',4))+txt(480,398,'70 × '+b+' ÷ 8 = '+b*8.75+' GB',21)
+ }
+ if(n===6){
+ let m=v??Math.min(3,k);if(v!==null)p=1
+ h=title('Update '+m+'   ·   Add 0.004')
+ h+=many(2,i=>{let y=183+i*138,c=i?mint:'#ffab97',start=i?1+.004*Math.max(0,m-1):1,end=i?1+.004*m:1
+ return txt(480,y-45,(i?'Three':'Two')+' decimal places',20,c)+card(318,y,start.toFixed(2+i),'',c,116)+card(642,y,(p>.7||v!==null?end:start).toFixed(2+i),'',c,116)+packet(435,y,525,y,m?(start+.004).toFixed(3):'+0.004',p,c)})
+ h+=txt(480,402,'Corrections kept: '+(m*.004).toFixed(3),21,mint)
+ }
+ if(n===7){
+ let j=v??k
+ h=title(['Library','Thinking room','Learning workshop','Return to the library','Mixed precision'][j])
+ h+=card(316,193,'Weights',j>=3&&p>.78?'0.504':'0.50',mint,134)+card(642,193,'Activation',j>=1?'2 × 0.50 = 1':'input = 2',gold,148)+card(480,343,'Gradient',j>=2?'−0.4':'workshop','#ccc1ff')
+ h+=path('M383 193H564M642 230L547 343M413 343L316 230','#7897bd')
+ if(j===0||j===1)h+=packet(388,193,564,193,j?'× 2':'0.50',p)
+ if(j===2)h+=packet(642,230,547,343,'1 − 1.2',p,gold)
+ if(j===3)h+=packet(413,343,316,230,'+0.004',p)
+ if(j===4)h+=packet(388,193,564,193,'BF16',q)+packet(413,343,316,230,'FP32',u,gold)
+ }
+ if(n===8){
+ let format=['FP32','FP16','FP8','INT4','FP8'][k],convert=(k===2||k===4)&&chip===0
+ h=title(['32-bit computation','16-bit computation','8-bit computation','Compressed storage','Matching the hardware'][k])
+ h+=many(24,i=>rect(253+i*19,273,9,35,'#8791b9',2))+path('M244 280H716M244 301H716','#c9d4ea',4)
+ let xx=mix(315,644,convert?q*.5+u*.5:q)
+ h+=group(xx,248,rect(-65,-37,130,58,convert?gold:mint,12)+dot(-38,24,12,'#0d112a')+dot(38,24,12,'#0d112a')+txt(0,0,convert&&p>.5?'BF16':format,24,'#112344'))
+ h+=txt(480,362,convert?'Convert first on A100':k===3?'Unpack before computing':k===2||k===4?'Native FP8 on H100':'Processor',22,gold)
+ }
+ if(n===9){
+ h=title('Infinite numbers, finite bits')+txt(315,224,'∞',102,gold)+card(641,207,'4 bits','16 patterns')
+ h+=many(16,i=>dot(270+i*28,350-58*Math.sin(i*Math.PI/15),7,i<=15*q?mint:'#6073a3'))+badge(270+420*q,319-58*Math.sin(q*Math.PI),'0.50')
+ }
+ $('diagram').innerHTML=h
+}
+let hold=false;let n=0,k=0,time=0,playing=false,frameId=0,sound=false,last=0,experiment=null,span=null,chip=0,target=.18,bits=0
+const storage='chitti.story.v2'
+let progress={}
+try{progress=JSON.parse(localStorage.getItem(storage))||{}}catch{}
+let seen=new Set(progress.seen||[]),solved=!!progress.solved
+const titles=story.map(ch=>ch[0])
+function save(){
+ try{localStorage.setItem(storage,JSON.stringify({n,k,seen:[...seen],solved}))}catch{}
+ $('progress').textContent=seen.size+' / 10 read'+(solved?' · Solved':'')
+}
+const duration=row=>Math.max(5,Math.ceil(row[2].split(' ').length/2.35)+1)
+const offset=j=>chapters[n].slice(0,j).reduce((s,row)=>s+duration(row),0)
+const total=()=>offset(chapters[n].length)
+function buttons(arr,key,sel){return arr.map((s,i)=>`<button data-action="${key}" data-v="${i}" aria-pressed="${i===sel}">${s}</button>`).join('')}
+function slider(low,high,value,step,name){return `<input type="range" min="${low}" max="${high}" value="${value}" step="${step}" aria-label="${name}">`}
+function lab(){
+ const v=experiment
+ const options=[
+ ['Follow a signal',buttons(['Temperature','Word ID'],'go',k===2?0:k===4?1:-1)],
+ ['Zoom into the left half',buttons(['Zoom in','Reset'],'zoom',-1)],
+ ['Choose bits, then flip a switch',buttons(['1','2','3','4'],'bits',(v??Math.min(4,k+1))-1)+'<br>'+buttons(Array.from({length:v??Math.min(4,k+1)},(_,i)=>'Flip '+(i+1)),'flip',-1)],
+ ['Move the orange target',buttons(['Equal','City','Scales'],'mode',v??[0,0,1,2,1][k])+slider(-1,1,target,.01,'Target')],
+ ['Change bits and range',buttons(['2 bits','3 bits','4 bits'],'width',(v??(k<2?3:4))-2)+slider(1,30,span??(k===0?7:15),1,'Range')],
+ ['Try a storage format',buttons(['FP32','BF16','INT8','INT4','INT2'],'format',v??[0,0,1,3,3][k])],
+ ['Predict the two-place result after 3 updates',buttons(['1.00','1.01','1.012'],'predict',-1)+slider(0,10,v??Math.min(3,k),1,'Updates')],
+ ['Trace the calculation',buttons(['Weight','Activation','Gradient','Update'],'jump',k)],
+ ['Compare FP8 hardware',buttons(['A100','H100'],'chip',chip)],
+ ['How can Chitti save space and keep tiny updates?',buttons(['Round every update','Keep precise updates and compact copies','Use 32 bits everywhere'],'answer',-1)]
+ ][n]
+ $('try').innerHTML='<label>Try it</label><p>'+options[0]+'</p>'+options[1]+'<output id="feedback" aria-live="polite"></output>'
+}
+function tab(open){
+ document.querySelector('nav').hidden=!open;$('explain').hidden=open
+ $('navTab').className=open?'active':'';$('exTab').className=open?'':'active'
+ if(open)document.querySelector('nav').innerHTML=titles.map((s,i)=>`<button class="${n===i?'active':''}" onclick="openChapter(${i})"><i>${seen.has(i)?'✓':i+1}</i>${s}</button>`).join('')
+}
+function describe(){
+ const row=chapters[n][k]
+ $('speaker').textContent=row[0];$('line').textContent=row[2];$('why').textContent=row[3]
+ $('chapter').textContent='Chapter '+(n+1)+' of 10';$('title').textContent=titles[n]
+ $('position').textContent='Step '+(k+1)+' of '+chapters[n].length
+ $('steps').innerHTML=chapters[n].map((r,i)=>`<button class="${i===k?'active':''}" onclick="jump(${i})"><i>${i+1}</i>${r[1]}</button>`).join('')
+ $('marks').innerHTML=chapters[n].map((r,i)=>`<button style="flex:${duration(r)}" class="${i<=k?'active':''}" aria-label="Seek to ${r[1]}" onclick="jump(${i})"></button>`).join('')
+ $('prev').disabled=!n&&!k;$('next').textContent=k===chapters[n].length-1?n===9?'Finish session':'Next chapter →':'Next step →'
+ $('stage').setAttribute('aria-label',row[1]+'. '+row[3])
+ $('seek').max=total();lab();save()
+}
+function speak(){
+ if(!sound)return
+ speechSynthesis.cancel()
+ const u=new SpeechSynthesisUtterance(chapters[n][k][2])
+ u.lang='en-US';u.rate=parseFloat($('speed').value);u.pitch=[1,1.23,.91][['Narrator','Chitti','Engineer'].indexOf(chapters[n][k][0])]
+ u.onerror=e=>{if(!['canceled','interrupted'].includes(e.error)){sound=false;$('voice').textContent='Voice unavailable'}}
+ speechSynthesis.speak(u)
+}
+const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')
+function render(){
+ let index=0
+ while(index<chapters[n].length-1&&offset(index+1)<=time)index++
+ if(k!==index){k=index;experiment=null;span=null;describe();if(playing)speak()}
+ let p=clamp((time-offset(k))/duration(chapters[n][k]))
+ actors(p,chapters[n][k][0]);draw(n,k,p)
+ $('seek').value=time;$('clock').textContent=clock(time)+' / '+clock(total())
+}
+function stop(){
+ playing=false;cancelAnimationFrame(frameId);window.speechSynthesis?.cancel()
+ $('play').textContent='▶';$('play').ariaLabel='Play'
+}
+function tick(now){
+ time=Math.min(total(),time+(now-last)*parseFloat($('speed').value)/1000);last=now;if(hold&&k<chapters[n].length-1&&time>=offset(k+1)){time=offset(k+1)-.001;render();stop();return}render()
+ if(time>=total()){stop();seen.add(n);save();$('play').textContent='↺'}
+ else frameId=requestAnimationFrame(tick)
+}
+function start(single=false){
+ hold=single;
+ stop();if(time>=total())time=0
+ experiment=null;span=null;render();lab();playing=true;speak();last=performance.now()
+ $('play').textContent='Ⅱ';$('play').ariaLabel='Pause';frameId=requestAnimationFrame(tick)
+}
+function jump(i,run=true){
+ stop();experiment=null;span=null;k=i;time=offset(i);tab(false);describe();render();if(run)start(true)
+}
+function openChapter(i,j=0){n=i;bits=0;target=.18;chip=0;jump(j,false);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)start();if(innerWidth<1001)$('stage').scrollIntoView({block:'center'})}
+$('play').onclick=()=>playing?stop():start()
+$('reset').onclick=()=>{jump(0,false);start()}
+$('seek').oninput=e=>{stop();time=+e.target.value;experiment=null;span=null;render();lab()}
+$('voice').onclick=()=>{
+ if(!window.speechSynthesis){$('voice').textContent='Voice unavailable';return}
+ sound=!sound;$('voice').textContent=sound?'Voice on':'Voice off'
+ if(sound){if(playing)speak();else start()}else speechSynthesis.cancel()
+}
+$('speed').onchange=()=>{if(playing&&sound)speak()}
+$('prev').onclick=()=>k?jump(k-1):openChapter(n-1,chapters[n-1].length-1)
+$('next').onclick=()=>{
+ if(k<chapters[n].length-1){jump(k+1);return}
+ stop();seen.add(n);save()
+ if(n<9){openChapter(n+1);return}
+ $('heading').textContent=seen.size===10&&solved?'Session complete':'Session review'
+ $('text').textContent=seen.size+' of 10 chapters reached the end. '+(solved?'You solved the final challenge.':'Answer the challenge under Explain to check your understanding.')
+ dialog.showModal()
+}
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.querySelector('article').requestFullscreen()
+if(!document.fullscreenEnabled)$('full').hidden=true
+$('navTab').onclick=()=>{stop();tab(true)}
+$('exTab').onclick=()=>tab(false)
+$('book').onclick=()=>{
+ stop();$('heading').textContent='Chitti and the Infinite World of Numbers'
+ $('text').innerHTML=story.map(([title,body],i)=>'<details '+(i===n?'open':'')+'><summary><b>'+(i+1)+'. '+title+'</b></summary><div style="white-space:pre-wrap;overflow:auto">'+body+'</div></details>').join('')
+ dialog.showModal()
+}
+$('try').oninput=e=>{
+ stop()
+ if(n===3){target=+e.target.value;experiment??=[0,0,1,2,1][k]}
+ if(n===4){span=+e.target.value;experiment??=k<2?3:4}
+ if(n===6)experiment=+e.target.value
+ render()
+ $('feedback').textContent=n===3?'Target '+target:n===4?'Range 0 to '+span:experiment+' updates'
+}
+$('try').onclick=e=>{
+ let action=e.target.dataset.action;if(!action)return
+ stop();let i=+e.target.dataset.v,msg=''
+ if(action==='go')return jump(i?4:2,true)
+ if(action==='jump')return jump(i,true)
+ if(action==='chip'){chip=i;return jump(2,true)}
+ if(action==='zoom'){experiment=i?0:Math.min(8,(experiment??[0,0,1,2,3,5][k])+1);msg=experiment===8?'Display limit reached. The real line continues.':'Zoom × '+2**experiment}
+ if(action==='bits'){experiment=i+1;bits%=2**experiment}
+ if(action==='flip'){experiment??=Math.min(4,k+1);bits^=1<<(experiment-1-i)}
+ if(action==='mode'||action==='format')experiment=i
+ if(action==='width'){experiment=i+2;span??=k===0?7:15}
+ if(action==='predict'){msg=i?'Round after each addition. What happens to the 4 in 1.004?':'Correct. Each 1.004 rounds back to 1.00.';if(!i)experiment=3}
+ if(action==='answer'){msg=['Tiny corrections disappear. Try again.','Exactly. Precise updates protect learning while smaller copies save space.','This keeps detail but doesn’t save space. Try again.'][i];if(i===1){solved=true;save()}}
+ render();lab();$('feedback').textContent=msg
+}
+if(chapters[progress.n]?.[progress.k]){n=progress.n;k=progress.k}
+jump(k,false)
+if(!progress.seen&&!matchMedia('(prefers-reduced-motion: reduce)').matches)start()
+</script></body></html>
