@@ -1,20 +1,23 @@
-# Chitti · Session 01 review
+# Chitti and the Infinite World of Numbers
 
-Working branch `chitti-session-01` from main at 9b4f467. [Private review](https://chitti-number-lab-66250.starrychipmunk128.chatgpt.site) · [Lesson source](public/chitti/index.html) · [Atlas research](https://github.com/csoudaykiran/learning-llm/tree/reverseenginnerd-atlas/docs/atlas) · [Section 1 reference](https://github.com/RiazML/math-for-llms/blob/master/01-Mathematical-Foundations/01-Number-Systems/notes.md#1-intuition)
+**Session 01 • Number Systems • Intuition • Story review v2**
 
-**Resume here.** Read this section and inspect public/chitti/index.html before editing. Await learner review of Intuition before adding Session 02. Preserve the original floating robot, illustrated landscape, scene rail, reversible timeline and on-demand notes. The earlier README below describes the inherited app.
+Resume on `chitti-session-01` from main 9b4f467. The user wants review before Session 02. No Vercel publishing. vercel.json disables Git deployments for this branch. The previously hosted ChatGPT Site is an older version. Do not use it to evaluate this revision.
 
-## Run and maintain
+[Open lesson source](public/chitti/index.html) · [Atlas research](https://github.com/csoudaykiran/learning-llm/tree/reverseenginnerd-atlas/docs/atlas) · [Curriculum reference](https://github.com/RiazML/math-for-llms/blob/master/01-Mathematical-Foundations/01-Number-Systems/notes.md#1-intuition)
 
-Open public/chitti/index.html directly or serve public with python3 -m http.server 8000 -d public and visit /chitti/. Vite copies public unchanged. The bare site root redirects to this lesson. Use /?classic to see the inherited app. Existing hash links still work. Private Sites copy uses the same HTML as dist/index.html. Sync it separately after changes.
+Download public/chitti/index.html and open in a modern browser, or run `python3 -m http.server 8000 -d public` then visit /chitti/. Vite copies public unchanged. The bare root redirects here. /?classic and inherited hash routes remain.
 
-The scenes array holds titles, two caption cues and study notes. go selects the scene. frame drives captions and paint draws the current calculation. Manual controls pause playback. Replay returns to the guided demonstration. Narration uses optional browser speech. Local storage chitti.session1.v1 records position and completed scene indices. Bump the key or migrate if reordering. Next or playback end credits scenes 1–9. Scene 10 requires a correct answer.
+## Decisions and handoff • 20 December 2026
 
-## Review log · 20 December 2026
+The first version condensed the story into short demos and lost the lab dialogue. The user asked to restore the supplied narrative, animate characters, move numerical information between components and keep each explanation synchronized. Preserve these choices.
 
-- Adapted the story into ten scenes from infinity to hardware and a mixed precision challenge. The opening combines the introduction and midpoint exercise. The grids and decimal updates are simplified examples.
-- Browser walkthrough covered all scenes, midpoint 1.25, incorrect and correct feedback and reload at 10/10. Slider playback was adjusted afterward and syntax checked. Recheck touch layouts, timeline interaction and voice availability on target devices. Full inherited npm suite not run.
-- For review, ask a beginner why four bits give 16 codes, why 0.004 disappears and which operations need extra precision. Record feedback here with each follow-up commit.
+- Read story contains the adapted manuscript. The chapters array breaks the ten chapters into 50 cues. Each row contains speaker, action, dialogue and explanation.
+- One logical clock drives render, actors, draw, captions, step list and timeline. Play runs a chapter. Selecting a step plays only that cue. Manual experiments pause. Speech uses browser synthesis and can drift or restart on seek. No recorded soundtrack.
+- Preserve the lab opening, then infinity, bits, stones, four trade-offs, memory, lost corrections, three rooms, hardware history and return to the lab. The grids are illustrative. The worked training example connects the 0.004 lost update to the weight correction.
+- chitti.story.v2 stores the current chapter and step, chapters reaching the end and final answer success separately. Earlier progress is untouched.
+- Browser walkthrough covered ten chapter openings, lookup, rounding, gradient and challenge. After playback refinements a Node smoke test sampled four positions in each of 50 cues for caption consistency and invalid diagram values. Recheck mobile legibility, speech timing, and keyboard controls on target devices. Inherited npm tests not run.
+- Next review with a beginner. Check whether they can explain why the 0.004 disappears and trace the correction back to the library. Record user feedback here before extending the course.
 
 ---
 
