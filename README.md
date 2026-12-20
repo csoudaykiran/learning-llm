@@ -1,12 +1,22 @@
 # Chitti and the Infinite World of Numbers
 
-**Session 01 • Number Systems • Intuition • Story review v4**
+**Session 01 • Number Systems • Intuition • Story review v5**
 
 Resume on `chitti-session-01` from main 9b4f467. The user wants review before Session 02. No Vercel publishing. vercel.json disables Git deployments for this branch. The previously hosted ChatGPT Site is an older version. Do not use it to evaluate this revision.
 
 [Open lesson source](public/chitti/index.html) · [Atlas research](https://github.com/csoudaykiran/learning-llm/tree/reverseenginnerd-atlas/docs/atlas) · [Curriculum reference](https://github.com/RiazML/math-for-llms/blob/master/01-Mathematical-Foundations/01-Number-Systems/notes.md#1-intuition)
 
 Download public/chitti/index.html and open in a modern browser, or run `python3 -m http.server 8000 -d public` then visit /chitti/. Vite copies public unchanged. The bare root redirects here. /?classic and inherited hash routes remain.
+
+## Review v5 • 20 December 2026
+
+Continue from fa71711 on this branch. Open Chitti-Session-01-v5.html or the matching public/chitti/index.html. Wait for beginner feedback before Session 02. Keep Vercel disabled.
+
+- Give Chitti a reason to choose a format before explaining it. In Chapter 4, a sensor reads 23 cm. Four bits allow sixteen codes. The first map assigns 10 cm per gap, so 0010 selects mark 2 and reads back as 20 cm. Disconnecting the sensor reveals the lost 3 cm.
+- The second map reads back 24 cm for that wave but misses the 110 cm wave by 10 cm. Experiment with both maps, then follow the same example into the ruler, weights and closing scene. Keep the distinction between measurement, saved bits and decoded height explicit.
+- Play once for continuous playback across 11 chapters and 58 steps. Selecting a chapter starts it. Step navigation previews and holds. Replay stays on one step. Experiments pause for exploration. New progress key `chitti.session.v5` preserves v4 history separately.
+- Chrome tests at 390 and 1366 px sampled 464 frames total, simulated all step and chapter boundaries, and checked 13 quiz locks, wave calculations and caption changes. Speech input was checked with a stub. Real audio, Safari and physical phones still need review.
+- Next learner check — can someone explain why 21 and 23 cm produce the same four bits on the first map?
 
 ## Review v4 • 20 December 2026
 
