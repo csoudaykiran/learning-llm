@@ -46,11 +46,13 @@ dialog{width:min(690px,94vw);border:0;border-radius:18px;color:inherit;padding:2
 #checks section{margin-top:18px;padding:20px;background:white;border:1px solid #dce1ed;border-radius:15px}#checks p{margin:5px 0 11px;font-weight:600}#checks button,dialog button{margin:3px}#checks output{margin-top:10px}
 summary{font-weight:650;cursor:pointer;padding:11px 0;color:#4536c1}details{border-bottom:1px solid #e2e5ef}table{width:100%;border-collapse:collapse;margin:15px 0}th,td{padding:7px;border:1px solid #ddd;text-align:center}
 @media(max-width:650px){#stage{aspect-ratio:auto}#try{padding:8px;gap:3px}#try>label{display:none}#try button{font-size:12px;padding:7px;margin:0}#try>div{gap:4px}#caption{min-height:0}#progress{font-size:11px}header button{padding:7px 5px}header .brand{font-size:13px}header .brand svg{width:21px}h1{font-size:22px;margin:8px 0 12px}main{padding-top:17px}#try>div label{min-width:170px}#try>div label input{max-width:65%}#terms button{margin-bottom:6px}}
+#sections{display:flex;gap:5px;width:130px}#sections span{height:5px;background:#dcdff0;flex:1;border-radius:4px}#sections .active{background:#5545d9}#topic{color:#5040bd;font-size:14px;font-weight:650}#checks .right:disabled{background:#d8f8eb;border-color:#43ae91;color:#076749;opacity:1}nav label{display:block;margin:10px 5px 3px}#hint{font-size:13px;color:#5444cf;font-weight:650}#text p{font-size:16px}#text details{padding:4px 0}#text summary{font-size:17px}#try output{white-space:nowrap}
+@media(max-width:650px){#sections{width:72px}#topic{font-size:12px}#hint{font-size:11px}#clock{font-size:10px}.controls{flex-wrap:wrap}}
 </style></head><body>
 <header><div class="brand"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#5545d9"/><path d="M8 15l12-7 12 7-12 7zM8 21l12 7 12-7M8 27l12 7 12-7" fill="none" stroke="white" stroke-width="2.4" stroke-linejoin="round"/></svg>LLM Math Lab <small> / &nbsp; Mathematical Foundations</small></div><div class="row"><button id="gloss">Glossary</button><button id="book">Read story</button><button id="voice">Voice off</button></div></header>
 <main><div class="row"><label>Number systems · Session 01 · Intuition</label><small id="progress"></small></div>
 <h1>Chitti and the Infinite World of Numbers</h1>
-<div class="layout"><section><article>
+<div class="row" style="margin:0 0 14px"><div id="topic"></div><div id="sections"></div></div><div class="layout"><section><article>
 <svg id="stage" viewBox="0 0 960 500" role="img" aria-label="Chitti and the engineer in their laboratory">
 <defs>
 <linearGradient id="night" x2="0" y2="1"><stop stop-color="#101731"/><stop offset=".75" stop-color="#23396b"/><stop offset="1" stop-color="#121f49"/></linearGradient>
@@ -69,7 +71,7 @@ summary{font-weight:650;cursor:pointer;padding:11px 0;color:#4536c1}details{bord
 </svg>
 <div id="try"></div><div id="caption"><span id="speaker"></span><p id="line" aria-live="polite"></p></div>
 <div id="marks"></div>
-<div class="controls"><button id="play" class="primary" title="Play chapter (Space)" aria-label="Play">▶</button><button id="reset" title="Replay this step" aria-label="Replay this step">↺</button><input id="seek" aria-label="Chapter timeline" type="range" min="0" step=".01"><small id="clock"></small><select id="speed" aria-label="Playback speed"><option>0.75×</option><option selected>1×</option><option>1.5×</option><option>2×</option></select><button id="full" aria-label="Full screen">⛶</button></div></article>
+<div class="controls"><button id="play" class="primary" title="Play chapter (Space)" aria-label="Play">▶</button><span id="hint">Watch</span><button id="reset" title="Replay this step" aria-label="Replay this step">↺</button><input id="seek" aria-label="Chapter timeline" type="range" min="0" step=".01"><small id="clock"></small><select id="speed" aria-label="Playback speed"><option>0.75×</option><option selected>1×</option><option>1.5×</option><option>2×</option></select><button id="full" aria-label="Full screen">⛶</button></div></article>
 <footer><button id="prev">← Previous step</button><small id="position"></small><div><button id="next" class="primary">Next step →</button></div></footer><div id="checks"></div></section>
 <aside><div class="tabs"><button id="exTab" class="active">Explain</button><button id="navTab">Chapters</button></div><nav hidden></nav>
 <div id="explain"><label id="chapter"></label><h2 id="title"></h2><p id="why"></p><div id="terms"></div><div id="steps"></div></div></aside></div>
@@ -77,7 +79,7 @@ summary{font-weight:650;cursor:pointer;padding:11px 0;color:#4536c1}details{bord
 </main>
 <script>
 const $=id=>document.getElementById(id), dialog=document.querySelector('dialog')
-const titles=["A machine that wanted to understand the world","The number line that never ends","The magic of tiny switches","The challenge of the sixteen stones","Four questions for one ruler","The brain that was too big","The three rooms inside Chitti's brain","The day Chitti stopped learning","How the hardware caught up","The final discovery"]
+const titles=["A machine that wanted to understand the world","The number line that never ends","The magic of tiny switches","The challenge of the sixteen stones","Four questions for one ruler","Two ways to write a number","The brain that was too big","The three rooms inside Chitti's brain","The day Chitti stopped learning","How the hardware caught up","The final discovery"]
 const chapters=[
  [
   [
@@ -204,13 +206,13 @@ const chapters=[
    "Chitti",
    "The road of equal distances",
    "Every step is the same size. That seems fair!",
-   "Every gap has the same size. Think of INT4 as sixteen possible labels. Here we spread them evenly across a teaching ruler from −1 to +1."
+   "Sixteen patterns can name sixteen stones. Spread them evenly and every neighboring pair is the same distance apart."
   ],
   [
    "Engineer",
    "The crowded city",
    "Most people live near the center. Would you put more bus stops there? Many weights cluster near zero, too.",
-   "The city has more stops where most people live. NF4 uses a similar idea for weights clustered around zero. Our stones are a simplified illustration."
+   "Imagine these are bus stops. Put more stops where most people live. Many learned numbers in an AI also cluster near zero."
   ],
   [
    "Chitti",
@@ -266,7 +268,7 @@ const chapters=[
    "Chitti",
    "Where do numbers live?",
    "Remember “sky”? Its code was 42. How do I use that label to guess the next word?",
-   "A language model looks up a list of numbers for that token. Learned numbers called weights shape how those inputs are combined. One weight works like a dial."
+   "Token ID 42 looks up an embedding, a vector of many numbers. We borrow just one number, 2, for our tiny example. A weight is a learned number that acts like a dial."
   ]
  ],
  [
@@ -277,17 +279,19 @@ const chapters=[
    "Floating point can store fractions across different sizes. With integer codes, multiply by a scale to recover an approximation. Mapping to fewer possible values is called quantization."
   ],
   [
-   "Chitti",
-   "Inside a float",
-   "I can keep the sign, the scale and the details in different groups of switches.",
-   "The exponent sets the scale. Fraction bits keep detail. Normal FP32 values get 23 stored fraction bits plus an implied leading 1. BF16 keeps the same 8 exponent bits with fewer details."
+   "Engineer",
+   "From a dial to a code",
+   "This dial reads 0.53. With a step of 0.1, the closest code is 5. It brings us back to 0.50.",
+   "Divide by the scale and round. Multiply the code by the scale to read it back. This is uniform quantization. NF4 uses unevenly spaced choices, like the city stones."
   ],
   [
    "Engineer",
    "Two ways to spend 16 bits",
    "What if we try to store 100,000? One sixteen-bit format runs out of room.",
    "FP16 has more fraction bits, but its largest finite value is 65,504. With nearest rounding 100,000 overflows. BF16 has a wider range and rounds it to 99,840."
-  ],
+  ]
+ ],
+ [
   [
    "Narrator",
    "A giant brain",
@@ -298,7 +302,7 @@ const chapters=[
    "Chitti",
    "Will it fit?",
    "Four bits per weight means just 35 gigabytes! Wait, that’s still more than 24.",
-   "Raw weights are only part of the total. Scales, saved context, temporary results and software also need space. Even if the bar fits, the whole model might not."
+   "Weights alone exceed 24 GB. The cache holds saved context. Scales, the cache and temporary results need extra space too."
   ],
   [
    "Engineer",
@@ -312,7 +316,7 @@ const chapters=[
    "Engineer",
    "Library • weights",
    "For “sky”, let’s follow one input from the lookup. It’s 2. The library lends us a weight of 0.50.",
-   "42 is the token label. The example lookup gives us 2 as one input. This tiny model makes a numerical prediction to show how learning works."
+   "An embedding is a vector, a list of numbers. Our tiny model borrows just one entry, 2. The token ID 42 only tells us which list to fetch."
   ],
   [
    "Chitti",
@@ -324,19 +328,19 @@ const chapters=[
    "Engineer",
    "Workshop • gradient",
    "The target is 1.2. We fell short by 0.2. Which way should we nudge the weight?",
-   "A gradient tells us how the error changes with the weight. With half squared error, multiply the difference by the input, 2. The negative sign means increasing this weight a little will help."
+   "A weight change of 0.01 moves the prediction by 0.02 because the input is 2. That’s why the gradient for half squared error is the difference times 2. A negative gradient tells us to increase the weight."
   ],
   [
    "Chitti",
    "Return the correction",
    "The workshop sent back a tiny change. Add 0.004 to my weight!",
-   "The learning rate sets how big a step to take. Subtract the gradient times 0.01. Subtracting a negative adds 0.004, taking us from 0.500 to 0.504."
+   "The learning rate controls the size of the correction. At 0.01 we subtract 0.01 × (−0.4), adding 0.004. A larger rate takes a bigger step."
   ],
   [
    "Engineer",
    "Three crowds on the road",
    "Remember the bus stops? Let’s bring all three rooms back to that road. Where would you put the marks?",
-   "Weights often bunch up near zero. Activations can have distant outliers. Gradients can span many scales. These sample crowds suggest different grids. The best choice depends on data and task."
+   "Weights crowd near zero, so marks cluster there. Activations may need wider coverage for outliers. Gradient magnitudes can span many scales. Each equal step on the bottom axis multiplies by ten."
   ],
   [
    "Chitti",
@@ -406,7 +410,7 @@ const chapters=[
    "Engineer",
    "The GPU factory",
    "Even a fast worker waits if the warehouse sends numbers too slowly. Try changing delivery speed.",
-   "Memory bandwidth is the amount of data delivered per second. Follow four batches from storage to calculation and back. Ticks are an illustration, not measured hardware performance."
+   "Memory bandwidth means how quickly data reaches the processor. Orange batches are on the way, purple batches are being processed, and green batches are saved. These timings are illustrative."
   ]
  ],
  [
@@ -429,6 +433,22 @@ const chapters=[
    "The bridge connects a continuous line to a limited set of stored values. Every design balances range, precision, memory and speed."
   ]
  ]
+]
+const sections=['What are number systems?','Why number systems matter for AI','The precision–efficiency trade-off','Number formats in language models','Historical timeline','The role of hardware']
+const sectionOf=(a,j)=>a<3?0:a===3?1:a===4?2:a<9?3:a===9&&j<4?4:5
+const sectionName=i=>'1.'+(i+1)+' · '+sections[i]
+const prose=[
+'The first thing Chitti saw when he woke was a little purple planet above the workbench. He wanted to know how far away it was, how warm its oceans were and what people there called the sky. “What is the first thing I need to learn to understand the world?” he asked. “Numbers,” said the engineer. A sensor sent 24 degrees across the bench. Even the word sky had a number in her example dictionary, 42.',
+'The engineer drew a road from 1 to 2 and asked Chitti to stand halfway along it. He stopped at 1.5. Halfway back was 1.25, then 1.125. By evening his footprints were too close together to see. Yet there was always room for another step. How could a little chip remember them all?',
+'Inside his chip, Chitti found switches. The engineer lit the places worth four and one. Together they wrote five as 0101. Chitti tried every arrangement. Each new switch doubled the possibilities, until four switches gave him sixteen different patterns.',
+'The engineer put sixteen stones in his hands. Chitti laid them at equal distances, then imagined a town where nearly everyone lived in the center. He moved more stones there, the way a bus driver might add stops on a busy street. Now the short walks were shorter, but the farms were farther from a stop.',
+'Back at the bench, Chitti pressed his stones into a strip of clay. He had made a ruler. He stretched it to reach farther, and the gaps stretched too. He could afford a longer ruler or finer detail. Getting both would cost more marks. Then he remembered the word sky. Where did all its numbers live?',
+'The engineer opened a little drawer marked 42. Inside lay a whole list of numbers. Chitti chose one and set a dial beside it. He could write a fractional setting directly or save the number of clicks the dial had turned. Five clicks of a tenth brought him close to 0.53, but not quite there.',
+'One dial hardly took up any space. Seventy billion were another matter. Even packed into four bits each, the weights needed 35 gigabytes. The engineer’s card held only 24, and Chitti still needed room to work. “Could I keep a smaller copy for answering questions?” he wondered.',
+'In the library, Chitti borrowed a weight of 0.50. In the thinking room he multiplied it by 2 and predicted 1. The workshop expected 1.2. A small turn of the dial moved the prediction twice as far. The workshop sent a careful correction back to the library. Add 0.004.',
+'The next morning Chitti tried the same correction on a dial set to 1.000. After every turn his notebook still said 1.00. He had been rounding away the change. In a second notebook he kept one more decimal place. Three turns later he could finally see the difference, 1.012.',
+'On the workshop wall hung a row of old machines. Each generation had solved a different problem, from agreeing on how to write numbers to multiplying many at once. At the last machine, Chitti saw an idle worker. The next batch of numbers was still crossing the warehouse.',
+'At dusk the engineer asked whether he still wanted to remember every number in the universe. Chitti looked at his sixteen stones. “I want to remember the right numbers, with enough detail for the job.” This time, when he looked at the little planet, he knew what to ask first. How closely did he need to measure it?'
 ]
 const colors=['#74eeda','#aa9bff','#ffc379','#ff9b92'],mint=colors[0],gold=colors[2]
 const group=(x,y,body,s=1,r=0)=>`<g transform="translate(${x} ${y}) scale(${s}) rotate(${r})">${body}</g>`
@@ -478,12 +498,13 @@ function layout(){
  $('stage').setAttribute('viewBox',focus?'217 40 526 400':'0 0 960 500')
  for(const name of ['human','robot'])$(name).style.display=focus?'none':''
 }
-function draw(n,k,p){
+function draw(ch,step,p){
+ const n=ch>5?ch-1:ch,k=ch===6?step+3:step
  let h='',q=ease(p*1.75),u=ease((p-.42)*2.2)
  const title=s=>line(91,s,'white',27)
  if(n===0){
  if(k===0)h=cosmos(p,k)
- if(k===1)h=txt(480,168,'What can I measure?',30)+packet(694,262,264,262,'?',p,gold)
+ if(k===1)h=chapters[0][1][2].split(' ').reduce((out,word,i)=>{let j=i<5?0:i<9?1:2;out[j].push(word);return out},[[],[],[]]).map((words,i)=>line(133+i*42,words.join(' '),'white',29)).join('')+packet(620,303,340,303,'?',p,gold)
  if(k===2)h=title('Ocean temperature')+card(344,230,'Sensor','24 °C')+card(608,230,'Memory',q>.9?'24 °C':'…',gold)+packet(344,309,608,309,'24 °C',q)+many(3,i=>path('M265 '+(140+i*12)+'q32 -12 64 0t64 0t64 0t64 0t64 0t64 0t64 0','#71d9ff',3))
  if(k===3)h=title('Can I read this?')+['The','sky','glows'].map((s,i)=>badge(345+i*135,230+25*Math.sin(p*5+i),s,i===1?gold:mint)).join('')
  if(k===4)h=title('A word becomes a number')+card(305,210,'Text','sky')+card(480,210,'Lookup','sky → 42',gold)+card(655,210,'Memory',u>.9?'42':'…')+packet(305,300,480,300,'sky',q,gold)+(q>.98?packet(480,300,655,300,'42',u):'')
@@ -494,6 +515,7 @@ function draw(n,k,p){
  let j=state.zoom??[0,0,1,1+(p>.6?1:0),3+Math.floor(p*2.99),5][k],r=1+2**-j,m=(1+r)/2
  let show=state.zoom!=null||![0,2].includes(k)
  h=title(k===5?'No last midpoint':'Zoom × '+2**j)+path('M300 221H660',mint,4)+many(17,i=>path('M'+(300+i*22.5)+' 213v16','white',2))+txt(300,267,'1')+txt(640,267,r,22)
+ if(j===8)h+=line(414,'Display limit • midpoints continue',mint,19)
  if(show)h+=dot(300+180*q,221,10,gold)+dot(660-180*q,221,10,gold)+line(165,m,gold,32)+line(336,'(1 + '+r+') ÷ 2',mint)+line(378,'= '+m)
  else h+=line(175,'?',gold,48)
  }
@@ -508,11 +530,11 @@ function draw(n,k,p){
  if(n===3){
  let mode=state.mode??[0,0,1,2,1,0][k],z=state.target??.18
  if(mode===2){
- h=title('Ten times farther')+line(150,'One hop multiplies by 10',mint)+path('M280 245H680','#7588b2',5)
- h+=many(5,i=>dot(280+i*100,245,9,gold)+txt(280+i*100,288,10**(i-1),22))+dot(280+400*p,245,15,mint)+line(360,'Log scale • equal ratios',gold)
+ h=title('Ten times farther')+line(150,'One hop multiplies by 10',mint)+path('M308 245H636','#7588b2',5)
+ h+=many(5,i=>dot(308+i*82,245,9,gold)+txt(308+i*82,288,10**(i-1),22))+dot(308+328*p,245,15,mint)+line(360,'Log scale • equal ratios',gold)
  }else{
  let pts=grids(mode),old=grids(k===5?1:0),nearest=closeTo(pts,z),px=v=>480+210*v
- if(!playing&&(state.mode!=null||state.target!=null)){q=1;u=1}
+ if(!playing&&state.target!=null&&state.mode==null){q=1;u=1}
  h=title(k===5?'Road → ruler':mode?'The crowded city':'16 stones, equal gaps')
  if(mode)h+=many(13,i=>{let size=14+(6-Math.abs(i-6))*12;return rect(302+i*28,204-size,24,size,'#7776cd',2)+many(Math.floor(size/15),j=>rect(309+i*28,191-j*15,9,5,'#ffe1a3',1))})
  else h+=line(163,k===5?'16 marks • 15 gaps':'Each stone stores one value',gold)
@@ -520,47 +542,63 @@ function draw(n,k,p){
  h+=txt(270,300,'−1')+txt(690,300,'+1')+path('M'+px(z)+' 265L'+px(nearest)+' 230',gold)+dot(px(mix(z,nearest,u)),265-35*u,7,gold)+line(344,'Target '+z+'  →  Stored '+nearest.toFixed(3))+line(389,'Error ≈ '+Math.abs(z-nearest).toFixed(3),gold)
  }}
  if(n===4){
- if(k===5)h=title('Where does “sky” go?')+card(330,190,'Token','sky → 42')+card(630,190,'Lookup','input = 2',gold)+packet(330,263,630,263,'42',q)+line(353,'Input × learned weight',mint)
+ if(k===4){
+ const b=state.width??3,marks=2**b,long=state.range??21
+ h=title('Same '+b+' bits • '+marks+' marks each')
+ h+=many(2,i=>{
+ const end=i?long:7,gap=end/(marks-1),x=365+i*230,w=184*end/long,err=Math.abs(1.23456-Math.round(1.23456/gap)*gap)
+ return txt(x,150,'0 to '+end,24,colors[i])+rect(x-w/2-4,183,w+8,46,colors[i],5)+many(marks,j=>path('M'+(x-w/2+w*j/(marks-1))+' 183v'+(q*27),'#192643',1.7))+txt(x,278,'Gap '+gap.toFixed(1),22)+txt(x,322,'Error '+err.toFixed(3),21,gold)
+ })+line(383,'Target 1.23456 • wider gaps lose detail',mint,20)
+ }else if(k===5)h=title('Where does “sky” go?')+card(330,190,'Token','sky → 42')+card(630,190,'Lookup','input = 2',gold)+packet(330,263,630,263,'42',q)+line(353,'Input × learned weight',mint)
  else if(k===3)h=title('Parallel calculations')+many(3,i=>packet(310,171+i*75,650,171+i*75,'lane '+(i+1),p*1.4-i*.18,colors[i]))
  else{
- let b=state.width??(k<2?3:4),r=state.range??(k===0?3+Math.round(4*q):k===4?5+Math.round(10*q):15),count=2**b,w=420*r/30,gap=r/(count-1),stored=Math.round(1.23456/gap)*gap
+ let b=state.width??(k<2?3:4),r=state.range??(k===0?3+Math.round(4*q):k===4?5+Math.round(10*q):15),count=2**b,w=420*Math.sqrt(r/30),left=480-w/2,gap=r/(count-1),stored=Math.round(1.23456/gap)*gap
  const rangeControl=$('try').querySelector('[data-key=range]')
  if(rangeControl){rangeControl.value=r;rangeControl.previousElementSibling.textContent=r}
- h=title(r+' units • '+count+' marks')+rect(263,136,w+14,49,gold,4)+many(count,i=>path('M'+(270+w*i/(count-1))+' 136v27','#49294f',3))+txt(270,219,0)+txt(270+w,219,r)+line(259,'Gap ≈ '+gap.toFixed(1)+'   ·   '+b+' bits',mint)
+ h=title(r+' units • '+count+' marks')+rect(left-7,136,w+14,49,gold,4)+many(count,i=>path('M'+(left+w*i/(count-1))+' 136v27','#49294f',3))+txt(left,219,0)+txt(left+w,219,r)+line(259,'Gap ≈ '+gap.toFixed(1)+'   ·   '+b+' bits',mint)
  h+=line(304,'1.23456 → '+stored.toFixed(3))+line(337,'Error ≈ '+Math.abs(stored-1.23456).toFixed(3),gold)
  h+=bar(353,b/5,mint)+line(402,'Space per value • '+b+' of 5 bits','white',20)
  }}
  if(n===5){
- let idx=state.fmt??[0,1,2,0,4,0][k],[name,b,e,f]=formats[idx]
- if(k<2){
- h=title(name+' • '+b+' bits')+many(b,i=>rect(270+i*420/b,146,420/b-2,58,i>b*q?'#384773':e?(i===0?gold:i<=e?mint:'#bca6ff'):mint,3))
- if(e)h+=line(257,'1 sign',gold)+line(301,e+' exponent bits',mint)+line(345,f+' stored fraction bits','#d4c2ff')+line(393,(f+1)+' bits of normal precision')
- else h+=line(258,'Signed codes: '+(-(2**(b-1)))+' to '+(2**(b-1)-1),mint)+line(317,'Code 1 × scale 0.5 = 0.5')+line(372,'Example with zero offset',gold)
+ let idx=state.fmt??[0,1,2,1,4,0][k],[name,b,e,f]=formats[idx]
+ if(k===0){
+ h=title('One setting • two ways')+card(352,180,'Fraction','0.50')+card(608,180,'Code','5 clicks',gold)+packet(350,268,610,268,'÷ 0.1',p)+line(343,'5 × 0.1 = 0.50',mint,29)+line(390,'The scale is one tenth per click',gold,21)
+ }else if(k===1){
+ const scale=state.scale??.1,x=.53,code=Math.round(x/scale),stored=number(code*scale)
+ h=title('Round to the nearest click')+line(145,'q = round(x ÷ s)',mint)+line(192,'round(0.53 ÷ '+scale+') = '+code)+packet(322,250,638,250,code,q,gold)+line(320,'x̂ = q × s',mint)+line(365,code+' × '+scale+' = '+stored,gold,27)+line(401,'Error = '+number(Math.abs(x-stored)),'white',21)
  }else if(k===2){
  const large=state.large??true
  h=title('Same budget • 16 bits')+line(151,large?'Store 100,000':'Store 1.0009765625',gold,28)
  h+=line(220,'FP16 • 5 exponent, 10 fraction')+line(260,large?'Overflow → ∞':'1.0009765625',large?'#ffad99':mint,29)+line(328,'BF16 • 8 exponent, 7 fraction')+line(369,large?'99,840':'1',mint,29)
  }else if(k<5){
- let gb=b*8.75,cap=state.cap??24
- h=title(name+' • '+gb+' GB')+line(145,'70 billion × '+b+' bits ÷ 8')+bar(171,gb/280*q,mint)+line(240,cap+' GB card • weights only')+bar(262,gb/cap*q,gb>cap?'#ff988b':mint)+line(332,gb>cap?(gb-cap)+' GB over capacity':(cap-gb)+' GB left before extras',gold)+line(385,'Cache, scales and runtime need space','white',20)
+ const cap=state.cap??24,gb=b*8.75
+ h=title('70 billion weights • raw storage')+many(2,i=>{
+ const val=i?gb:280,y=132+i*86
+ return line(y,(i?name:'FP32')+' • '+val+' GB',colors[i])+bar(y+13,val/280*q,colors[i])
+ })+line(309,cap+' GB card • '+(gb>cap?(gb-cap)+' GB over':(cap-gb)+' GB left'),gold)+line(358,'70 × '+b+' bits ÷ 8 = '+gb+' GB')+line(400,'Cache, scales and work space cost extra','white',20)
  }else h=title('Two ways to use weights')+line(156,'Answer • forward only')+packet(315,204,645,204,'guess',q)+line(294,'Train • send feedback back')+packet(645,350,315,350,'adjust',u,gold)
  }
  if(n===6){
  if(k===4){
  h=title('Three crowds • three grids')
- h+=many(3,i=>{
- const y=145+i*105,values=[[.02,.14,.25,.31,.34,.37,.39,.41,.42,.44,.45,.46,.47,.48,.49,.5,.51,.52,.53,.54,.55,.56,.58,.6,.61,.63,.68,.74,.85,.96],[0,.29,.31,.34,.36,.39,.43,.44,.49,.52,.57,.59,.61,.64,.68,.98],[0,.06,.12,.19,.27,.36,.43,.49,.55,.63,.72,.84,1]][i]
- const bins={}
- return line(y-20,['Weights • dense center','Activations • wide coverage','Gradients • many scales'][i],colors[i],21)+path('M276 '+(y+30)+'h408','#7893bc')+many(16,j=>dot(276+408*(i===0?(grids(1)[j]+1)/2:j/15),y+30,4,colors[i]))+values.map((x,j)=>{let b=Math.round(x*24);bins[b]=(bins[b]||0)+1;return dot(276+b*17,y+27-(bins[b]*8)*ease(p*4-i*.8),4,colors[i])}).join('')
- })+line(425,'Bottom row • tiny → huge (log)','white',18)
+ const gx=z=>292+376*(Math.log10(z)+3)/3
+ const weights=[-.83,-.58,-.35,-.22,-.18,-.13,-.1,-.08,-.04,-.03,-.01,0,.01,.02,.04,.06,.08,.11,.13,.16,.2,.24,.28,.32,.58,.8]
+ const rows=[
+ ['Weights • dense near zero',grids(1).map(x=>480+x*156),weights.map(x=>480+x*156)],
+ ['Activations • wider reach',[-8,-5,-3,-2,-1,0,1,2,3,5,8].map(x=>480+26*x),[-8,-2.5,-1.8,-1.5,-1,-.7,-.3,-.2,0,.4,.6,1,1.15,1.3,1.7,2,2.4,7.7].map(x=>480+x*26)],
+ ['Gradient size • log scale',[.001,.01,.1,1].map(gx),[.001,.0015,.002,.003,.007,.01,.014,.03,.045,.1,.15,.3,.6,.95].map(gx)]]
+ h+=rows.map(([name,marks,crowd],i)=>{
+ let y=181+i*100,bins={}
+ return line(y-62,name,colors[i],21)+path('M'+marks[0]+' '+y+'H'+marks.at(-1),'#9cadd5',2)+marks.map(x=>path('M'+x+' '+(y-4)+'v11',colors[i],3)).join('')+crowd.map(x=>{let bin=Math.round(x/10);bins[bin]=(bins[bin]||0)+1;return dot(x,y-4-bins[bin]*6*ease(p*3.6-i),3.3,colors[i])}).join('')+(i===2?[.001,.01,.1,1].map(z=>txt(gx(z),416,z,20)).join(''):txt(marks[0],y+22,i?'−8':'−1',17)+txt(marks.at(-1),y+22,i?'8':'1',17))
+ }).join('')
  }else if(k===5)h=title('Mixed precision')+card(339,185,'Working','BF16')+card(621,185,'Detailed','FP32',gold)+packet(339,270,621,270,'update',q,gold)+packet(621,352,339,352,'copy',u)
  else{
  h=title(['Look up an input','Forward pass','Training • backward pass','Update the weight'][k])
- h+=card(330,162,'Input','sky → 42 → 2')+card(628,162,'Weight',k===3&&p>.75?'0.504':'0.500',gold)
+ h+=card(330,162,'Input','sky → 42 → 2')+card(628,162,'Weight',k===3&&p>.75?number(.5+.4*(state.rate??.01)):(state.weight??.5).toFixed(3),gold)
  if(k===0)h+=packet(330,258,628,258,'2',p)+line(356,'Input × weight',mint)
- if(k===1)h+=packet(330,248,628,248,'× 0.50',q)+line(342,'2 × 0.50 = 1',mint,30)+line(391,'Prediction = 1')
+ if(k===1)h+=packet(330,248,628,248,'× '+(state.weight??.5),q)+line(342,'2 × '+(state.weight??.5)+' = '+number(2*(state.weight??.5)),mint,30)+line(391,'Prediction = 1')
  if(k===2)h+=line(247,'1 − 1.2 = −0.2',gold)+packet(640,303,320,303,'−0.2',p,gold)+line(364,'−0.2 × 2 (input) = −0.4',mint)+line(408,'Gradient • nudge upward',mint,21)
- if(k===3)h+=line(250,'−0.01 × (−0.4) = +0.004')+packet(332,307,628,307,'+0.004',p,gold)+line(389,'0.500 + 0.004 = 0.504',mint)
+ if(k===3){let rate=state.rate??.01,change=number(rate*.4);h+=line(250,'−'+rate+' × (−0.4) = +'+change)+packet(332,307,628,307,'+'+change,p,gold)+line(389,'0.500 + '+change+' = '+number(.5+change),mint)}
  }}
  if(n===7){
  let m=state.updates??Math.min(3,k)
@@ -572,23 +610,25 @@ function draw(n,k,p){
  if(k<4){
  h=title(['Shared rules','Matrix hardware','Smaller inputs','Compact weights'][k])+path('M285 187H675','#809ac5',5)+many(4,i=>dot(285+i*130,187,i===k?12:6,i===k?gold:mint)+txt(285+i*130,237,years[i],23,i===k?gold:'white'))+dot(285+130*k*q,187,8,'white')+line(310,['IEEE 754','Volta • FP16','H100 • FP8','NF4'][k],gold,30)+line(372,['Consistent arithmetic','Many products together','More values per byte','16 codes for common weights'][k])
  }else{
- const b=state.fp??8,slow=state.slow??true,convert=b===8&&!state.hopper,wait=b/8*(slow?3:1),work=convert?2:1,end=4*wait+work+1,now=Math.min(end,p*20)
- h=title((state.hopper?'H100':'A100')+' • FP'+b+' • '+(slow?'slow':'fast')+' feed')
- h+=line(147,convert?'Convert to a supported format':'Native tensor path',gold)
+ const slow=state.slow??true,delay=slow?3:1,now=p*14
+ h=title('From memory to the processor')+line(147,slow?'Slow delivery':'Fast delivery',gold)
  h+=txt(310,203,'Load')+txt(480,203,'Compute')+txt(650,203,'Save')
- h+=many(4,i=>{let t=now-i*wait;return path('M310 '+(230+i*32)+'h340','#6079aa',2)+rect(298+170*clamp(t/wait)+170*clamp((t-wait-work)),220+i*32,24,20,t>=wait+work+1?mint:gold,4)})
- h+=line(379,4*b/8+' bytes per 4 inputs • '+end+' ticks',mint,22)+line(416,'Illustration only • no benchmark','white',18)
+ let busy=false
+ h+=many(4,i=>{let t=now-(i+1)*delay,active=t>=0&&t<1;busy||=active;return path('M310 '+(230+i*32)+'h340','#6079aa',2)+rect(298+170*clamp(1+t/delay)+170*clamp(t-1),220+i*32,24,20,t>=1?mint:active?'#cabaff':gold,4)})
+ h+=line(373,now>=4*delay+2?'All four saved':busy?'Working':'Waiting for data',busy?'#cabaff':mint,25)+line(411,slow?'More time waiting • same work':'Less time waiting • same work','white',20)
  }}
- if(n===9)h=title('Infinite numbers, finite bits')+txt(315,224,'∞',102,gold)+card(641,207,'4 bits','16 patterns')+many(16,i=>dot(270+i*28,350-58*Math.sin(i*Math.PI/15),7,i<=15*q?mint:'#6073a3'))+badge(270+420*q,319-58*Math.sin(q*Math.PI),'0.50')
+ if(n===9)h=title('Infinite numbers, finite bits')+txt(315,224,'∞',102,gold)+card(641,207,'4 bits','16 patterns')+many(16,i=>dot(319+i*21.5,350-58*Math.sin(i*Math.PI/15),7,i<=15*q?mint:'#6073a3'))+badge(319+322.5*q,319-58*Math.sin(q*Math.PI),'0.50')
  $('diagram').innerHTML=h
 }
 let n=0,k=0,state={},time=0,playing=false,sound=false,frame,last,hold=false
-const storage='chitti.session.v3'
+const storage='chitti.session.v4'
 let saved={}
 try{saved=JSON.parse(localStorage.getItem(storage))||{}}catch{}
 const seen=new Set(saved.seen||[]),passed=new Set(saved.passed||[])
 const glossary={
- 'bit':'A switch with two states, 0 and 1.',
+ 'embedding':'A list of numbers for one token. For example, ID 42 might fetch [2, −0.4, 0.7].',
+ 'scale':'Value of one click. With a scale of 0.1, code 5 means 0.5.',
+ 'bit':'One binary digit. For example, 0101 has four bits.',
  'token':'A piece of text. Its ID is a label used to find its numbers.',
  'weight':'A learned number that affects a calculation.',
  'activation':'A result produced as information moves forward through a model.',
@@ -630,10 +670,11 @@ const questions=[
  ['What does a fifth bit do to 16 patterns?','Doubles to 32','Adds one to 17','Squares to 256','Each of the 16 patterns can end in either 0 or 1.'],
  ['Why choose BF16 for very large values?','Wider range than FP16','More detail than FP32','Smaller than FP16','Its eight exponent bits allow larger magnitudes than FP16. Both use 16 bits.']
 ]
+questions.splice(5,0,["Which pair gives the same value?","0.5 and 5 × 0.1","0.5 and 5 × 1","0.5 and 5 × 0.01","Five tenths equal one half. The code needs its scale."] )
 const orders=questions.map(()=>{let a=[1,2,3];for(let i=2;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a})
 function save(){
  try{localStorage.setItem(storage,JSON.stringify({n,k,seen:[...seen],passed:[...passed]}))}catch{}
- $('progress').textContent=seen.size+' / 10 chapters · '+passed.size+' / 12 checks'
+ $('progress').textContent=seen.size+' / 11 chapters · '+passed.size+' / 13 checks'
 }
 const duration=r=>Math.max(7,Math.ceil(r[2].split(' ').length/1.8)+2)
 const offset=j=>chapters[n].slice(0,j).reduce((a,r)=>a+duration(r),0)
@@ -645,39 +686,51 @@ function lab(){
  let ui=[
  buttons(['Temperature','Word ID'],'signal',k===2?0:k===4?1:-1),
  buttons(['Zoom in','Reset zoom'],'zoom',-1),
- buttons([1,2,3,4].map(x=>x+' bit'+(x===1?'':'s')),'bits',b-1)+'<div>'+buttons(Array.from({length:b},(_,i)=>'Flip '+(i+1)),'flip',-1)+'</div>',
+ (k?buttons([1,2,3,4].map(x=>x+' bit'+(x===1?'':'s')),'bits',b-1):'')+'<div>'+buttons(Array.from({length:b},(_,i)=>'Flip '+(i+1)),'flip',-1)+'</div>',
  buttons(['Equal','City','×10 scale'],'mode',mode)+(mode===2?'':slider('target',-1,1,.01,state.target??.18)),
- k===5?buttons(['Follow sky'],'trace',-1):k===3?buttons(['Compare rulers'],'ruler',-1):slider('range',3,30,1,state.range??(k===0?7:15))+slider('bits',2,5,1,state.width??(k<2?3:4)),
- k===2?buttons(['100,000','1.0009765625'],'large',state.large===false?1:0):k===5?buttons(['Visit the workshop'],'trace',-1):buttons(formats.map(f=>f[0]),'fmt',state.fmt??[0,1,2,0,4][k])+(k>=3?slider('capacity',16,320,8,state.cap??24):''),
- buttons(['Input','Forward','Backward','Update','Crowds','Mixed'],'step',k),
+ k===4?slider('range',10,30,1,state.range??21)+buttons(['Four questions'],'summary',-1):k===5?buttons(['Follow sky'],'trace',-1):k===3?buttons(['Compare rulers'],'ruler',-1):slider('range',3,30,1,state.range??(k===0?7:15))+slider('bits',2,5,1,state.width??(k<2?3:4)),
+ (k===2?buttons(['100,000','1.0009765625'],'large',state.large===false?1:0):k===1?slider('scale',.01,.2,.01,state.scale??.1):'')+buttons(['Go deeper'],'deep',-1),
+ k===2?buttons(['Visit the workshop'],'trace',-1):buttons(formats.slice(1).map(f=>f[0]),'fmt',(state.fmt??(k?4:1))-1)+slider('capacity',16,320,8,state.cap??24),
+ k===1?slider('weight',0,1,.01,state.weight??.5):k===3?slider('rate',.001,.05,.001,state.rate??.01):buttons(['Input','Forward','Backward','Update','Crowds','Mixed'],'step',k),
  slider('updates',0,10,1,state.updates??Math.min(3,k)),
- buttons([...years,'Factory'],'step',k)+(k===4?'<div>'+buttons(['A100','H100'],'hopper',+!!state.hopper)+buttons(['FP8','FP16'],'fp',state.fp===16?1:0)+buttons(['Slow feed','Fast feed'],'slow',state.slow===false?1:0)+'</div>':''),
+ k===4?buttons(['Slow delivery','Fast delivery'],'slow',state.slow===false?1:0):buttons([...years,'Factory'],'step',k),
  'Apply what you learned in the three checks below.'
  ][n]
  $('try').innerHTML='<label>Try it</label><div>'+ui+'</div>'
 }
+function lock(el,i){
+ el.querySelector('label').textContent='Quick check ✓'
+ el.querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.dataset.choice==='1')b.className='right'})
+ el.querySelector('output').textContent='Correct. '+questions[i][4]
+}
+const quizIds=i=>i===10?[10,11,12]:[i]
 function checks(){
- $('checks').innerHTML=(n===9?[9,10,11]:[n]).map(i=>`<section><label>Quick check ${passed.has(i)?'✓':''}</label><p>${questions[i][0]}</p>${orders[i].map(j=>`<button data-question="${i}" data-choice="${j}">${questions[i][j]}</button>`).join('')}<output aria-live="polite"></output></section>`).join('')
+ $('checks').innerHTML=quizIds(n).map(i=>`<section><label>Quick check ${passed.has(i)?'✓':''}</label><p>${questions[i][0]}</p>${orders[i].map(j=>`<button data-question="${i}" data-choice="${j}">${questions[i][j]}</button>`).join('')}<output aria-live="polite"></output></section>`).join('')
+ $('checks').querySelectorAll('section').forEach((el,j)=>{let i=quizIds(n)[j];if(passed.has(i))lock(el,i)})
 }
 $('checks').onclick=e=>{
  let el=e.target;if(!el.dataset.question)return
  stop();let i=+el.dataset.question,ok=+el.dataset.choice===1
- if(ok){passed.add(i);el.parentNode.querySelector('label').textContent='Quick check ✓';save()}
+ if(ok){passed.add(i);lock(el.parentNode,i);save()}
  el.parentNode.querySelector('output').textContent=(ok?'Correct. ':'Try again. ')+questions[i][4]
 }
 function tab(open){
  document.querySelector('nav').hidden=!open;$('explain').hidden=open
  $('navTab').className=open?'active':'';$('exTab').className=open?'':'active'
- if(open)document.querySelector('nav').innerHTML=titles.map((s,i)=>`<button class="${n===i?'active':''}" onclick="jump(${i},0)"><i>${seen.has(i)?'✓':i+1}</i>${s}</button>`).join('')
+ if(open)document.querySelector('nav').innerHTML=sections.map((s,i)=>'<label>'+sectionName(i)+'</label>'+titles.map((t,a)=>{
+ let j=chapters[a].findIndex((_,b)=>sectionOf(a,b)===i)
+ if(j<0)return ''
+ return '<button class="'+(a===n&&sectionOf(n,k)===i?'active':'')+'" onclick="jump('+a+','+j+')"><i>'+(seen.has(a)?'✓':a+1)+'</i>'+(a===9?(j?'Inside the GPU factory':'Hardware timeline'):t)+'</button>'
+ }).join('')).join('')
 }
 function describe(){
  const row=chapters[n][k]
  $('speaker').textContent=row[0];$('line').textContent=row[2];$('why').textContent=row[3]
- $('chapter').textContent='Chapter '+(n+1)+' of 10';$('title').textContent=titles[n]
+ $('chapter').textContent='Chapter '+(n+1)+' of 11';$('topic').textContent=sectionName(sectionOf(n,k));$('sections').innerHTML=sections.map((_,i)=>'<span class="'+(i===sectionOf(n,k)?'active':'')+'"></span>').join('');$('title').textContent=titles[n]
  $('position').textContent='Step '+(k+1)+' of '+chapters[n].length
  $('steps').innerHTML=chapters[n].map((r,i)=>`<button class="${i===k?'active':''}" onclick="jump(n,${i})"><i>${i+1}</i>${r[1]}</button>`).join('')
  $('marks').innerHTML=chapters[n].map((r,i)=>`<button style="flex:${duration(r)}" class="${i<=k?'active':''}" aria-label="Seek to ${r[1]}" onclick="jump(n,${i})"></button>`).join('')
- $('prev').disabled=!n&&!k;$('next').textContent=k===chapters[n].length-1?n===9?'Review session':'Next chapter →':'Next step →'
+ $('prev').disabled=!n&&!k;$('next').textContent=k===chapters[n].length-1?n===10?'Review session':'Next chapter →':'Next step →'
  $('stage').setAttribute('aria-label',row[1]+'. '+row[3])
  $('seek').max=total()
  $('terms').innerHTML=Object.keys(glossary).filter(s=>row.join(' ').toLowerCase().includes(s.toLowerCase())).map(s=>'<button onclick="define(this.textContent)">'+s+'</button>').join('')
@@ -686,14 +739,17 @@ function describe(){
 function modal(title,html){stop();$('heading').textContent=title;$('text').innerHTML=html;dialog.showModal();dialog.scrollTop=0}
 function define(s){modal(s,'<p>'+glossary[s]+'</p>')}
 $('gloss').onclick=()=>modal('Glossary',Object.entries(glossary).map(([s,v])=>'<details><summary>'+s+'</summary><p>'+v+'</p></details>').join(''))
-$('book').onclick=()=>modal('Chitti and the Infinite World of Numbers',chapters.map((chapter,i)=>'<details '+(i===n?'open':'')+'><summary>'+(i+1)+'. '+titles[i]+'</summary>'+chapter.map(([who,title,line,why])=>'<h3>'+title+'</h3><p><b>'+who+'</b> — '+line+'</p><p>'+why+'</p>').join('')+(i===5?'<table><caption>70 billion weights only</caption><tr><th>Format</th><th>Bits</th><th>GB</th></tr>'+formats.map(([name,b])=>'<tr><td>'+name+'</td><td>'+b+'</td><td>'+b*8.75+'</td></tr>').join('')+'</table>':'')+'</details>').join(''))
+$('book').onclick=()=>modal('Chitti and the Infinite World of Numbers',chapters.map((chapter,i)=>'<details '+(i===n?'open':'')+'><summary>'+(i+1)+'. '+titles[i]+'</summary>'+'<p>'+prose[i]+'</p>'+(i===6?'<table><caption>70 billion weights only</caption><tr><th>Format</th><th>Bits</th><th>GB</th></tr>'+formats.map(([name,b])=>'<tr><td>'+name+'</td><td>'+b+'</td><td>'+b*8.75+'</td></tr>').join('')+'</table>':'')+'</details>').join(''))
+let preview=0,voiceRun=0,speaking=false,deadline=0,phase=0
+function silence(){voiceRun++;speaking=false;window.speechSynthesis?.cancel()}
 function speak(){
  if(!sound)return
- speechSynthesis.cancel()
+ silence();const run=voiceRun; speaking=true;deadline=performance.now()+35000
  const u=new SpeechSynthesisUtterance(chapters[n][k][2])
  u.lang='en-US';u.rate=parseFloat($('speed').value);u.pitch=[1,1.23,.91][['Narrator','Chitti','Engineer'].indexOf(chapters[n][k][0])]
- u.onerror=e=>{if(!['canceled','interrupted'].includes(e.error)){sound=false;$('voice').textContent='Voice unavailable'}}
- speechSynthesis.speak(u)
+ u.onend=()=>{if(run===voiceRun)speaking=false}
+ u.onerror=e=>{if(run!==voiceRun)return;speaking=false;if(!['canceled','interrupted'].includes(e.error)){sound=false;$('voice').textContent='Voice unavailable'}}
+ try{speechSynthesis.speak(u)}catch{speaking=false;sound=false;$('voice').textContent='Voice unavailable'}
 }
 
 const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')
@@ -701,27 +757,38 @@ function render(){
  let i=0;while(i+1<chapters[n].length&&offset(i+1)<=time)i++
  if(i!==k){k=i;state={};describe();if(playing)speak()}
  let p=clamp((time-offset(k))/duration(chapters[n][k]))
- actors(p,chapters[n][k][0]);draw(n,k,p)
+ phase=p;actors(p,chapters[n][k][0]);draw(n,k,p)
  $('seek').value=time;$('clock').textContent=clock(time)+' / '+clock(total())
 }
 function stop(){
- playing=false;cancelAnimationFrame(frame);window.speechSynthesis?.cancel()
+ playing=false;cancelAnimationFrame(preview);cancelAnimationFrame(frame);silence()
  $('play').textContent='▶';$('play').ariaLabel='Play'
 }
 function tick(now){
  time=Math.min(total(),time+(now-last)*parseFloat($('speed').value)/1000);last=now
+ if(time>=offset(k+1)&&speaking&&now<deadline)time=offset(k+1)-.001
  if(hold&&time>=offset(k+1)&&k<chapters[n].length-1){time=offset(k+1)-.001;render();stop();return}
  render()
  if(time>=total()){stop();seen.add(n);save()}
  else frame=requestAnimationFrame(tick)
 }
 function play(single=false){
- stop();tab(false);if(time>=total())time=0
+ stop();$('hint').hidden=true;tab(false);if(time>=total())time=0
  if(n===2)delete state.value;render();lab();hold=single;playing=true;speak();last=performance.now()
  $('play').textContent='Ⅱ';$('play').ariaLabel='Pause';frame=requestAnimationFrame(tick)
 }
-function jump(i,j){
- stop();n=i;k=j;state={};time=offset(k);tab(false);describe();checks();render();if(n!==2)draw(n,k,1)
+function animateOnce(){
+ cancelAnimationFrame(preview)
+ const start=performance.now(),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ function show(now){
+  phase=reduced?1:clamp((now-start)/2500)
+  actors(phase,chapters[n][k][0]);draw(n,k,phase)
+  if(phase<1)preview=requestAnimationFrame(show)
+ }
+ show(start)
+}
+function jump(i,j,animate=true){
+ stop();n=i;k=j;state={};time=offset(k);tab(false);describe();checks();render();if(animate)animateOnce()
  if(innerWidth<1001&&document.readyState!=='loading')$('stage').scrollIntoView({block:'start'})
 }
 function experiment(){
@@ -735,18 +802,20 @@ $('try').oninput=e=>{
 }
 $('try').onclick=e=>{
  let key=e.target.dataset.key,i=+e.target.dataset.i;if(!key||!Number.isInteger(i))return
+ if(key==='summary')return modal('Four questions','<table><tr><th>Question</th><th>What to ask</th></tr>'+[['Range','How far can we reach?'],['Precision','How close are the marks?'],['Memory','How many bits per value?'],['Speed','How quickly can this chip process them?']].map(([a,b])=>'<tr><td>'+a+'</td><td>'+b+'</td></tr>').join('')+'</table><p>Fewer bits can save memory. Speed also depends on hardware and data delivery.</p>')
+ if(key==='deep')return modal('Inside a number','<p>One sign bit sets the sign. Exponent bits control scale. Stored fraction bits keep detail. Normal binary floats have an implied leading 1, giving FP32 24 significant binary digits.</p><table><tr><th>Float</th><th>Sign</th><th>Exponent</th><th>Fraction</th></tr>'+formats.slice(0,3).map(([name,b,e,f])=>'<tr><th>'+name+'</th><td>1</td><td>'+e+'</td><td>'+f+'</td></tr><tr><td colspan="4"><div style="display:flex;height:13px;gap:2px">'+[1,e,f].map((v,i)=>'<span style="flex:'+v+';background:'+colors[i]+'"></span>').join('')+'</div></td></tr>').join('')+'</table><p>Signed integer codes use all their bits together. INT8 covers −128 to 127, INT4 covers −8 to 7, and INT2 covers −2 to 1.</p><p>For a positive scale s and input x, use q = round(x ÷ s), then x̂ = q × s. Clip the code to the allowed range. Some formats add a zero point. NF4 uses a table of 16 values instead of equal steps.</p>')
  if(key==='step')return jump(n,i)
  if(key==='trace')return jump(n+1,0)
  if(key==='signal')return jump(0,i?4:2)
  if(key==='ruler')return jump(n,4)
  if(key==='zoom')state.zoom=i?0:Math.min(8,1+(state.zoom??[0,0,1,2,3,5][k]))
  if(key==='bits'){state.bits=i+1;state.value=0}
- if(key==='flip'){let b=state.bits??(!k?4:Math.min(k,4)),p=(time-offset(k))/duration(chapters[n][k]);state.value=(state.value??(!k?5:Math.min(2**b-1,Math.floor(p*2**b))))^(1<<(b-1-i))}
- if(['fmt','mode'].includes(key))state[key]=i
+ if(key==='flip'){let b=state.bits??(!k?4:Math.min(k,4)),p=phase;state.value=(state.value??(!k?5:Math.min(2**b-1,Math.floor(p*2**b))))^(1<<(b-1-i))}
+ if(key==='fmt')state.fmt=i+1;if(key==='mode')state.mode=i
  if(['large','slow'].includes(key))state[key]=!i
  if(key==='hopper')state.hopper=!!i
  if(key==='fp')state.fp=i?16:8
- lab();experiment()
+ lab();experiment();if(['slow','mode','fmt'].includes(key))animateOnce()
 }
 $('play').onclick=()=>playing?stop():play()
 $('reset').onclick=()=>{time=offset(k);play(true)}
@@ -754,7 +823,7 @@ $('seek').oninput=e=>{stop();state={};time=+e.target.value;render();lab()}
 $('voice').onclick=()=>{
  if(!window.speechSynthesis){$('voice').textContent='Voice unavailable';return}
  sound=!sound;$('voice').textContent=sound?'Voice on':'Voice off'
- if(!sound)speechSynthesis.cancel();else if(playing)speak()
+ if(!sound)silence();else if(playing)speak()
 }
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.querySelector('article').requestFullscreen()
 if(!document.fullscreenEnabled)$('full').hidden=true
@@ -764,16 +833,17 @@ $('prev').onclick=()=>k?jump(n,k-1):n&&jump(n-1,chapters[n-1].length-1)
 $('next').onclick=()=>{
  if(k<chapters[n].length-1)return jump(n,k+1)
  seen.add(n);save()
- if(n<9)return jump(n+1,0)
- modal('Session review','<p>'+seen.size+' of 10 chapter endings reached. '+passed.size+' of 12 checks solved.</p>'+chapters.map((_,i)=>'<button onclick="dialog.close();jump('+i+',0)">'+(i+1)+'. '+titles[i]+(passed.has(i)&&(i!==9||passed.has(10)&&passed.has(11))?' ✓':'')+'</button>').join(''))
+ if(n<10)return jump(n+1,0)
+ modal('Session review','<p>'+seen.size+' of 11 chapter endings reached. '+passed.size+' of 13 checks solved.</p>'+chapters.map((_,i)=>'<button onclick="dialog.close();jump('+i+',0)">'+(i+1)+'. '+titles[i]+(quizIds(i).every(j=>passed.has(j))?' ✓':'')+'</button>').join(''))
 }
 document.addEventListener('keydown',e=>{
  if(dialog.open||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select,textarea'))return
- if(e.code==='Space'&&(!e.target.matches('button')||e.target.closest('footer,#steps,#marks'))){e.preventDefault();$('play').click()}
+ if(e.target.closest('#steps,#marks,#checks,nav'))return
+ if(e.code==='Space'&&!e.target.closest('button')){e.preventDefault();$('play').click()}
  if(e.key==='ArrowRight')$('next').click()
  if(e.key==='ArrowLeft')$('prev').click()
 })
 small.addEventListener('change',layout)
 if(chapters[saved.n]?.[saved.k]){n=saved.n;k=saved.k}
-jump(n,k)
+jump(n,k,false)
 </script></body></html>
