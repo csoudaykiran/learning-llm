@@ -1,3 +1,23 @@
+# Chitti · Session 01 review
+
+Working branch `chitti-session-01` from main at 9b4f467. [Private review](https://chitti-number-lab-66250.starrychipmunk128.chatgpt.site) · [Lesson source](public/chitti/index.html) · [Atlas research](https://github.com/csoudaykiran/learning-llm/tree/reverseenginnerd-atlas/docs/atlas) · [Section 1 reference](https://github.com/RiazML/math-for-llms/blob/master/01-Mathematical-Foundations/01-Number-Systems/notes.md#1-intuition)
+
+**Resume here.** Read this section and inspect public/chitti/index.html before editing. Await learner review of Intuition before adding Session 02. Preserve the original floating robot, illustrated landscape, scene rail, reversible timeline and on-demand notes. The earlier README below describes the inherited app.
+
+## Run and maintain
+
+Open public/chitti/index.html directly or serve public with python3 -m http.server 8000 -d public and visit /chitti/. Vite copies public unchanged. The bare site root redirects to this lesson. Use /?classic to see the inherited app. Existing hash links still work. Private Sites copy uses the same HTML as dist/index.html. Sync it separately after changes.
+
+The scenes array holds titles, two caption cues and study notes. go selects the scene. frame drives captions and paint draws the current calculation. Manual controls pause playback. Replay returns to the guided demonstration. Narration uses optional browser speech. Local storage chitti.session1.v1 records position and completed scene indices. Bump the key or migrate if reordering. Next or playback end credits scenes 1–9. Scene 10 requires a correct answer.
+
+## Review log · 20 December 2026
+
+- Adapted the story into ten scenes from infinity to hardware and a mixed precision challenge. The opening combines the introduction and midpoint exercise. The grids and decimal updates are simplified examples.
+- Browser walkthrough covered all scenes, midpoint 1.25, incorrect and correct feedback and reload at 10/10. Slider playback was adjusted afterward and syntax checked. Recheck touch layouts, timeline interaction and voice availability on target devices. Full inherited npm suite not run.
+- For review, ask a beginner why four bits give 16 codes, why 0.004 disappears and which operations need extra precision. Record feedback here with each follow-up commit.
+
+---
+
 # LLM Math Lab • Number Systems
 
 ## New Chapter → Module → Session review
