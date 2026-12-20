@@ -1,12 +1,25 @@
 # Chitti and the Infinite World of Numbers
 
-**Session 01 • Number Systems • Intuition • Story review v2**
+**Session 01 • Number Systems • Intuition • Story review v3**
 
 Resume on `chitti-session-01` from main 9b4f467. The user wants review before Session 02. No Vercel publishing. vercel.json disables Git deployments for this branch. The previously hosted ChatGPT Site is an older version. Do not use it to evaluate this revision.
 
 [Open lesson source](public/chitti/index.html) · [Atlas research](https://github.com/csoudaykiran/learning-llm/tree/reverseenginnerd-atlas/docs/atlas) · [Curriculum reference](https://github.com/RiazML/math-for-llms/blob/master/01-Mathematical-Foundations/01-Number-Systems/notes.md#1-intuition)
 
 Download public/chitti/index.html and open in a modern browser, or run `python3 -m http.server 8000 -d public` then visit /chitti/. Vite copies public unchanged. The bare root redirects here. /?classic and inherited hash routes remain.
+
+## Review v3 • 20 December 2026
+
+Continue from the two beginner reviews on this branch. Test public/chitti/index.html locally. Keep Vercel disabled and wait for reviewer feedback before Session 02. Downloadable review build Chitti-Session-01-v3.html matches the lesson file.
+
+- Ten chapters, 55 steps. The engineer and Chitti follow sky → ID 42 → example input 2. Stones become ruler marks, weights introduce the format explorer, and Chapter 7 now derives +0.004 before Chapter 8 rounds it away.
+- Play is opt-in. Next and Previous navigate paused. Replay plays a single step. Space toggles playback outside form controls, arrows navigate. The timeline and Read story use the chapters array. Browser speech is optional and may vary by device.
+- Try it sits under the diagram. Small screens focus the SVG on the math after the opening. The bit counter, symmetric stones, ruler, format comparison, memory capacity, gradient, three crowds, rounding, timeline and GPU model are in draw(). The GPU ticks and distributions are illustrative.
+- Progress key chitti.session.v3 stores location, chapter endings and solved checks separately. It leaves v2 progress untouched because the chapter order changed. Nine chapter checks plus three final questions use shuffled answers.
+- QA in Chrome at 390 and 1366 CSS pixels sampled four times per cue (440 frames total), checked captions, finite diagram values, text collisions and horizontal overflow. Verified switch and quiz actions and story table. Reduced background contrast after the visual pass. Syntax checked the final export. Physical phone, narration and inherited app suite remain unverified.
+- Next review should test whether beginners can predict where the workshop correction goes, explain FP16 overflow, and distinguish raw storage from total memory.
+
+## Historical context • v2
 
 ## Decisions and handoff • 20 December 2026
 
