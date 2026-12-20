@@ -71,7 +71,7 @@ summary{font-weight:650;cursor:pointer;padding:11px 0;color:#4536c1}details{bord
 </svg>
 <div id="try"></div><div id="caption"><span id="speaker"></span><p id="line" aria-live="polite"></p></div>
 <div id="marks"></div>
-<div class="controls"><button id="play" class="primary" title="Play chapter (Space)" aria-label="Play">▶</button><span id="hint">Watch</span><button id="reset" title="Replay this step" aria-label="Replay this step">↺</button><input id="seek" aria-label="Chapter timeline" type="range" min="0" step=".01"><small id="clock"></small><select id="speed" aria-label="Playback speed"><option>0.75×</option><option selected>1×</option><option>1.5×</option><option>2×</option></select><button id="full" aria-label="Full screen">⛶</button></div></article>
+<div class="controls"><button id="play" class="primary" title="Play through all chapters (Space)" aria-label="Play">▶</button><span id="hint">Play all</span><button id="reset" title="Replay this step" aria-label="Replay this step">↺</button><input id="seek" aria-label="Chapter timeline" type="range" min="0" step=".01"><small id="clock"></small><select id="speed" aria-label="Playback speed"><option>0.75×</option><option selected>1×</option><option>1.5×</option><option>2×</option></select><button id="full" aria-label="Full screen">⛶</button></div></article>
 <footer><button id="prev">← Previous step</button><small id="position"></small><div><button id="next" class="primary">Next step →</button></div></footer><div id="checks"></div></section>
 <aside><div class="tabs"><button id="exTab" class="active">Explain</button><button id="navTab">Chapters</button></div><nav hidden></nav>
 <div id="explain"><label id="chapter"></label><h2 id="title"></h2><p id="why"></p><div id="terms"></div><div id="steps"></div></div></aside></div>
@@ -79,7 +79,7 @@ summary{font-weight:650;cursor:pointer;padding:11px 0;color:#4536c1}details{bord
 </main>
 <script>
 const $=id=>document.getElementById(id), dialog=document.querySelector('dialog')
-const titles=["A machine that wanted to understand the world","The number line that never ends","The magic of tiny switches","The challenge of the sixteen stones","Four questions for one ruler","Two ways to write a number","The brain that was too big","The three rooms inside Chitti's brain","The day Chitti stopped learning","How the hardware caught up","The final discovery"]
+const titles=["A machine that wanted to understand the world","The number line that never ends","The magic of tiny switches","One wave, sixteen stones","Four questions for one ruler","Two ways to write a number","The brain that was too big","The three rooms inside Chitti's brain","The day Chitti stopped learning","How the hardware caught up","The final discovery"]
 const chapters=[
  [
   [
@@ -115,15 +115,15 @@ const chapters=[
   [
    "Narrator",
    "The first obstacle",
-   "There was one problem Chitti had yet to discover. How many numbers would he have to remember?",
-   "The chip has a fixed number of switches. The next chapter asks how many numbers fit on a very short line."
+   "Chitti had saved a temperature and a word. Then he noticed the waves. No two seemed quite the same height.",
+   "A sensor measures wave height. How many different heights could it find?"
   ]
  ],
  [
   [
    "Engineer",
    "Draw the line",
-   "Can you find a number between 1 and 2?",
+   "Imagine a wave between one and two meters tall. Can you name a height halfway between them?",
    "Look halfway between the endpoints. Add the endpoints and divide by two."
   ],
   [
@@ -153,7 +153,7 @@ const chapters=[
   [
    "Engineer",
    "A finite chip",
-   "The world of numbers is infinite, but your memory is finite.",
+   "You can always find another height. Let’s open your memory and see how many choices we have for one reading.",
    "For every mark I draw, you can find another gap. My chip has only a fixed number of switches. How can I use them to write a number?"
   ]
  ],
@@ -161,7 +161,7 @@ const chapters=[
   [
    "Engineer",
    "One number, two ways",
-   "You wrote five. My chip writes the same number as 0101. Watch the two lit switches.",
+   "Let’s count five waves. I write five on paper. Your four switches can write it too. Watch which two light up.",
    "Decimal uses ten digits. Binary uses only 0 and 1. The four places here are worth 8, 4, 2 and 1. Turn on 4 and 1 to make 5."
   ],
   [
@@ -189,85 +189,103 @@ const chapters=[
    "With b bits, there are 2ᵇ patterns. Eight bits give 256. Sixteen bits give 65,536."
   ],
   [
-   "Engineer",
-   "Give each code a meaning",
-   "Exactly. Now you must decide what each pattern means.",
-   "Binary tells us how to write with 0 and 1. A format tells us how to read a fixed pattern. What if each four-bit pattern pointed to a stone?"
+   "Chitti",
+   "One reading, four switches",
+   "So I have sixteen ways to set four switches. What if the ocean sends me a height I can’t write?",
+   "Our little recorder gives each wave just four bits. We can choose what its sixteen patterns mean."
   ]
  ],
  [
   [
    "Engineer",
-   "An endless road",
-   "Here are sixteen magical stones. Each marks a value you can remember exactly. Where would you put them?",
-   "When the orange target lies between stones, round it to the closest stone. The gap is the error."
+   "A wave to remember",
+   "Here comes a wave! The sensor says twenty-three centimeters. Can you remember that height after I unplug it?",
+   "The sensor measures 23 cm. Chitti has four switches for this reading. He needs a way to get the height back later."
   ],
   [
    "Chitti",
-   "The road of equal distances",
-   "Every step is the same size. That seems fair!",
-   "Sixteen patterns can name sixteen stones. Spread them evenly and every neighboring pair is the same distance apart."
+   "Why sixteen stones?",
+   "I’ll give each pattern a stone. That’s sixteen stones! Let’s start at zero and mark every ten centimeters.",
+   "We agree on a map before we save anything. The first stone means 0 cm, the next 10 cm, and so on up to 150 cm."
   ],
   [
    "Engineer",
-   "The crowded city",
-   "Most people live near the center. Would you put more bus stops there? Many weights cluster near zero, too.",
-   "Imagine these are bus stops. Put more stops where most people live. Many learned numbers in an AI also cluster near zero."
+   "Between two stones",
+   "Where does twenty-three land? Is it closer to twenty or thirty?",
+   "The orange dot is the measured height. Chitti could take 3 steps back to 20 or 7 forward to 30. Each step is 1 cm."
   ],
   [
    "Chitti",
-   "From an ant to a planet",
-   "I need tiny steps for ants and big steps for planets. What if I multiply by ten each time?",
-   "Each step on this scale is ten times the previous one. The labels show powers of ten, not an actual floating-point encoding."
-  ],
-  [
-   "Chitti",
-   "Same budget, different gaps",
-   "Where I put the stones matters just as much as how many I have.",
-   "Try the same target on different grids. Moving stones closer in one region leaves wider gaps elsewhere."
+   "What goes into memory?",
+   "Twenty is closer! Two jumps of ten. I’ll save the code for two. Zero, zero, one, zero.",
+   "We number the stones from 0 to 15. The four switches store 0010, the binary code for 2. The shared map says stone 2 means 20 cm."
   ],
   [
    "Engineer",
-   "Turn the road into a ruler",
-   "Let’s lift the stones off the road and turn them into marks on a ruler. What can we measure now?",
-   "Keep the same sixteen marks. We can stretch them farther apart, but then we lose detail between them."
+   "Unplug the sensor",
+   "The sensor is off. All I see is zero, zero, one, zero. What height does our map give back?",
+   "Read 0010 as stone number 2. Each gap is 10 cm, so two gaps give 20 cm. The same map is needed to read and write."
+  ],
+  [
+   "Chitti",
+   "Where did 3 cm go?",
+   "I remember twenty centimeters. The wave was twenty-three. I lost three centimeters when I chose the nearest stone!",
+   "That difference is called rounding error. Waves of 21, 22 and 23 cm all leave the same code. The code alone cannot tell us which wave came in."
+  ],
+  [
+   "Engineer",
+   "Make small waves clearer",
+   "Most waves here are small. Let’s put more stones near zero. Now the closest mark is twenty-four. We’re only one centimeter off!",
+   "We agree on a new map and record again. The marks now start at 0, 3, 6 and 9 cm. The closest to 23 is 24, just 1 cm away."
+  ],
+  [
+   "Chitti",
+   "What about a big wave?",
+   "But this wave is a hundred and ten centimeters! The new map gives me a hundred. The first map got it exactly right.",
+   "A 110 cm wave falls on an old mark. On the new map its nearest mark is 100 cm. More detail in one place can cost us detail elsewhere."
+  ],
+  [
+   "Engineer",
+   "A ruler for the next tide",
+   "Let’s put the original stones back and draw a mark under each one. What have we made?",
+   "Sixteen stones become sixteen marks on a ruler. There are fifteen gaps of 10 cm. The last mark is at 150 cm."
   ]
  ],
  [
   [
-   "Engineer",
+   "Chitti",
    "Range",
-   "How far can your ruler reach?",
-   "The endpoints set the span. Stretch it and follow the last mark."
+   "A ruler! It reaches a hundred and fifty centimeters. If a bigger wave comes, can I stretch it?",
+   "Range tells us how far the ruler reaches. Watch the end move to 300 cm while the number of marks stays at sixteen."
   ],
   [
    "Engineer",
    "Precision",
-   "Can you tell two nearby measurements apart?",
-   "With a fixed number of marks, stretching the ruler widens each gap."
+   "Yes, but now each gap is twenty centimeters. Could you tell a twenty-three centimeter wave from a twenty-seven centimeter one?",
+   "Both heights round to 20 cm here. On the original ruler they rounded to 20 and 30. Precision is how finely we can tell values apart."
   ],
   [
    "Chitti",
    "Memory",
-   "I can add more marks, but each value will need more bits.",
-   "Four bits can name 16 marks. Three bits can name 8."
+   "I can keep the long ruler and add a switch! Five switches give me thirty-two marks.",
+   "One extra bit doubles the number of choices. It also costs one more bit for every wave we record."
   ],
   [
    "Engineer",
    "Speed",
-   "How quickly can your processor calculate with those numbers?",
+   "And when a whole day of waves arrives, how quickly can your chip work through the readings?",
    "Packets move through parallel lanes. A processor needs suitable hardware to benefit from a compact format."
   ],
   [
    "Chitti",
    "Balance",
-   "I want all four! Now I see why I have to balance them.",
-   "Watch both measures. At the same bit count a longer ruler covers more distance, but the gap between neighbors grows. More bits can shrink the gap. This is an illustrative uniform grid."
+   "For the same four bits, one ruler reaches farther. The shorter one remembers this little wave more closely.",
+   "Both rulers have sixteen marks. Compare their nearest marks for 23 cm. A wider gap can increase the error, depending on where the wave lands."
   ],
   [
    "Chitti",
    "Where do numbers live?",
-   "Remember “sky”? Its code was 42. How do I use that label to guess the next word?",
+   "I see why a wave needs a ruler. But “sky” already has a label, forty-two. Where do the tricky numbers come in?",
    "Token ID 42 looks up an embedding, a vector of many numbers. We borrow just one number, 2, for our tiny example. A weight is a learned number that acts like a dial."
   ]
  ],
@@ -275,19 +293,19 @@ const chapters=[
   [
    "Engineer",
    "Meet the two families",
-   "A dial might be set to 0.5. We can write a fraction directly, or use a whole-number code and a scale.",
+   "That label opens a list of numbers. You multiply them by numbers called weights. Imagine a weight is a dial set to one half.",
    "Floating point can store fractions across different sizes. With integer codes, multiply by a scale to recover an approximation. Mapping to fewer possible values is called quantization."
   ],
   [
    "Engineer",
    "From a dial to a code",
    "This dial reads 0.53. With a step of 0.1, the closest code is 5. It brings us back to 0.50.",
-   "Divide by the scale and round. Multiply the code by the scale to read it back. This is uniform quantization. NF4 uses unevenly spaced choices, like the city stones."
+   "Like our wave ruler, each click has a size. Five clicks of 0.1 give 0.50. Choosing from fewer values is called quantization. NF4 uses uneven gaps, like our small-wave map."
   ],
   [
    "Engineer",
    "Two ways to spend 16 bits",
-   "What if we try to store 100,000? One sixteen-bit format runs out of room.",
+   "What if the dial needs a much bigger number? Let’s see whether two different sixteen-bit formats can hold a hundred thousand.",
    "FP16 has more fraction bits, but its largest finite value is 65,504. With nearest rounding 100,000 overflows. BF16 has a wider range and rounds it to 99,840."
   ]
  ],
@@ -327,7 +345,7 @@ const chapters=[
   [
    "Engineer",
    "Workshop • gradient",
-   "The target is 1.2. We fell short by 0.2. Which way should we nudge the weight?",
+   "Our practice answer is one point two. You predicted one. Which way should we turn the dial to get closer?",
    "A weight change of 0.01 moves the prediction by 0.02 because the input is 2. That’s why the gradient for half squared error is the difference times 2. A negative gradient tells us to increase the weight."
   ],
   [
@@ -339,7 +357,7 @@ const chapters=[
   [
    "Engineer",
    "Three crowds on the road",
-   "Remember the bus stops? Let’s bring all three rooms back to that road. Where would you put the marks?",
+   "Remember how we moved the stones closer together for small waves? Let’s see where each room needs its marks.",
    "Weights crowd near zero, so marks cluster there. Activations may need wider coverage for outliers. Gradient magnitudes can span many scales. Each equal step on the bottom axis multiplies by ten."
   ],
   [
@@ -417,19 +435,19 @@ const chapters=[
   [
    "Engineer",
    "Back in the laboratory",
-   "Do you still want to remember every number in the universe?",
+   "Remember that first wave? When the sensor went dark, what did your four switches tell you?",
    "Think of the infinite line and those sixteen stones. What details should Chitti preserve?"
   ],
   [
    "Chitti",
    "My answer",
-   "No. I want to remember the right numbers, with the right amount of detail, using the resources available to me.",
+   "They said twenty centimeters. The wave was twenty-three! Now I know to ask how much detail I need before choosing my marks.",
    "Try the three review questions. Each answer explains what would happen to Chitti’s numbers."
   ],
   [
    "Narrator",
    "The final discovery",
-   "The world gives us infinitely many numbers. Computers give us finitely many bits. The art of numerical representation is building a bridge between the two.",
+   "Chitti watched another wave arrive. He couldn’t keep every possible height, but now he knew how to choose which ones to remember.",
    "The bridge connects a continuous line to a limited set of stored values. Every design balances range, precision, memory and speed."
   ]
  ]
@@ -441,7 +459,7 @@ const prose=[
 'The first thing Chitti saw when he woke was a little purple planet above the workbench. He wanted to know how far away it was, how warm its oceans were and what people there called the sky. “What is the first thing I need to learn to understand the world?” he asked. “Numbers,” said the engineer. A sensor sent 24 degrees across the bench. Even the word sky had a number in her example dictionary, 42.',
 'The engineer drew a road from 1 to 2 and asked Chitti to stand halfway along it. He stopped at 1.5. Halfway back was 1.25, then 1.125. By evening his footprints were too close together to see. Yet there was always room for another step. How could a little chip remember them all?',
 'Inside his chip, Chitti found switches. The engineer lit the places worth four and one. Together they wrote five as 0101. Chitti tried every arrangement. Each new switch doubled the possibilities, until four switches gave him sixteen different patterns.',
-'The engineer put sixteen stones in his hands. Chitti laid them at equal distances, then imagined a town where nearly everyone lived in the center. He moved more stones there, the way a bus driver might add stops on a busy street. Now the short walks were shorter, but the farms were farther from a stop.',
+'“Remember this wave,” said the engineer. The sensor flashed 23 cm. Chitti had just four switches, so he drew sixteen stones in the sand, one for each pattern. The wave fell between 20 and 30, closer to 20. He saved 0010, the code for stone number two. The engineer unplugged the sensor. “Twenty,” Chitti read back. “Where did the other three centimeters go?” They had disappeared the moment two different heights shared a stone. Moving more stones near zero brought the little wave within a centimeter, but a big wave now fell between widely spaced stones.',
 'Back at the bench, Chitti pressed his stones into a strip of clay. He had made a ruler. He stretched it to reach farther, and the gaps stretched too. He could afford a longer ruler or finer detail. Getting both would cost more marks. Then he remembered the word sky. Where did all its numbers live?',
 'The engineer opened a little drawer marked 42. Inside lay a whole list of numbers. Chitti chose one and set a dial beside it. He could write a fractional setting directly or save the number of clicks the dial had turned. Five clicks of a tenth brought him close to 0.53, but not quite there.',
 'One dial hardly took up any space. Seventy billion were another matter. Even packed into four bits each, the weights needed 35 gigabytes. The engineer’s card held only 24, and Chitti still needed room to work. “Could I keep a smaller copy for answering questions?” he wondered.',
@@ -498,6 +516,40 @@ function layout(){
  $('stage').setAttribute('viewBox',focus?'217 40 526 400':'0 0 960 500')
  for(const name of ['human','robot'])$(name).style.display=focus?'none':''
 }
+const waveMap=fine=>fine?[0,3,6,9,12,15,18,21,24,27,30,50,75,100,125,150]:Array.from({length:16},(_,i)=>10*i)
+function reading(cm,fine){
+ const marks=waveMap(fine),back=closeTo(marks,cm),index=marks.indexOf(back)
+ return {marks,back,index,code:index.toString(2).padStart(4,'0'),error:Math.abs(cm-back)}
+}
+function beach(k,p){
+ const cm=state.cm??(k===7?110:23),fine=state.mode??+(k===6),{marks,back,index,code,error}=reading(cm,fine)
+ const head=t=>line(88,t,'white',27),q=ease(p*1.65),u=ease((p-.48)*2),x=v=>280+v*400/150
+ const bits=(y,ready)=>many(4,i=>group(360+i*80,y,rect(-32,-23,64,46,ready&&code[i]==1?mint:'#334978',12,'#86adc8')+txt(0,9,ready?code[i]:'?',27,ready&&code[i]==1?'#10274b':'white')))
+ const road=(y,f,stage=1)=>path('M280 '+y+'H680','#8598bf',5)+waveMap(f).map((v,i)=>{
+ let pos=x(mix(i*10,v,stage)),lit=v===closeTo(waveMap(f),cm)&&k!==1&&k!==8
+ return dot(pos,y,lit?9:f&&i<=10?3.6:6,lit?gold:mint)
+ }).join('')+txt(280,y+36,'0',20)+txt(665,y+36,'150 cm',20)
+ if(k===0){
+ const crest=206-76*q
+ return head('One wave to remember')+path('M280 206 Q330 233 380 206 T480 '+crest+' Q530 '+crest+' 580 206 T680 206 V245H280Z','#81ecff',3,'#2363a6')+path('M480 '+crest+'H620V206H480',gold,3)+txt(565,190,'23 cm',26,gold)+line(297,'Four switches for this wave',mint)+bits(353,false)
+ }
+ if(k===1||k===8)return head(k===1?'One stone per pattern':'Our first map becomes a ruler')+line(149,'4 bits   →   16 patterns',mint)+rect(268,231,424,12+42*q,'#a57748',5)+many(16,i=>{
+ let a=x(10*i),b=clamp(16*q-i)
+ return dot(a,214+(1-b)*45,6,mint)+path('M'+a+' 232v'+(b*(i%5?13:26)),mint,3)+(i%5?'':txt(a,305,i*10,21))
+ })+line(363,k===1?'0000 = 0 cm     ·     1111 = 150 cm':'15 gaps × 10 cm = 150 cm',gold,22)
+ if(k===2)return head('Which stone is closer?')+line(145,'Sensor reading • 23 cm',gold)+path('M310 246H650','#7391bc',5)+many(11,i=>path('M'+(310+i*34)+' 239v14',mint,2))+dot(310,246,11,mint)+dot(650,246,11,mint)+txt(310,293,'20 cm')+txt(650,293,'30 cm')+path('M412 175V236',gold)+dot(412,246,8,gold)+txt(355,212,'3 cm',20)+txt(536,212,'7 cm',20)+dot(412-102*u,246,9,gold)+line(368,u>.9?'Nearest mark • 20 cm':'3 cm back or 7 cm forward?',mint)
+ if(k===3||k===4){
+ let read=k===4
+ return head(read?'Sensor off • read the code':'Save the nearest mark')+line(143,read?'Memory still holds four bits':'23 cm rounds to 20 cm',gold)+bits(read?199:354,read||p>.85)+packet(480,read?256:245,480,read?307:290,'0010',q)+line(read?363:200,'2 gaps × 10 cm = 20 cm',mint,24)+line(read?404:408,read?'Height we get back • 20 cm':'Only the code goes into memory','white',20)
+ }
+ if(k===7){
+ return head('Same wave • two maps')+line(134,'Sensor reading • '+cm+' cm',gold)+[0,1].map((f,i)=>{
+ let a=reading(cm,f),y=212+i*129
+ return line(y-32,(i?'Small waves':'Even gaps')+'   →   '+a.back+' cm',mint,22)+road(y,f)+path('M'+x(cm)+' '+(y-18)+'L'+mix(x(cm),x(a.back),q)+' '+y,gold)+txt(470,y+40,'Off by '+a.error+' cm',22,gold)
+ }).join('')
+ }
+ return head(fine?'More marks for small waves':'How close did we get?')+line(142,'Sensor reading • '+cm+' cm',gold)+road(219,fine,q)+path('M'+x(cm)+' 165L'+x(cm)+' 218',gold)+dot(mix(x(cm),x(back),u),173+46*u,6,gold)+line(302,'Code in memory   '+code,mint,24)+line(351,'Read back   '+back+' cm', 'white',27)+line(400,'Rounding error   '+error+' cm',gold,23)
+}
 function draw(ch,step,p){
  const n=ch>5?ch-1:ch,k=ch===6?step+3:step
  let h='',q=ease(p*1.75),u=ease((p-.42)*2.2)
@@ -527,36 +579,23 @@ function draw(ch,step,p){
  if(!k)h+=many(4,i=>txt(480+(i-1.5)*95,252,2**(3-i),28,code[i]==1?gold:'#a7b9d7'))+line(324,Array.from(code,(s,i)=>s*2**(3-i)).join(' + ')+' = '+value,gold,28)+line(383,'Lit places add together')
  else h+=line(228,code+'  =  '+value,gold)+many(count,i=>group(480+((i%4)-(Math.min(count,4)-1)/2)*105,265+Math.floor(i/4)*39,rect(-46,-16,92,33,i===value?'#0c776d':'#273a66',7,i===value?mint:'#6077ab')+txt(0,8,i.toString(2).padStart(b,'0'),21)))
  }
- if(n===3){
- let mode=state.mode??[0,0,1,2,1,0][k],z=state.target??.18
- if(mode===2){
- h=title('Ten times farther')+line(150,'One hop multiplies by 10',mint)+path('M308 245H636','#7588b2',5)
- h+=many(5,i=>dot(308+i*82,245,9,gold)+txt(308+i*82,288,10**(i-1),22))+dot(308+328*p,245,15,mint)+line(360,'Log scale • equal ratios',gold)
- }else{
- let pts=grids(mode),old=grids(k===5?1:0),nearest=closeTo(pts,z),px=v=>480+210*v
- if(!playing&&state.target!=null&&state.mode==null){q=1;u=1}
- h=title(k===5?'Road → ruler':mode?'The crowded city':'16 stones, equal gaps')
- if(mode)h+=many(13,i=>{let size=14+(6-Math.abs(i-6))*12;return rect(302+i*28,204-size,24,size,'#7776cd',2)+many(Math.floor(size/15),j=>rect(309+i*28,191-j*15,9,5,'#ffe1a3',1))})
- else h+=line(163,k===5?'16 marks • 15 gaps':'Each stone stores one value',gold)
- h+=rect(255,221,450,k===5?18+40*q:18,k===5?'#927250':'#51618b')+many(16,i=>{let x=px(mix(old[i],pts[i],q));return dot(x,230,pts[i]===nearest?10:6,pts[i]===nearest?gold:mint)+(k===5?path('M'+x+' 230v'+(30*q),mint,4):'')})
- h+=txt(270,300,'−1')+txt(690,300,'+1')+path('M'+px(z)+' 265L'+px(nearest)+' 230',gold)+dot(px(mix(z,nearest,u)),265-35*u,7,gold)+line(344,'Target '+z+'  →  Stored '+nearest.toFixed(3))+line(389,'Error ≈ '+Math.abs(z-nearest).toFixed(3),gold)
- }}
+ if(n===3)h=beach(k,p)
  if(n===4){
  if(k===4){
- const b=state.width??3,marks=2**b,long=state.range??21
+ const b=4,marks=16,long=state.range??450
  h=title('Same '+b+' bits • '+marks+' marks each')
  h+=many(2,i=>{
- const end=i?long:7,gap=end/(marks-1),x=365+i*230,w=184*end/long,err=Math.abs(1.23456-Math.round(1.23456/gap)*gap)
- return txt(x,150,'0 to '+end,24,colors[i])+rect(x-w/2-4,183,w+8,46,colors[i],5)+many(marks,j=>path('M'+(x-w/2+w*j/(marks-1))+' 183v'+(q*27),'#192643',1.7))+txt(x,278,'Gap '+gap.toFixed(1),22)+txt(x,322,'Error '+err.toFixed(3),21,gold)
- })+line(383,'Target 1.23456 • wider gaps lose detail',mint,20)
+ const end=i?long:150,gap=end/(marks-1),x=365+i*230,w=184*end/long,err=Math.abs(23-Math.round(23/gap)*gap)
+ return txt(x,150,'0–'+end+' cm',22,colors[i])+rect(x-w/2-4,183,w+8,46,colors[i],5)+many(marks,j=>path('M'+(x-w/2+w*j/(marks-1))+' 183v'+(q*27),'#192643',1.7))+txt(x,278,'Gap '+number(gap.toFixed(1)*1)+' cm',21)+txt(x,322,'Off by '+(+err.toFixed(1))+' cm',20,gold)
+ })+line(383,'Wave height • 23 cm',mint,20)
  }else if(k===5)h=title('Where does “sky” go?')+card(330,190,'Token','sky → 42')+card(630,190,'Lookup','input = 2',gold)+packet(330,263,630,263,'42',q)+line(353,'Input × learned weight',mint)
  else if(k===3)h=title('Parallel calculations')+many(3,i=>packet(310,171+i*75,650,171+i*75,'lane '+(i+1),p*1.4-i*.18,colors[i]))
  else{
- let b=state.width??(k<2?3:4),r=state.range??(k===0?3+Math.round(4*q):k===4?5+Math.round(10*q):15),count=2**b,w=420*Math.sqrt(r/30),left=480-w/2,gap=r/(count-1),stored=Math.round(1.23456/gap)*gap
+ let b=state.width??(k===2?5:4),r=state.range??(k===0?150+Math.round(150*q):300),count=2**b,w=420*Math.sqrt(r/450),left=480-w/2,gap=r/(count-1),stored=Math.round(23/gap)*gap
  const rangeControl=$('try').querySelector('[data-key=range]')
  if(rangeControl){rangeControl.value=r;rangeControl.previousElementSibling.textContent=r}
- h=title(r+' units • '+count+' marks')+rect(left-7,136,w+14,49,gold,4)+many(count,i=>path('M'+(left+w*i/(count-1))+' 136v27','#49294f',3))+txt(left,219,0)+txt(left+w,219,r)+line(259,'Gap ≈ '+gap.toFixed(1)+'   ·   '+b+' bits',mint)
- h+=line(304,'1.23456 → '+stored.toFixed(3))+line(337,'Error ≈ '+Math.abs(stored-1.23456).toFixed(3),gold)
+ h=title(r+' cm • '+count+' marks')+rect(left-7,136,w+14,49,gold,4)+many(count,i=>path('M'+(left+w*i/(count-1))+' 136v27','#49294f',3))+txt(left,219,0)+txt(left+w,219,r)+line(259,'Gap ≈ '+gap.toFixed(1)+'   ·   '+b+' bits',mint)
+ h+=line(304,'23 cm → '+(+stored.toFixed(1))+' cm')+line(337,k===1?'27 cm → '+(+(Math.round(27/gap)*gap).toFixed(1))+' cm':'Off by '+(+Math.abs(stored-23).toFixed(1))+' cm',gold)
  h+=bar(353,b/5,mint)+line(402,'Space per value • '+b+' of 5 bits','white',20)
  }}
  if(n===5){
@@ -617,11 +656,12 @@ function draw(ch,step,p){
  h+=many(4,i=>{let t=now-(i+1)*delay,active=t>=0&&t<1;busy||=active;return path('M310 '+(230+i*32)+'h340','#6079aa',2)+rect(298+170*clamp(1+t/delay)+170*clamp(t-1),220+i*32,24,20,t>=1?mint:active?'#cabaff':gold,4)})
  h+=line(373,now>=4*delay+2?'All four saved':busy?'Working':'Waiting for data',busy?'#cabaff':mint,25)+line(411,slow?'More time waiting • same work':'Less time waiting • same work','white',20)
  }}
- if(n===9)h=title('Infinite numbers, finite bits')+txt(315,224,'∞',102,gold)+card(641,207,'4 bits','16 patterns')+many(16,i=>dot(319+i*21.5,350-58*Math.sin(i*Math.PI/15),7,i<=15*q?mint:'#6073a3'))+badge(319+322.5*q,319-58*Math.sin(q*Math.PI),'0.50')
+ if(n===9&&k<2)h=beach(k?5:4,p)
+ else if(n===9)h=title('Infinite numbers, finite bits')+txt(315,224,'∞',102,gold)+card(641,207,'4 bits','16 patterns')+many(16,i=>dot(319+i*21.5,350-58*Math.sin(i*Math.PI/15),7,i<=15*q?mint:'#6073a3'))+badge(319+322.5*q,319-58*Math.sin(q*Math.PI),'0.50')
  $('diagram').innerHTML=h
 }
 let n=0,k=0,state={},time=0,playing=false,sound=false,frame,last,hold=false
-const storage='chitti.session.v4'
+const storage='chitti.session.v5'
 let saved={}
 try{saved=JSON.parse(localStorage.getItem(storage))||{}}catch{}
 const seen=new Set(saved.seen||[]),passed=new Set(saved.passed||[])
@@ -660,7 +700,7 @@ const questions=[
  ['What is 42 in our sky example?','A lookup label','A temperature','A word length','The label points to a list of input numbers.'],
  ['What lies between 1 and 1.25?','1.125','1.5','1.375','The average of 1 and 1.25 is 1.125.'],
  ['How many patterns fit in four bits?','16','8','32','Each bit doubles the possibilities. Two times itself four times gives 16.'],
- ['Most values cluster at zero. Where can finer gaps help most?','Near zero','At the ends','Beyond the road','Smaller gaps near the crowd can reduce rounding for many values.'],
+ ['On the first map, what remains in memory for a 23 cm wave?','0010, read as 20 cm','23 cm exactly','Only the 3 cm difference','The chip saves the code of the nearest mark. Stone number 2 means 20 cm on the first map. The 3 cm difference is lost.'],
  ['Stretch a ruler with the same marks. What grows?','The gaps','The bit count','The number of marks','The same number of gaps now covers more distance.'],
  ['Do 35 GB of weights fit entirely on a 24 GB card?','No','Yes','Only in training','The weights alone exceed capacity by 11 GB.'],
  ['Which path changes weights?','Training','Ordinary inference','Token lookup','Training sends a correction back using the gradient.'],
@@ -682,13 +722,13 @@ const total=()=>offset(chapters[n].length)
 const buttons=(arr,key,sel)=>arr.map((s,i)=>`<button data-key="${key}" data-i="${i}" aria-pressed="${i===sel}">${s}</button>`).join('')
 const slider=(key,min,max,step,v)=>`<label>${key} <output>${v}</output><input type="range" aria-label="${key}" data-key="${key}" min="${min}" max="${max}" step="${step}" value="${v}"></label>`
 function lab(){
- let b=state.bits??(k===0?4:Math.min(k,4)),mode=state.mode??[0,0,1,2,1,0][k]
+ let b=state.bits??(k===0?4:Math.min(k,4)),mode=state.mode??+(k===6)
  let ui=[
  buttons(['Temperature','Word ID'],'signal',k===2?0:k===4?1:-1),
  buttons(['Zoom in','Reset zoom'],'zoom',-1),
  (k?buttons([1,2,3,4].map(x=>x+' bit'+(x===1?'':'s')),'bits',b-1):'')+'<div>'+buttons(Array.from({length:b},(_,i)=>'Flip '+(i+1)),'flip',-1)+'</div>',
- buttons(['Equal','City','×10 scale'],'mode',mode)+(mode===2?'':slider('target',-1,1,.01,state.target??.18)),
- k===4?slider('range',10,30,1,state.range??21)+buttons(['Four questions'],'summary',-1):k===5?buttons(['Follow sky'],'trace',-1):k===3?buttons(['Compare rulers'],'ruler',-1):slider('range',3,30,1,state.range??(k===0?7:15))+slider('bits',2,5,1,state.width??(k<2?3:4)),
+ [5,6,7].includes(k)?(k===7?'':buttons(['Even gaps','Small waves'],'mode',mode))+slider('cm',0,150,1,state.cm??(k===7?110:23)).replace('>cm <','>Wave (cm) <'):'<span>Four switches · one wave</span>',
+ k===4?slider('range',180,600,15,state.range??450)+buttons(['Four questions'],'summary',-1):k===5?buttons(['Follow sky'],'trace',-1):k===3?buttons(['Compare rulers'],'ruler',-1):slider('range',150,450,1,state.range??300)+slider('bits',2,5,1,state.width??(k===2?5:4)),
  (k===2?buttons(['100,000','1.0009765625'],'large',state.large===false?1:0):k===1?slider('scale',.01,.2,.01,state.scale??.1):'')+buttons(['Go deeper'],'deep',-1),
  k===2?buttons(['Visit the workshop'],'trace',-1):buttons(formats.slice(1).map(f=>f[0]),'fmt',(state.fmt??(k?4:1))-1)+slider('capacity',16,320,8,state.cap??24),
  k===1?slider('weight',0,1,.01,state.weight??.5):k===3?slider('rate',.001,.05,.001,state.rate??.01):buttons(['Input','Forward','Backward','Update','Crowds','Mixed'],'step',k),
@@ -720,7 +760,7 @@ function tab(open){
  if(open)document.querySelector('nav').innerHTML=sections.map((s,i)=>'<label>'+sectionName(i)+'</label>'+titles.map((t,a)=>{
  let j=chapters[a].findIndex((_,b)=>sectionOf(a,b)===i)
  if(j<0)return ''
- return '<button class="'+(a===n&&sectionOf(n,k)===i?'active':'')+'" onclick="jump('+a+','+j+')"><i>'+(seen.has(a)?'✓':a+1)+'</i>'+(a===9?(j?'Inside the GPU factory':'Hardware timeline'):t)+'</button>'
+ return '<button class="'+(a===n&&sectionOf(n,k)===i?'active':'')+'" onclick="startChapter('+a+','+j+')"><i>'+(seen.has(a)?'✓':a+1)+'</i>'+(a===9?(j?'Inside the GPU factory':'Hardware timeline'):t)+'</button>'
  }).join('')).join('')
 }
 function describe(){
@@ -730,7 +770,7 @@ function describe(){
  $('position').textContent='Step '+(k+1)+' of '+chapters[n].length
  $('steps').innerHTML=chapters[n].map((r,i)=>`<button class="${i===k?'active':''}" onclick="jump(n,${i})"><i>${i+1}</i>${r[1]}</button>`).join('')
  $('marks').innerHTML=chapters[n].map((r,i)=>`<button style="flex:${duration(r)}" class="${i<=k?'active':''}" aria-label="Seek to ${r[1]}" onclick="jump(n,${i})"></button>`).join('')
- $('prev').disabled=!n&&!k;$('next').textContent=k===chapters[n].length-1?n===10?'Review session':'Next chapter →':'Next step →'
+ $('prev').disabled=!n&&!k;$('next').textContent=k===chapters[n].length-1?n===10?'Review session':'Play next chapter →':'Next step →'
  $('stage').setAttribute('aria-label',row[1]+'. '+row[3])
  $('seek').max=total()
  $('terms').innerHTML=Object.keys(glossary).filter(s=>row.join(' ').toLowerCase().includes(s.toLowerCase())).map(s=>'<button onclick="define(this.textContent)">'+s+'</button>').join('')
@@ -769,10 +809,19 @@ function tick(now){
  if(time>=offset(k+1)&&speaking&&now<deadline)time=offset(k+1)-.001
  if(hold&&time>=offset(k+1)&&k<chapters[n].length-1){time=offset(k+1)-.001;render();stop();return}
  render()
- if(time>=total()){stop();seen.add(n);save()}
+ if(time>=total()){
+  seen.add(n);save()
+  if(!hold&&n<chapters.length-1)return startChapter(n+1)
+  stop()
+ }
  else frame=requestAnimationFrame(tick)
 }
+function startChapter(i,j=0){
+ jump(i,j,false)
+ play()
+}
 function play(single=false){
+ if((n===3||n===4)&&Object.keys(state).length){state={};describe()}
  stop();$('hint').hidden=true;tab(false);if(time>=total())time=0
  if(n===2)delete state.value;render();lab();hold=single;playing=true;speak();last=performance.now()
  $('play').textContent='Ⅱ';$('play').ariaLabel='Pause';frame=requestAnimationFrame(tick)
@@ -792,7 +841,18 @@ function jump(i,j,animate=true){
  if(innerWidth<1001&&document.readyState!=='loading')$('stage').scrollIntoView({block:'start'})
 }
 function experiment(){
- stop();actors(.99,chapters[n][k][0]);draw(n,k,1)
+ stop()
+ if(n===3&&[5,6,7].includes(k)){
+  const cm=state.cm??(k===7?110:23),fine=state.mode??+(k===6),a=reading(cm,fine),b=reading(cm,1)
+  $('speaker').textContent='Chitti'
+  $('line').textContent=k===7?'For a '+cm+' cm wave, the first map gives me '+a.back+' cm and the second gives me '+b.back+' cm.': 'For '+cm+' cm I save '+a.code+'. On this map it means '+a.back+' cm. '+(a.error?'I’m off by '+a.error+' cm.':'An exact match!')
+  $('why').textContent='Change the wave height to see which readings share a code. If two marks are equally close, we choose the lower one.'
+ }
+ if(n===4&&k!==3&&k!==5){
+ $('speaker').textContent='Chitti';$('line').textContent='I’m testing a 23 cm wave. How close is the nearest mark now?'
+ $('why').textContent='Compare the height we read back with the original 23 cm. Changing the gaps can change which mark is nearest.'
+ }
+ actors(.99,chapters[n][k][0]);draw(n,k,1)
 }
 $('try').oninput=e=>{
  const el=e.target,key=el.dataset.key
@@ -803,9 +863,9 @@ $('try').oninput=e=>{
 $('try').onclick=e=>{
  let key=e.target.dataset.key,i=+e.target.dataset.i;if(!key||!Number.isInteger(i))return
  if(key==='summary')return modal('Four questions','<table><tr><th>Question</th><th>What to ask</th></tr>'+[['Range','How far can we reach?'],['Precision','How close are the marks?'],['Memory','How many bits per value?'],['Speed','How quickly can this chip process them?']].map(([a,b])=>'<tr><td>'+a+'</td><td>'+b+'</td></tr>').join('')+'</table><p>Fewer bits can save memory. Speed also depends on hardware and data delivery.</p>')
- if(key==='deep')return modal('Inside a number','<p>One sign bit sets the sign. Exponent bits control scale. Stored fraction bits keep detail. Normal binary floats have an implied leading 1, giving FP32 24 significant binary digits.</p><table><tr><th>Float</th><th>Sign</th><th>Exponent</th><th>Fraction</th></tr>'+formats.slice(0,3).map(([name,b,e,f])=>'<tr><th>'+name+'</th><td>1</td><td>'+e+'</td><td>'+f+'</td></tr><tr><td colspan="4"><div style="display:flex;height:13px;gap:2px">'+[1,e,f].map((v,i)=>'<span style="flex:'+v+';background:'+colors[i]+'"></span>').join('')+'</div></td></tr>').join('')+'</table><p>Signed integer codes use all their bits together. INT8 covers −128 to 127, INT4 covers −8 to 7, and INT2 covers −2 to 1.</p><p>For a positive scale s and input x, use q = round(x ÷ s), then x̂ = q × s. Clip the code to the allowed range. Some formats add a zero point. NF4 uses a table of 16 values instead of equal steps.</p>')
+ if(key==='deep')return modal('Inside a number','<p>Imagine a ruler marked 0.1, 1, 10, 100 and 1,000. Each hop multiplies by ten. Binary floating point changes scale using powers of two. One sign bit sets the sign. Exponent bits control scale. Stored fraction bits keep detail. Normal binary floats have an implied leading 1, giving FP32 24 significant binary digits.</p><table><tr><th>Float</th><th>Sign</th><th>Exponent</th><th>Fraction</th></tr>'+formats.slice(0,3).map(([name,b,e,f])=>'<tr><th>'+name+'</th><td>1</td><td>'+e+'</td><td>'+f+'</td></tr><tr><td colspan="4"><div style="display:flex;height:13px;gap:2px">'+[1,e,f].map((v,i)=>'<span style="flex:'+v+';background:'+colors[i]+'"></span>').join('')+'</div></td></tr>').join('')+'</table><p>Signed integer codes use all their bits together. INT8 covers −128 to 127, INT4 covers −8 to 7, and INT2 covers −2 to 1.</p><p>For a positive scale s and input x, use q = round(x ÷ s), then x̂ = q × s. Clip the code to the allowed range. Some formats add a zero point. NF4 uses a table of 16 values instead of equal steps.</p>')
  if(key==='step')return jump(n,i)
- if(key==='trace')return jump(n+1,0)
+ if(key==='trace')return startChapter(n+1)
  if(key==='signal')return jump(0,i?4:2)
  if(key==='ruler')return jump(n,4)
  if(key==='zoom')state.zoom=i?0:Math.min(8,1+(state.zoom??[0,0,1,2,3,5][k]))
@@ -819,7 +879,7 @@ $('try').onclick=e=>{
 }
 $('play').onclick=()=>playing?stop():play()
 $('reset').onclick=()=>{time=offset(k);play(true)}
-$('seek').oninput=e=>{stop();state={};time=+e.target.value;render();lab()}
+$('seek').oninput=e=>{stop();state={};time=+e.target.value;render();describe()}
 $('voice').onclick=()=>{
  if(!window.speechSynthesis){$('voice').textContent='Voice unavailable';return}
  sound=!sound;$('voice').textContent=sound?'Voice on':'Voice off'
@@ -833,7 +893,7 @@ $('prev').onclick=()=>k?jump(n,k-1):n&&jump(n-1,chapters[n-1].length-1)
 $('next').onclick=()=>{
  if(k<chapters[n].length-1)return jump(n,k+1)
  seen.add(n);save()
- if(n<10)return jump(n+1,0)
+ if(n<10)return startChapter(n+1)
  modal('Session review','<p>'+seen.size+' of 11 chapter endings reached. '+passed.size+' of 13 checks solved.</p>'+chapters.map((_,i)=>'<button onclick="dialog.close();jump('+i+',0)">'+(i+1)+'. '+titles[i]+(quizIds(i).every(j=>passed.has(j))?' ✓':'')+'</button>').join(''))
 }
 document.addEventListener('keydown',e=>{
