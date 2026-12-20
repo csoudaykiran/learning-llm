@@ -1,12 +1,22 @@
 # Chitti and the Infinite World of Numbers
 
-**Session 01 • Number Systems • Intuition • Story review v3**
+**Session 01 • Number Systems • Intuition • Story review v4**
 
 Resume on `chitti-session-01` from main 9b4f467. The user wants review before Session 02. No Vercel publishing. vercel.json disables Git deployments for this branch. The previously hosted ChatGPT Site is an older version. Do not use it to evaluate this revision.
 
 [Open lesson source](public/chitti/index.html) · [Atlas research](https://github.com/csoudaykiran/learning-llm/tree/reverseenginnerd-atlas/docs/atlas) · [Curriculum reference](https://github.com/RiazML/math-for-llms/blob/master/01-Mathematical-Foundations/01-Number-Systems/notes.md#1-intuition)
 
 Download public/chitti/index.html and open in a modern browser, or run `python3 -m http.server 8000 -d public` then visit /chitti/. Vite copies public unchanged. The bare root redirects here. /?classic and inherited hash routes remain.
+
+## Review v4 • 20 December 2026
+
+Review Chitti-Session-01-v4.html or the matching public/chitti/index.html at 4ed6cdb. Keep Session 02 paused until feedback. Continue editing this self-contained file on this branch. Keep Vercel disabled.
+
+- Six curriculum subsections span 11 story chapters, 55 steps and 13 quick checks. Chapter 6 introduces number formats with optional bit details. Chapter 7 covers memory. Version 4 stores progress separately under `chitti.session.v4` because chapter and quiz indices changed.
+- At 0:19 the question in the scene, caption and speech all use the same dialogue. Manual navigation runs a 2.5-second animation and holds. Play advances the chapter. Speech completion can extend a step. Reduced motion skips the preview.
+- Compare two rulers with the same bit budget, inspect three distributions and adjust the learning rate. Read story gives each chapter a prose introduction. Solved checks stay highlighted and locked.
+- Chrome review at 390 and 1366 pixels sampled four frames per step for caption agreement, invalid values, horizontal overflow and overlapping SVG text. Also checked the 0:19 speech input with a stub, final hold, quiz locks, optional float details, 35 GB against 24 GB and the learning-rate control.
+- Next review should listen to actual device voices during playback and seeking, and check Safari and physical phones. Earlier notes below describe previous builds.
 
 ## Review v3 • 20 December 2026
 
